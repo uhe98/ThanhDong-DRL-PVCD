@@ -1,0 +1,153 @@
+@model List<ThanhDong_DRL_MVC.Models.NguoiDung>
+@{
+    ViewData["Title"] = "Quản lý Tài khoản & Phân quyền";
+    string vaiTroChon = ViewBag.VaiTroChon as string ?? "";
+    bool choDuyet = ViewBag.ChoDuyet == true;
+}
+
+<div class="row g-3">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4 bg-white p-3">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <div>
+                    <h5 class="fw-bold mb-1 text-primary">
+                        <i class="bi bi-people-fill me-2"></i>DANH SÁCH NGƯỜI DÙNG TOÀN HỆ THỐNG
+                    </h5>
+                    <div class="small text-muted">Quản lý tài khoản, phân quyền RBAC và duyệt vai trò ActivityManager</div>
+                </div>
+
+                <!-- Tabs lọc -->
+                <div class="d-flex gap-2 flex-wrap">
+                    <a href="/Admin/Users" class="btn btn-sm @(!choDuyet && string.IsNullOrEmpty(vaiTroChon) ? "btn-primary" : "btn-light") rounded-pill px-3">
+                        Tất cả
+                    </a>
+                    <a href="/Admin/Users?choDuyet=true" class="btn btn-sm @(choDuyet ? "btn-warning text-dark fw-bold" : "btn-light") rounded-pill px-3">
+                        <i class="bi bi-clock-history me-1"></i> Chờ duyệt ActivityManager
+                    </a>
+                    <a href="/Admin/Users?vaiTro=Student" class="btn btn-sm @(vaiTroChon == "Student" ? "btn-primary" : "btn-light") rounded-pill px-3">
+                        Sinh viên
+                    </a>
+                    <a href="/Admin/Users?vaiTro=ActivityManager" class="btn btn-sm @(vaiTroChon == "ActivityManager" && !choDuyet ? "btn-primary" : "btn-light") rounded-pill px-3">
+                        Activity Manager
+                    </a>
+                    <a href="/Admin/Users?vaiTro=Approver" class="btn btn-sm @(vaiTroChon == "Approver" ? "btn-primary" : "btn-light") rounded-pill px-3">
+                        Approver (CTSV)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bảng người dùng -->
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4 bg-white p-3">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr class="small text-muted">
+                            <th>MÃ ĐỊNH DANH</th>
+                            <th>HỌ VÀ TÊN</th>
+                            <th>EMAIL</th>
+                            <th>VAI TRÒ CHÍNH</th>
+                            <th>QUẢN LÝ PHỤ</th>
+                            <th>LỚP / CLB</th>
+                            <th class="text-center">DUYỆT QUYỀN</th>
+                            <th class="text-center">TRẠNG THÁI</th>
+                            <th class="text-end">THAO TÁC</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var u in Model)
+                            {
+                                <tr>
+                                    <td class="fw-bold">@u.MaDinhDanh</td>
+                                    <td>@u.HoTen</td>
+                                    <td>@u.Email</td>
+                                    <td>
+                                        <span class="badge bg-primary bg-opacity-10 text-primary">@u.MaVaiTro</span>
+                                    </td>
+                                    <td>
+                                        @(string.IsNullOrEmpty(u.LoaiQuanLyPhu) ? "-" : u.LoaiQuanLyPhu)
+                                    </td>
+                                    <td>
+                                        @(u.LopHanhChinh?.TenLop ?? u.CauLacBo?.TenCLB ?? "-")
+                                    </td>
+                                    <td class="text-center">
+                                        @if (u.MaVaiTro == "ActivityManager")
+                                        {
+                                            if (u.DaDuyetQuyen)
+                                            {
+                                                <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Đã duyệt</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split me-1"></i>Chờ duyệt</span>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">-</span>
+                                        }
+                                    </td>
+                                    <td class="text-center">
+                                        @if (u.TrangThaiHoatDong)
+                                        {
+                                            <span class="badge bg-success bg-opacity-10 text-success">Hoạt động</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">Bị khóa</span>
+                                        }
+                                    </td>
+                                    <td class="text-end">
+                                        @if (u.MaVaiTro == "ActivityManager" && !u.DaDuyetQuyen)
+                                        {
+                                            <button class="btn btn-sm btn-success rounded-pill px-3" onclick="duyetQuyen(@u.MaNguoiDung, true)">
+                                                <i class="bi bi-check-lg me-1"></i> Phê duyệt
+                                            </button>
+                                        }
+                                        else if (u.MaVaiTro == "ActivityManager" && u.DaDuyetQuyen)
+                                        {
+                                            <button class="btn btn-sm btn-outline-danger rounded-pill px-2" onclick="duyetQuyen(@u.MaNguoiDung, false)" title="Hủy quyền">
+                                                <i class="bi bi-slash-circle"></i>
+                                            </button>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr><td colspan="9" class="text-center text-muted py-4">Không tìm thấy tài khoản nào.</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    async function duyetQuyen(maNguoiDung, duyet) {
+        if (!confirm(duyet ? 'Bạn có muốn PHÊ DUYỆT cấp quyền cho tài khoản này?' : 'Bạn có muốn HỦY QUYỀN của tài khoản này?')) {
+            return;
+        }
+
+        try {
+            const res = await fetch('/Admin/PheDuyetQuyen', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ maNguoiDung: maNguoiDung, duyet: duyet })
+            });
+            const data = await res.json();
+            alert(data.message);
+            if (data.success) location.reload();
+        } catch (e) {
+            alert('Lỗi: ' + e.message);
+        }
+    }
+</script>
+}

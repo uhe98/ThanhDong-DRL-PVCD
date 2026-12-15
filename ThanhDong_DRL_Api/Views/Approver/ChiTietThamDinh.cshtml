@@ -1,0 +1,214 @@
+@{
+    ViewData["Title"] = "Thẩm định chi tiết hồ sơ";
+    var phieu = ViewBag.Phieu as ThanhDong_DRL_MVC.Models.PhieuRenLuyen;
+    var cayTieuChi = ViewBag.CayTieuChi as List<ThanhDong_DRL_MVC.Models.NhomTieuChi> ?? new();
+    var breakdown = ViewBag.Breakdown as ThanhDong_DRL_MVC.Services.ScoreBreakdownResult;
+    var sv = phieu?.SinhVien;
+}
+
+<div class="row g-3">
+    <!-- Header Thẩm Định -->
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4 bg-white p-3">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <div>
+                    <a href="/Approver/VerifyProofs" class="btn btn-sm btn-outline-secondary rounded-pill mb-2">
+                        <i class="bi bi-arrow-left"></i> Quay lại danh sách hồ sơ
+                    </a>
+                    <h5 class="fw-bold mb-1 text-primary">
+                        THẨM ĐỊNH CẤP TRƯỜNG: @sv?.HoTen (@sv?.MaDinhDanh)
+                    </h5>
+                    <div class="small text-muted">
+                        Lớp: <strong>@sv?.LopHanhChinh?.TenLop</strong> | 
+                        Trạng thái: <span class="badge bg-primary">@phieu?.TrangThaiPhieu</span> | 
+                        Điểm chốt hiện tại: <strong class="text-success fs-6">@(breakdown?.TongDiemChinhThuc ?? 0)/100đ</strong>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button class="btn btn-danger rounded-pill px-3" onclick="moModalTraLai()">
+                        <i class="bi bi-x-circle me-1"></i> Trả lại hồ sơ
+                    </button>
+                    <button class="btn btn-success rounded-pill px-4 fw-bold shadow-sm" onclick="xacNhanChotDuyet(@phieu?.MaPhieu)">
+                        <i class="bi bi-check-circle-fill me-1"></i> PHÊ DUYỆT CHỐT ĐIỂM
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bảng Đối chiếu 5 Nhóm & Document Viewer Inline -->
+    <div class="col-12 col-lg-7">
+        <div class="accordion d-flex flex-column gap-3" id="accThamDinh">
+            @foreach (var nhom in cayTieuChi)
+            {
+                <div class="accordion-item border-0 shadow-sm rounded-4 overflow-hidden">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button bg-white text-dark fw-bold px-3 py-3" type="button" data-bs-toggle="collapse" data-bs-target="#at_@nhom.MaNhom">
+                            <span class="badge bg-primary me-2">Nhóm @nhom.ThuTu</span>
+                            @nhom.TenNhom (Tối đa @nhom.DiemToiDa đ)
+                        </button>
+                    </h2>
+                    <div id="at_@nhom.MaNhom" class="accordion-collapse collapse show">
+                        <div class="accordion-body p-0">
+                            <div class="list-group list-group-flush">
+                                @foreach (var muc in nhom.MucTieuChis)
+                                {
+                                    var c = phieu?.ChiTietPhieus.FirstOrDefault(x => x.MaMuc == muc.MaMuc);
+
+                                    <div class="list-group-item p-3">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <div>
+                                                <div class="fw-semibold text-dark">[@muc.KyHieuMuc] @muc.TenMuc</div>
+                                                <div class="small text-muted">
+                                                    SV: <strong>@(c?.DiemSinhVien ?? 0)đ</strong> | 
+                                                    Lớp: <strong>@(c?.DiemLop ?? 0)đ</strong> | 
+                                                    CVHT: <strong>@(c?.DiemCVHT ?? 0)đ</strong> | 
+                                                    Trường chốt: <strong class="text-success">@(c?.DiemTruong ?? 0)đ</strong>
+                                                </div>
+                                            </div>
+
+                                            @if (c != null && !string.IsNullOrEmpty(c.DuongDanMinhChung))
+                                            {
+                                                <button class="btn btn-sm btn-outline-primary rounded-pill px-3" 
+                                                        onclick="xemTaiLieuInline('@c.DuongDanMinhChung', '@c.TenFileGoc', '@c.DuLieuTrichXuatAI', '@c.CanhBaoAI', '@c.MaBamTepMinhChung', @(c.KhopThongTinAI == true ? "true" : "false"), @(c.PhatHienTrungLapAI ? "true" : "false"))">
+                                                    <i class="bi bi-file-earmark-text-fill me-1"></i> Xem minh chứng & AI
+                                                </button>
+                                            }
+                                        </div>
+
+                                        @if (c != null && !string.IsNullOrEmpty(c.CanhBaoAI))
+                                        {
+                                            <div class="small text-danger">
+                                                <i class="bi bi-shield-alert me-1"></i>@c.CanhBaoAI
+                                            </div>
+                                        }
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <!-- Cột Phải: Document Viewer (Xem ảnh / PDF trực tiếp trên trình duyệt) -->
+    <div class="col-12 col-lg-5">
+        <div class="card border-0 shadow-sm rounded-4 bg-white p-3 sticky-top" style="top: 80px;">
+            <h6 class="fw-bold text-dark mb-3">
+                <i class="bi bi-eye-fill text-primary me-2"></i>DOCUMENT VIEWER & ĐỐI CHIẾU AI OCR
+            </h6>
+
+            <div id="viewerPlaceholder" class="text-center py-5 text-muted bg-light rounded-3">
+                <i class="bi bi-file-earmark-arrow-up fs-1 d-block mb-2 opacity-50"></i>
+                Bấm vào nút "Xem minh chứng & AI" ở cột bên trái để hiển thị tệp tài liệu và kết quả bóc tách tại đây.
+            </div>
+
+            <div id="viewerContainer" style="display: none;">
+                <!-- Thẻ tóm tắt tiền kiểm AI -->
+                <div class="p-3 mb-3 rounded-3 border bg-light">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="fw-bold small text-dark" id="viewerFileName">Tên file</span>
+                        <div id="viewerAiBadges"></div>
+                    </div>
+                    <div class="small text-muted" id="viewerAiExtract"></div>
+                    <div class="small text-danger mt-1 fw-semibold" id="viewerAiWarning"></div>
+                    <div class="small text-secondary mt-1 font-monospace" style="font-size: 0.7rem;" id="viewerSha256"></div>
+                </div>
+
+                <!-- Khung hiển thị tài liệu -->
+                <div style="height: 500px; border: 1px solid #E2E8F0; border-radius: 8px; overflow: hidden;">
+                    <iframe id="docFrame" src="" style="width: 100%; height: 100%; border: none;"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Trả lại hồ sơ -->
+<div class="modal fade" id="modalTraLaiApprover" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow rounded-4">
+            <div class="modal-header bg-danger text-white">
+                <h6 class="modal-title fw-bold"><i class="bi bi-x-circle me-2"></i>Từ Chối & Trả Lại Hồ Sơ ĐRL</h6>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <label class="form-label small fw-semibold">Bắt buộc nhập lý do từ chối cụ thể:</label>
+                <textarea id="txtLyDoApprover" class="form-control rounded-3" rows="3" placeholder="Ví dụ: Giấy chứng nhận hiến máu phát hiện trùng mã SHA-256 với sinh viên khác..."></textarea>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-sm btn-light rounded-pill px-3" data-bs-dismiss="modal">Đóng</button>
+                <button type="button" class="btn btn-sm btn-danger rounded-pill px-4 fw-bold" onclick="xacNhanTraLaiApprover(@phieu?.MaPhieu)">
+                    Xác nhận trả lại
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    const modalTraLaiAppEl = new bootstrap.Modal(document.getElementById('modalTraLaiApprover'));
+
+    function moModalTraLai() {
+        modalTraLaiAppEl.show();
+    }
+
+    function xemTaiLieuInline(fileUrl, fileName, aiExtract, aiWarn, sha256, isMatch, isDup) {
+        document.getElementById('viewerPlaceholder').style.display = 'none';
+        document.getElementById('viewerContainer').style.display = 'block';
+
+        document.getElementById('viewerFileName').innerText = fileName;
+        document.getElementById('docFrame').src = fileUrl;
+
+        let badges = '';
+        if (isMatch) badges += '<span class="badge bg-success me-1">Khớp thông tin SV</span>';
+        if (isDup) badges += '<span class="badge bg-danger me-1">Trùng mã SHA-256</span>';
+        document.getElementById('viewerAiBadges').innerHTML = badges;
+
+        document.getElementById('viewerAiExtract').innerHTML = '<strong>Dữ liệu AI đọc được:</strong> ' + (aiExtract || 'Không có');
+        document.getElementById('viewerAiWarning').innerText = aiWarn || '';
+        document.getElementById('viewerSha256').innerText = 'Mã băm SHA-256: ' + (sha256 || 'N/A');
+    }
+
+    async function xacNhanChotDuyet(maPhieu) {
+        if (!confirm('Bạn có chắc chắn muốn PHÊ DUYỆT CHỐT ĐIỂM chính thức cho sinh viên này?')) return;
+
+        try {
+            const res = await fetch('/Approver/ChotDuyetPhieu', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ maPhieu: maPhieu, hanhDong: 'ChotDuyet' })
+            });
+            const data = await res.json();
+            alert(data.message);
+            if (data.success) location.href = '/Approver/VerifyProofs';
+        } catch (e) {
+            alert('Lỗi: ' + e.message);
+        }
+    }
+
+    async function xacNhanTraLaiApprover(maPhieu) {
+        const lyDo = document.getElementById('txtLyDoApprover').value.trim();
+        if (!lyDo) {
+            alert('Vui lòng nhập lý do từ chối.');
+            return;
+        }
+
+        try {
+            const res = await fetch('/Approver/ChotDuyetPhieu', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ maPhieu: maPhieu, hanhDong: 'TraLai', lyDo: lyDo })
+            });
+            const data = await res.json();
+            alert(data.message);
+            if (data.success) location.href = '/Approver/VerifyProofs';
+        } catch (e) {
+            alert('Lỗi: ' + e.message);
+        }
+    }
+</script>
+}

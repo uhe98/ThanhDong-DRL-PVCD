@@ -1,0 +1,179 @@
+@model List<ThanhDong_DRL_MVC.Models.HoatDong>
+@{
+    ViewData["Title"] = "Quản lý Hoạt động & Giờ PVCĐ";
+    var manager = ViewBag.Manager as ThanhDong_DRL_MVC.Models.NguoiDung;
+}
+
+<div class="row g-3">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4 bg-white p-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="fw-bold mb-1 text-primary">
+                        <i class="bi bi-calendar-check-fill me-2"></i>QUẢN LÝ HOẠT ĐỘNG & TÍNH GIỜ PVCĐ
+                    </h5>
+                    <div class="small text-muted">CLB: <strong>@(manager?.CauLacBo?.TenCLB ?? "Đoàn Thanh niên - Hội Sinh viên")</strong></div>
+                </div>
+                <button class="btn btn-primary rounded-pill px-3 fw-bold" onclick="moModalTaoHoatDong()">
+                    <i class="bi bi-plus-circle-fill me-1"></i> Tạo Hoạt Động Mới
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Danh sách Hoạt động -->
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4 bg-white p-3">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr class="small text-muted">
+                            <th>TÊN HOẠT ĐỘNG</th>
+                            <th>ĐỊA ĐIỂM</th>
+                            <th>THỜI GIAN</th>
+                            <th class="text-center">ĐỊNH MỨC PVCĐ</th>
+                            <th class="text-center">ĐIỂM ĐRL</th>
+                            <th class="text-center">SỐ LƯỢNG</th>
+                            <th class="text-center">TRẠNG THÁI</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var h in Model)
+                            {
+                                int daDangKy = h.ThamGiaHoatDongs?.Count ?? 0;
+                                <tr>
+                                    <td class="fw-bold text-dark">@h.TenHoatDong</td>
+                                    <td><i class="bi bi-geo-alt text-danger me-1"></i>@h.DiaDiem</td>
+                                    <td class="small text-muted">@h.ThoiGianBatDau.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td class="text-center">
+                                        <span class="badge bg-success bg-opacity-10 text-success fw-bold">+@h.SoGioQuyDinh giờ</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <span class="badge bg-primary bg-opacity-10 text-primary fw-bold">+@h.DiemDRLQuyDoi đ</span>
+                                    </td>
+                                    <td class="text-center fw-bold">@daDangKy / @h.SoLuongToiDa</td>
+                                    <td class="text-center">
+                                        <span class="badge bg-light text-dark border">@h.TrangThai</span>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr><td colspan="7" class="text-center text-muted py-4">Chưa có hoạt động nào được tạo.</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Tạo Hoạt Động Mới -->
+<div class="modal fade" id="modalTaoHD" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow rounded-4">
+            <div class="modal-header bg-primary text-white">
+                <h6 class="modal-title fw-bold"><i class="bi bi-plus-circle me-2"></i>Khởi Tạo Hoạt Động / Phong Trào</h6>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Tên hoạt động:</label>
+                    <input type="text" id="txtTenHD" class="form-control rounded-3" placeholder="Ví dụ: Ngày hội việc làm sinh viên 2026" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Địa điểm tổ chức:</label>
+                    <input type="text" id="txtDiaDiem" class="form-control rounded-3" placeholder="Ví dụ: Hội trường B - Đại học Thành Đông" required />
+                </div>
+                <div class="row g-2 mb-3">
+                    <div class="col-6">
+                        <label class="form-label small fw-semibold">Bắt đầu:</label>
+                        <input type="datetime-local" id="txtBatDau" class="form-control rounded-3" required />
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small fw-semibold">Kết thúc:</label>
+                        <input type="datetime-local" id="txtKetThuc" class="form-control rounded-3" required />
+                    </div>
+                </div>
+                <div class="row g-2 mb-3">
+                    <div class="col-4">
+                        <label class="form-label small fw-semibold">Giờ PVCĐ:</label>
+                        <input type="number" id="txtSoGio" class="form-control rounded-3" value="4.0" step="0.5" />
+                    </div>
+                    <div class="col-4">
+                        <label class="form-label small fw-semibold">Điểm ĐRL:</label>
+                        <input type="number" id="txtDiemDrl" class="form-control rounded-3" value="5" />
+                    </div>
+                    <div class="col-4">
+                        <label class="form-label small fw-semibold">Số lượng SV:</label>
+                        <input type="number" id="txtSoLuong" class="form-control rounded-3" value="100" />
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Mô tả chi tiết:</label>
+                    <textarea id="txtMoTa" class="form-control rounded-3" rows="3" placeholder="Mô tả nhiệm vụ, yêu cầu trang phục..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-sm btn-light rounded-pill px-3" data-bs-dismiss="modal">Đóng</button>
+                <button type="button" class="btn btn-sm btn-primary rounded-pill px-4 fw-bold" onclick="luuHoatDongMoi()">
+                    <i class="bi bi-check-lg me-1"></i> Lưu Hoạt Động
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    const modalTaoHDEl = new bootstrap.Modal(document.getElementById('modalTaoHD'));
+
+    function moModalTaoHoatDong() {
+        modalTaoHDEl.show();
+    }
+
+    async function luuHoatDongMoi() {
+        const ten = document.getElementById('txtTenHD').value.trim();
+        const diaDiem = document.getElementById('txtDiaDiem').value.trim();
+        const batDau = document.getElementById('txtBatDau').value;
+        const ketThuc = document.getElementById('txtKetThuc').value;
+        const gio = document.getElementById('txtSoGio').value;
+        const drl = document.getElementById('txtDiemDrl').value;
+        const sl = document.getElementById('txtSoLuong').value;
+        const moTa = document.getElementById('txtMoTa').value.trim();
+
+        if (!ten || !diaDiem || !batDau || !ketThuc) {
+            alert('Vui lòng điền đầy đủ các thông tin bắt buộc.');
+            return;
+        }
+
+        const formData = new URLSearchParams({
+            TenHoatDong: ten,
+            DiaDiem: diaDiem,
+            ThoiGianBatDau: batDau,
+            ThoiGianKetThuc: ketThuc,
+            HanDangKy: batDau,
+            SoGioQuyDinh: gio,
+            DiemDRLQuyDoi: drl,
+            SoLuongToiDa: sl,
+            MoTa: moTa
+        });
+
+        try {
+            const res = await fetch('/Manager/TaoHoatDong', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: formData
+            });
+            const data = await res.json();
+            alert(data.message);
+            if (data.success) location.reload();
+        } catch (e) {
+            alert('Lỗi: ' + e.message);
+        }
+    }
+</script>
+}

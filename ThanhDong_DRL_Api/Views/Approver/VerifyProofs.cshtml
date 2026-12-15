@@ -1,0 +1,155 @@
+@model List<ThanhDong_DRL_MVC.Models.PhieuRenLuyen>
+@{
+    ViewData["Title"] = "Thẩm định minh chứng & Phiếu ĐRL Toàn trường";
+    var khoas = ViewBag.Khoas as List<ThanhDong_DRL_MVC.Models.Khoa> ?? new();
+    var lops = ViewBag.Lops as List<ThanhDong_DRL_MVC.Models.LopHanhChinh> ?? new();
+    string maKhoaChon = ViewBag.MaKhoaChon as string ?? "";
+    string maLopChon = ViewBag.MaLopChon as string ?? "";
+    string trangThaiChon = ViewBag.TrangThaiChon as string ?? "";
+    bool chiXemCanhBao = ViewBag.ChiXemCanhBaoAi == true;
+}
+
+<div class="row g-3">
+    <!-- Header & Bộ lọc đa năng -->
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4 bg-white p-3">
+            <h5 class="fw-bold text-primary mb-3">
+                <i class="bi bi-funnel-fill me-2"></i>BỘ LỌC HỒ SƠ RÈN LUYỆN TOÀN TRƯỜNG
+            </h5>
+
+            <form method="get" action="/Approver/VerifyProofs" class="row g-2 align-items-end">
+                <div class="col-12 col-md-3">
+                    <label class="form-label small fw-semibold">Khoa đào tạo:</label>
+                    <select name="maKhoa" class="form-select form-select-sm rounded-pill" onchange="this.form.submit()">
+                        <option value="">-- Tất cả các Khoa --</option>
+                        @foreach (var k in khoas)
+                        {
+                            <option value="@k.MaKhoa" selected="@(k.MaKhoa == maKhoaChon)">@k.TenKhoa</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-12 col-md-3">
+                    <label class="form-label small fw-semibold">Lớp sinh viên:</label>
+                    <select name="maLop" class="form-select form-select-sm rounded-pill" onchange="this.form.submit()">
+                        <option value="">-- Tất cả các Lớp --</option>
+                        @foreach (var l in lops)
+                        {
+                            <option value="@l.MaLop" selected="@(l.MaLop == maLopChon)">@l.TenLop</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-12 col-md-3">
+                    <label class="form-label small fw-semibold">Trạng thái phiếu:</label>
+                    <select name="trangThai" class="form-select form-select-sm rounded-pill" onchange="this.form.submit()">
+                        <option value="">-- Tất cả trạng thái --</option>
+                        <option value="ChoTruongDuyet" selected="@(trangThaiChon == "ChoTruongDuyet")">Chờ Trường duyệt</option>
+                        <option value="DaDuyet" selected="@(trangThaiChon == "DaDuyet")">Đã duyệt chính thức</option>
+                        <option value="ChoCVHTDuyet" selected="@(trangThaiChon == "ChoCVHTDuyet")">Chờ CVHT duyệt</option>
+                        <option value="ChoLopDuyet" selected="@(trangThaiChon == "ChoLopDuyet")">Chờ Lớp duyệt</option>
+                    </select>
+                </div>
+
+                <div class="col-12 col-md-3">
+                    <div class="form-check form-switch mb-1">
+                        <input class="form-check-input" type="checkbox" name="chiXemCanhBaoAi" value="true" id="chkAi" @(chiXemCanhBao ? "checked" : "") onchange="this.form.submit()">
+                        <label class="form-check-label small fw-bold text-danger" for="chkAi">
+                            <i class="bi bi-shield-exclamation me-1"></i> Chỉ xem phiếu Cảnh báo AI
+                        </label>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bảng danh sách phiếu toàn trường -->
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4 bg-white p-3">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="fw-bold text-dark">
+                    Tìm thấy: <span class="badge bg-primary fs-6">@(Model?.Count ?? 0)</span> phiếu rèn luyện
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr class="small text-muted">
+                            <th>STT</th>
+                            <th>MÃ SV</th>
+                            <th>HỌ VÀ TÊN</th>
+                            <th>LỚP</th>
+                            <th class="text-center">SV CHẤM</th>
+                            <th class="text-center">LỚP</th>
+                            <th class="text-center">CVHT</th>
+                            <th class="text-center">TRƯỜNG</th>
+                            <th class="text-center">XẾP LOẠI</th>
+                            <th class="text-center">AI TIỀN KIỂM</th>
+                            <th class="text-center">TRẠNG THÁI</th>
+                            <th class="text-end">THAO TÁC</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            int idx = 1;
+                            foreach (var p in Model)
+                            {
+                                bool coCanhBao = p.ChiTietPhieus.Any(c => c.PhatHienTrungLapAI || c.KhopThongTinAI == false);
+                                <tr>
+                                    <td>@(idx++)</td>
+                                    <td class="fw-bold">@p.SinhVien?.MaDinhDanh</td>
+                                    <td>@p.SinhVien?.HoTen</td>
+                                    <td><span class="badge bg-light text-dark border">@p.SinhVien?.MaLop</span></td>
+                                    <td class="text-center fw-bold text-primary">@p.TongDiemSinhVienCham</td>
+                                    <td class="text-center">@p.TongDiemLopDuyet</td>
+                                    <td class="text-center">@p.TongDiemCVHTDuyet</td>
+                                    <td class="text-center fw-bold text-success fs-6">@p.TongDiemChinhThuc</td>
+                                    <td class="text-center">
+                                        <span class="badge bg-light text-dark border">@p.XepLoaiRenLuyen</span>
+                                    </td>
+                                    <td class="text-center">
+                                        @if (coCanhBao)
+                                        {
+                                            <span class="badge bg-danger"><i class="bi bi-shield-alert me-1"></i>Có Cảnh Báo</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-success bg-opacity-10 text-success"><i class="bi bi-check-circle me-1"></i>Hợp lệ</span>
+                                        }
+                                    </td>
+                                    <td class="text-center">
+                                        @{
+                                            string bColor = p.TrangThaiPhieu switch {
+                                                "ChoTruongDuyet" => "bg-primary",
+                                                "DaDuyet" => "bg-success",
+                                                "ChoCVHTDuyet" => "bg-info text-dark",
+                                                "ChoLopDuyet" => "bg-warning text-dark",
+                                                "BiTraLai" => "bg-danger",
+                                                _ => "bg-secondary"
+                                            };
+                                        }
+                                        <span class="badge @bColor px-2 py-1">@p.TrangThaiPhieu</span>
+                                    </td>
+                                    <td class="text-end">
+                                        <a href="/Approver/ChiTietThamDinh?maPhieu=@p.MaPhieu" class="btn btn-sm btn-primary rounded-pill px-3">
+                                            <i class="bi bi-shield-check me-1"></i> Thẩm định
+                                        </a>
+                                        <a href="/Report/XuatPhieuPdf?maPhieu=@p.MaPhieu" class="btn btn-sm btn-outline-secondary rounded-pill px-2">
+                                            <i class="bi bi-file-earmark-pdf"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr><td colspan="12" class="text-center text-muted py-4">Không có hồ sơ nào thỏa mãn điều kiện lọc.</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

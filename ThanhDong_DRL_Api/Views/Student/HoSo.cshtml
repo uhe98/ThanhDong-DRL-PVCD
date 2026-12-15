@@ -1,0 +1,188 @@
+@{
+    ViewData["Title"] = "Hồ sơ cá nhân & Khiếu nại";
+    var sv = ViewBag.SinhVien as ThanhDong_DRL_MVC.Models.NguoiDung;
+    var phieu = ViewBag.PhieuHienTai as ThanhDong_DRL_MVC.Models.PhieuRenLuyen;
+    var khieuNais = ViewBag.KhieuNais as List<ThanhDong_DRL_MVC.Models.KhieuNai> ?? new();
+}
+
+<!-- BANNER SÓNG CÔNG NGHỆ -->
+<div class="tdu-wave-banner text-center">
+    <div class="container-xl">
+        <h2 class="tdu-banner-title mb-1" style="font-size: clamp(1.35rem, 2.4vw, 1.95rem);">
+            HỒ SƠ SINH VIÊN &amp; KHIẾU NẠI ĐRL
+        </h2>
+        <p class="text-secondary small mb-0">
+            Cập nhật thông tin liên hệ, tra cứu Lớp / Khoa / Cố vấn học tập và gửi yêu cầu phúc khảo điểm rèn luyện
+        </p>
+    </div>
+</div>
+
+<div class="container-xl py-4">
+    <div class="row g-4">
+        <!-- Cột trái: Thông tin & Cập nhật Hồ sơ -->
+        <div class="col-12 col-lg-5">
+            <div class="tdu-card p-4 h-100">
+                <div class="text-center mb-4">
+                    <img src="@(string.IsNullOrEmpty(sv?.AnhDaiDien) ? "https://ui-avatars.com/api/?name=" + Uri.EscapeDataString(sv?.HoTen ?? "SV") + "&background=0077E6&color=fff&size=140" : sv.AnhDaiDien)"
+                         alt="Avatar" class="rounded-circle border border-3 border-primary shadow-sm mb-2"
+                         style="width: 96px; height: 96px; object-fit: cover;" />
+                    <h5 class="fw-bold text-dark mb-1">@sv?.HoTen</h5>
+                    <span class="badge badge-tdu-blue">MSSV: @sv?.MaDinhDanh</span>
+                </div>
+
+                <!-- Thông tin học vụ cố định -->
+                <div class="bg-light rounded-3 p-3 mb-4 small">
+                    <div class="d-flex justify-content-between py-1 border-bottom">
+                        <span class="text-muted">Lớp hành chính:</span>
+                        <strong class="text-dark">@(sv?.LopHanhChinh?.TenLop ?? sv?.MaLop ?? "K14-CNTT01")</strong>
+                    </div>
+                    <div class="d-flex justify-content-between py-1 border-bottom">
+                        <span class="text-muted">Chuyên ngành:</span>
+                        <strong class="text-dark">@(sv?.LopHanhChinh?.ChuyenNganh?.TenChuyenNganh ?? "Công nghệ thông tin")</strong>
+                    </div>
+                    <div class="d-flex justify-content-between py-1 border-bottom">
+                        <span class="text-muted">Khoa đào tạo:</span>
+                        <strong class="text-dark">@(sv?.LopHanhChinh?.ChuyenNganh?.Khoa?.TenKhoa ?? "Khoa CNTT")</strong>
+                    </div>
+                    <div class="d-flex justify-content-between py-1">
+                        <span class="text-muted">Cố vấn học tập:</span>
+                        <strong class="text-primary">@(sv?.LopHanhChinh?.CoVanHocTap?.HoTen ?? "TS. Trần Cố Vấn")</strong>
+                    </div>
+                </div>
+
+                <!-- Form cập nhật thông tin liên hệ -->
+                <h6 class="fw-bold text-dark mb-3"><i class="bi bi-pencil-square text-primary me-1"></i>Cập nhật thông tin liên hệ</h6>
+                <form id="formCapNhatHoSo" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Email liên hệ:</label>
+                        <input type="email" name="email" class="form-control form-control-sm rounded-3" value="@sv?.Email" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Số điện thoại:</label>
+                        <input type="text" name="soDienThoai" class="form-control form-control-sm rounded-3" value="@sv?.SoDienThoai" placeholder="09xx xxx xxx" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Ảnh đại diện mới (JPG/PNG):</label>
+                        <input type="file" name="anhDaiDien" class="form-control form-control-sm rounded-3" accept=".jpg,.jpeg,.png,.webp" />
+                    </div>
+                    <button type="submit" class="btn btn-tdu-primary w-100 rounded-pill fw-bold">
+                        <i class="bi bi-save me-1"></i> Lưu thay đổi hồ sơ
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Cột phải: Gửi Khiếu nại & Lịch sử phản hồi -->
+        <div class="col-12 col-lg-7">
+            <div class="tdu-card p-4 mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h5 class="fw-bold text-dark mb-0"><i class="bi bi-chat-left-text-fill text-warning me-2"></i>Gửi Khiếu Nại / Phúc Khảo ĐRL</h5>
+                        <small class="text-muted">Phiếu hiện tại: <strong>@(phieu?.HocKy?.TenHocKy ?? "Học kỳ hiện hành")</strong></small>
+                    </div>
+                </div>
+
+                @if (phieu != null)
+                {
+                    <form id="formGuiKhieuNai" enctype="multipart/form-data">
+                        <input type="hidden" name="maPhieu" value="@phieu.MaPhieu" />
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Tiêu đề khiếu nại:</label>
+                            <input type="text" name="tieuDe" class="form-control form-control-sm rounded-3" placeholder="Ví dụ: Đề nghị xem xét lại điểm mục TC3.2 (Hiến máu tình nguyện)" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Nội dung chi tiết:</label>
+                            <textarea name="noiDung" class="form-control form-control-sm rounded-3" rows="3" placeholder="Trình bày rõ tiêu chí và lý do đề nghị phúc khảo..." required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Tệp minh chứng bổ sung (nếu có):</label>
+                            <input type="file" name="fileDinhKem" class="form-control form-control-sm rounded-3" accept=".jpg,.jpeg,.png,.pdf" />
+                        </div>
+                        <button type="submit" class="btn btn-warning rounded-pill px-4 fw-bold text-dark shadow-sm">
+                            <i class="bi bi-send-fill me-1"></i> Gửi Khiếu Nại
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <div class="alert alert-light border small mb-0">
+                        Bạn chưa có phiếu đánh giá rèn luyện nào trong học kỳ này để gửi khiếu nại.
+                    </div>
+                }
+            </div>
+
+            <!-- Danh sách khiếu nại đã gửi -->
+            <div class="tdu-card p-4">
+                <h6 class="fw-bold text-dark mb-3"><i class="bi bi-clock-history text-primary me-2"></i>Lịch sử Khiếu nại (@khieuNais.Count)</h6>
+                @if (khieuNais.Any())
+                {
+                    <div class="d-flex flex-column gap-3">
+                        @foreach (var kn in khieuNais)
+                        {
+                            <div class="p-3 rounded-3 border bg-light">
+                                <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                                    <strong class="small text-dark">@kn.TieuDe</strong>
+                                    <span class="badge @(kn.TrangThai == "ChapNhan" ? "badge-tdu-success" : (kn.TrangThai == "TuChoi" ? "badge-tdu-danger" : "badge-tdu-warning"))">
+                                        @kn.TrangThai
+                                    </span>
+                                </div>
+                                <p class="small text-secondary mb-2">@kn.NoiDungKhieuNai</p>
+                                @if (!string.IsNullOrEmpty(kn.NoiDungPhanHoi))
+                                {
+                                    <div class="p-2 rounded bg-white border-start border-3 border-primary small mb-2">
+                                        <strong class="text-primary">Phản hồi từ cán bộ:</strong> @kn.NoiDungPhanHoi
+                                    </div>
+                                }
+                                <div class="d-flex justify-content-between align-items-center small text-muted">
+                                    <span><i class="bi bi-clock me-1"></i>@kn.NgayGui.ToString("dd/MM/yyyy HH:mm")</span>
+                                    @if (!string.IsNullOrEmpty(kn.TepDinhKemUrl))
+                                    {
+                                        <a href="@kn.TepDinhKemUrl" target="_blank" class="text-primary text-decoration-none">
+                                            <i class="bi bi-paperclip"></i> Xem tệp đính kèm
+                                        </a>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-4 text-muted small">
+                        Bạn chưa gửi khiếu nại nào.
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    document.getElementById('formCapNhatHoSo')?.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        try {
+            const res = await fetch('/Student/CapNhatHoSo', { method: 'POST', body: formData });
+            const data = await res.json();
+            showTduToast(data.message, data.success ? 'success' : 'danger');
+            if (data.success) setTimeout(() => location.reload(), 800);
+        } catch (err) {
+            showTduToast('Lỗi kết nối: ' + err.message, 'danger');
+        }
+    });
+
+    document.getElementById('formGuiKhieuNai')?.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        try {
+            const res = await fetch('/Student/GuiKhieuNai', { method: 'POST', body: formData });
+            const data = await res.json();
+            showTduToast(data.message, data.success ? 'success' : 'danger');
+            if (data.success) setTimeout(() => location.reload(), 900);
+        } catch (err) {
+            showTduToast('Lỗi kết nối: ' + err.message, 'danger');
+        }
+    });
+</script>
+}

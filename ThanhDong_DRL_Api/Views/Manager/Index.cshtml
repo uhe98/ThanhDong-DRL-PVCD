@@ -1,0 +1,526 @@
+@{
+    string loaiQl = ViewBag.LoaiQuanLyPhu as string ?? "";
+    var manager = ViewBag.Manager as ThanhDong_DRL_MVC.Models.NguoiDung;
+    var hocKy = ViewBag.HocKy as ThanhDong_DRL_MVC.Models.HocKy;
+    ViewData["Title"] = loaiQl == "BanChuNhiemCLB" ? "Quản lý Hoạt động & CLB" : "Quản lý Điểm Rèn Luyện Lớp";
+}
+
+@if (loaiQl == "BanChuNhiemCLB")
+{
+    // =========================================================================
+    // GIAO DIỆN DÀNH CHO BAN CHỦ NHIỆM CLB / ĐOÀN TRƯỜNG
+    // =========================================================================
+    var hoatDongs = ViewBag.HoatDongs as List<ThanhDong_DRL_MVC.Models.HoatDong> ?? new();
+    var dsThamGia = ViewBag.DsThamGia as List<ThanhDong_DRL_MVC.Models.ThamGiaHoatDong> ?? new();
+
+    <!-- Banner CLB chuẩn TDU -->
+    <div class="tdu-wave-banner">
+        <div class="container-xl">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <div>
+                    <span class="badge badge-tdu-success px-3 py-1 rounded-pill mb-2">
+                        <i class="bi bi-people-fill me-1"></i> BAN CHỦ NHIỆM CÂU LẠC BỘ
+                    </span>
+                    <h4 class="fw-bold text-dark mb-1">@manager?.HoTen &bull; @(manager?.CauLacBo?.TenCLB ?? "CLB Sinh viên Thành Đông")</h4>
+                    <div class="small text-muted"><i class="bi bi-calendar3 me-1 text-primary"></i>@(hocKy?.TenHocKy ?? "Học kỳ hiện hành")</div>
+                </div>
+                <div>
+                    <button class="btn btn-tdu-success rounded-pill px-4 shadow-sm" onclick="moModalTaoHoatDong()">
+                        <i class="bi bi-plus-circle-fill me-1"></i> Khởi Tạo Hoạt Động Mới
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-xl py-4">
+    <div class="row g-3">
+
+        <!-- 3 Thẻ thống kê CLB -->
+        <div class="col-12 col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-3 bg-white">
+                <div class="text-muted small fw-semibold">TỔNG HOẠT ĐỘNG KHỞI TẠO</div>
+                <div class="display-6 fw-bold text-success mt-1">@hoatDongs.Count</div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-3 bg-white">
+                <div class="text-muted small fw-semibold">LƯỢT SINH VIÊN ĐĂNG KÝ</div>
+                <div class="display-6 fw-bold text-primary mt-1">@dsThamGia.Count</div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="card border-0 shadow-sm rounded-4 p-3 bg-white border-start border-4 border-warning">
+                <div class="text-muted small fw-semibold">CHỜ XÁC NHẬN GIỜ PVCĐ</div>
+                <div class="display-6 fw-bold text-warning mt-1">
+                    @dsThamGia.Count(t => t.TrangThaiXacNhan == "ChuaThamGia" || t.TrangThaiXacNhan == "CheckIn")
+                </div>
+            </div>
+        </div>
+
+        <!-- Danh sách Sinh viên cần xác nhận Giờ PVCĐ & Cảnh báo AI -->
+        <div class="col-12">
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-3">
+                <h6 class="fw-bold text-dark mb-3">
+                    <i class="bi bi-check2-all text-success me-2"></i>Danh Sách Sinh Viên Chờ Xác Nhận Giờ Phục Vụ Cộng Đồng
+                </h6>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr class="small text-muted">
+                                <th>MÃ SV</th>
+                                <th>HỌ VÀ TÊN</th>
+                                <th>HOẠT ĐỘNG THAM GIA</th>
+                                <th>MINH CHỨNG & AI OCR</th>
+                                <th class="text-center">ĐỊNH MỨC</th>
+                                <th class="text-center">MỨC ĐỘ ĐÓNG GÓP</th>
+                                <th class="text-center">TRẠNG THÁI</th>
+                                <th class="text-end">THAO TÁC</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (dsThamGia.Any())
+                            {
+                                foreach (var t in dsThamGia)
+                                {
+                                    <tr>
+                                        <td class="fw-bold">@t.SinhVien?.MaDinhDanh</td>
+                                        <td>@t.SinhVien?.HoTen</td>
+                                        <td class="text-dark">@t.HoatDong?.TenHoatDong</td>
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(t.DuongDanMinhChung))
+                                            {
+                                                <a href="@t.DuongDanMinhChung" target="_blank" class="btn btn-sm btn-outline-primary py-0 px-2 rounded-pill small me-1">
+                                                    <i class="bi bi-file-earmark-arrow-up"></i> Tệp
+                                                </a>
+                                            }
+                                            @if (!string.IsNullOrEmpty(t.CanhBaoAI))
+                                            {
+                                                <span class="badge bg-danger small" title="@t.CanhBaoAI"><i class="bi bi-shield-alert"></i> Cảnh báo AI</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-light text-muted small">Điểm danh hiện trường</span>
+                                            }
+                                        </td>
+                                        <td class="text-center fw-bold text-success">+@t.HoatDong?.SoGioQuyDinh giờ</td>
+                                        <td class="text-center">
+                                            <select class="form-select form-select-sm rounded-pill d-inline-block w-auto" id="selMucDo_@t.MaThamGia">
+                                                <option value="Dat" selected="@(t.MucDoDongGop == "Dat")">Đạt (x1.0)</option>
+                                                <option value="XuatSac" selected="@(t.MucDoDongGop == "XuatSac")">Xuất sắc (x1.2)</option>
+                                                <option value="KhongHoanThanh" selected="@(t.MucDoDongGop == "KhongHoanThanh")">Không hoàn thành (0đ)</option>
+                                            </select>
+                                        </td>
+                                        <td class="text-center">
+                                            @if (t.TrangThaiXacNhan == "HoanThanh")
+                                            {
+                                                <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Đã cộng @t.SoGioDuocCong h</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-warning text-dark">Chờ xác nhận</span>
+                                            }
+                                        </td>
+                                        <td class="text-end">
+                                            @if (t.TrangThaiXacNhan != "HoanThanh")
+                                            {
+                                                <button class="btn btn-sm btn-success rounded-pill px-3 fw-bold" onclick="xacNhanPvcd(@t.MaThamGia)">
+                                                    <i class="bi bi-check-lg me-1"></i> Xác nhận
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <button class="btn btn-sm btn-outline-secondary rounded-pill px-2" disabled>
+                                                    <i class="bi bi-check2"></i>
+                                                </button>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr><td colspan="8" class="text-center text-muted py-4">Chưa có sinh viên nào đăng ký tham gia hoạt động.</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Modal Tạo Hoạt Động CLB -->
+    <div class="modal fade" id="modalTaoHDCLB" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow rounded-4">
+                <div class="modal-header bg-success text-white">
+                    <h6 class="modal-title fw-bold"><i class="bi bi-calendar-plus me-2"></i>Tạo Hoạt Động & Định Mức Giờ PVCĐ</h6>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Tên hoạt động:</label>
+                        <input type="text" id="txtTenHdClb" class="form-control rounded-3" placeholder="Ví dụ: Chiến dịch Tình nguyện Mùa hè xanh 2026" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Địa điểm tổ chức:</label>
+                        <input type="text" id="txtDiaDiemClb" class="form-control rounded-3" placeholder="Ví dụ: Khuôn viên ĐH Thành Đông hoặc Địa bàn Tỉnh" required />
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Thời gian bắt đầu:</label>
+                            <input type="datetime-local" id="txtBatDauClb" class="form-control rounded-3" required />
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Thời gian kết thúc:</label>
+                            <input type="datetime-local" id="txtKetThucClb" class="form-control rounded-3" required />
+                        </div>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-4">
+                            <label class="form-label small fw-semibold">Định mức PVCĐ:</label>
+                            <input type="number" id="txtGioClb" class="form-control rounded-3" value="8.0" step="0.5" />
+                        </div>
+                        <div class="col-4">
+                            <label class="form-label small fw-semibold">Điểm ĐRL:</label>
+                            <input type="number" id="txtDrlClb" class="form-control rounded-3" value="10" />
+                        </div>
+                        <div class="col-4">
+                            <label class="form-label small fw-semibold">Giới hạn SV:</label>
+                            <input type="number" id="txtSlotClb" class="form-control rounded-3" value="100" />
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Mô tả hoạt động:</label>
+                        <textarea id="txtMoTaClb" class="form-control rounded-3" rows="3" placeholder="Yêu cầu nhiệm vụ tình nguyện..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-sm btn-light rounded-pill px-3" data-bs-dismiss="modal">Đóng</button>
+                    <button type="button" class="btn btn-sm btn-success rounded-pill px-4 fw-bold" onclick="luuHoatDongClb()">
+                        <i class="bi bi-check-lg me-1"></i> Khởi Tạo Hoạt Động
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    // =========================================================================
+    // GIAO DIỆN DÀNH CHO BAN CÁN SỰ LỚP & CỐ VẤN HỌC TẬP
+    // =========================================================================
+    var phieus = ViewBag.Phieus as List<ThanhDong_DRL_MVC.Models.PhieuRenLuyen> ?? new();
+    var khieuNais = ViewBag.KhieuNais as List<ThanhDong_DRL_MVC.Models.KhieuNai> ?? new();
+
+    <!-- Banner Lớp chuẩn TDU -->
+    <div class="tdu-wave-banner">
+        <div class="container-xl">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <div>
+                    <span class="badge badge-tdu-warning px-3 py-1 rounded-pill mb-2">
+                        <i class="bi bi-person-workspace me-1"></i> @(loaiQl == "BanCanSu" ? "BAN CÁN SỰ LỚP" : "CỐ VẤN HỌC TẬP")
+                    </span>
+                    <h4 class="fw-bold text-dark mb-1">@manager?.HoTen &bull; Lớp @(manager?.MaLop)</h4>
+                    <div class="small text-muted"><i class="bi bi-calendar3 me-1 text-primary"></i>@(hocKy?.TenHocKy ?? "Học kỳ hiện hành")</div>
+                </div>
+                <div class="d-flex gap-2 flex-wrap">
+                    <a href="/Manager/QuanLyLop" class="btn btn-warning rounded-pill px-3 fw-bold text-dark shadow-sm">
+                        <i class="bi bi-people-fill me-1"></i> Quản Lý Thành Viên Lớp
+                    </a>
+                    <a href="/Manager/DuyetPhieuLop" class="btn btn-tdu-primary rounded-pill px-3 shadow-sm">
+                        <i class="bi bi-ui-checks me-1"></i> Vào Bảng Duyệt ĐRL
+                    </a>
+                    <a href="/Report/XuatExcelLop?maLop=@(manager?.MaLop)&maHocKy=@(hocKy?.MaHocKy)" class="btn btn-tdu-success rounded-pill px-3 shadow-sm">
+                        <i class="bi bi-file-earmark-excel-fill me-1"></i> Xuất Excel Lớp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-xl py-4">
+    <div class="row g-3">
+
+        <!-- 4 Thẻ thống kê Lớp -->
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 p-3 bg-white">
+                <div class="text-muted small fw-semibold">SĨ SỐ SINH VIÊN</div>
+                <div class="display-6 fw-bold text-dark mt-1">@ViewBag.TongSvLop</div>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 p-3 bg-white border-start border-4 border-warning">
+                <div class="text-muted small fw-semibold">CHỜ LỚP DUYỆT</div>
+                <div class="display-6 fw-bold text-warning mt-1">@ViewBag.ChoDuyetLop</div>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 p-3 bg-white border-start border-4 border-info">
+                <div class="text-muted small fw-semibold">CHỜ CVHT DUYỆT</div>
+                <div class="display-6 fw-bold text-info mt-1">@ViewBag.ChoDuyetCVHT</div>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <div class="card border-0 shadow-sm rounded-4 p-3 bg-white border-start border-4 border-success">
+                <div class="text-muted small fw-semibold">ĐÃ CHUYỂN TRƯỜNG</div>
+                <div class="display-6 fw-bold text-success mt-1">@ViewBag.DaChuyenTruong</div>
+            </div>
+        </div>
+
+        <!-- Bảng danh sách phiếu lớp -->
+        <div class="col-12 col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-3 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h6 class="fw-bold text-dark mb-0">
+                        <i class="bi bi-list-check text-primary me-2"></i>Phiếu ĐRL Sinh Viên Lớp @(manager?.MaLop)
+                    </h6>
+                    <a href="/Manager/DuyetPhieuLop" class="small text-decoration-none">Xem toàn bộ</a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr class="small text-muted">
+                                <th>MÃ SV</th>
+                                <th>HỌ VÀ TÊN</th>
+                                <th class="text-center">SV CHẤM</th>
+                                <th class="text-center">LỚP CHẤM</th>
+                                <th class="text-center">CVHT</th>
+                                <th class="text-center">TRẠNG THÁI</th>
+                                <th class="text-end">THAO TÁC</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (phieus.Any())
+                            {
+                                foreach (var p in phieus.Take(8))
+                                {
+                                    <tr>
+                                        <td class="fw-bold">@p.SinhVien?.MaDinhDanh</td>
+                                        <td>@p.SinhVien?.HoTen</td>
+                                        <td class="text-center fw-bold text-primary">@p.TongDiemSinhVienCham</td>
+                                        <td class="text-center fw-bold">@p.TongDiemLopDuyet</td>
+                                        <td class="text-center fw-bold">@p.TongDiemCVHTDuyet</td>
+                                        <td class="text-center">
+                                            @{
+                                                string bColor = p.TrangThaiPhieu switch {
+                                                    "ChoLopDuyet" => "bg-warning text-dark",
+                                                    "ChoCVHTDuyet" => "bg-info text-dark",
+                                                    "ChoTruongDuyet" => "bg-primary",
+                                                    "DaDuyet" => "bg-success",
+                                                    "BiTraLai" => "bg-danger",
+                                                    _ => "bg-secondary"
+                                                };
+                                            }
+                                            <span class="badge @bColor px-2 py-1">@p.TrangThaiPhieu</span>
+                                        </td>
+                                        <td class="text-end">
+                                            <a href="/Manager/ChiTietPhieuDuyet?maPhieu=@p.MaPhieu" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                                                Duyệt
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr><td colspan="7" class="text-center text-muted py-4">Chưa có sinh viên nào nộp phiếu.</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cột Phải: Xử lý Khiếu nại Cấp Lớp -->
+        <div class="col-12 col-lg-4">
+            <div class="card border-0 shadow-sm rounded-4 bg-white p-3 h-100">
+                <h6 class="fw-bold text-dark mb-3">
+                    <i class="bi bi-chat-square-dots-fill text-danger me-2"></i>Khiếu Nại Cấp Lớp
+                </h6>
+
+                @if (khieuNais.Any())
+                {
+                    <div class="d-flex flex-column gap-2">
+                        @foreach (var k in khieuNais)
+                        {
+                            <div class="p-3 border rounded-3 bg-light">
+                                <div class="d-flex justify-content-between">
+                                    <span class="fw-bold small text-dark">@k.SinhVien?.HoTen (@k.SinhVien?.MaDinhDanh)</span>
+                                    <span class="badge bg-warning text-dark small">@k.TrangThai</span>
+                                </div>
+                                <div class="small fw-semibold mt-1">@k.TieuDe</div>
+                                <p class="small text-muted mb-2 text-truncate">@k.NoiDungKhieuNai</p>
+                                
+                                <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                                    <small class="text-muted">@k.NgayGui.ToString("dd/MM HH:mm")</small>
+                                    <button class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="moModalPhanHoiKhieuNai(@k.MaKhieuNai, '@k.SinhVien?.HoTen', '@k.TieuDe')">
+                                        Phản hồi
+                                    </button>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-5 text-muted small">
+                        Không có khiếu nại nào từ sinh viên.
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Modal Phản hồi Khiếu nại -->
+    <div class="modal fade" id="modalPhanHoiKN" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow rounded-4">
+                <div class="modal-header bg-primary text-white">
+                    <h6 class="modal-title fw-bold"><i class="bi bi-reply-fill me-2"></i>Giải Quyết Khiếu Nại Cấp Lớp</h6>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <input type="hidden" id="knMaKhieuNai" />
+                    <div class="mb-2">
+                        <small class="text-muted">Sinh viên khiếu nại:</small>
+                        <div class="fw-bold text-dark" id="knTenSv"></div>
+                    </div>
+                    <div class="mb-3">
+                        <small class="text-muted">Tiêu đề:</small>
+                        <div class="fw-semibold text-dark" id="knTieuDe"></div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Trạng thái giải quyết:</label>
+                        <select id="knTrangThai" class="form-select rounded-3">
+                            <option value="ChapNhan">Chấp nhận khiếu nại (Điều chỉnh lại điểm)</option>
+                            <option value="TuChoi">Từ chối khiếu nại</option>
+                            <option value="DangXuLy">Đang xác minh thêm</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Nội dung phản hồi sinh viên:</label>
+                        <textarea id="knNoiDung" class="form-control rounded-3" rows="3" placeholder="Nhập lý do giải quyết của Ban Cán sự hoặc Cố vấn học tập..." required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-sm btn-light rounded-pill px-3" data-bs-dismiss="modal">Đóng</button>
+                    <button type="button" class="btn btn-sm btn-primary rounded-pill px-4 fw-bold" onclick="guiPhanHoiKn()">
+                        Gửi Phản Hồi
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+<script>
+    // Xử lý CLB
+    const modalTaoHDCLBEl = document.getElementById('modalTaoHDCLB') ? new bootstrap.Modal(document.getElementById('modalTaoHDCLB')) : null;
+    function moModalTaoHoatDong() { if (modalTaoHDCLBEl) modalTaoHDCLBEl.show(); }
+
+    async function luuHoatDongClb() {
+        const ten = document.getElementById('txtTenHdClb').value.trim();
+        const diaDiem = document.getElementById('txtDiaDiemClb').value.trim();
+        const batDau = document.getElementById('txtBatDauClb').value;
+        const ketThuc = document.getElementById('txtKetThucClb').value;
+        const gio = document.getElementById('txtGioClb').value;
+        const drl = document.getElementById('txtDrlClb').value;
+        const sl = document.getElementById('txtSlotClb').value;
+        const moTa = document.getElementById('txtMoTaClb').value.trim();
+
+        if (!ten || !diaDiem || !batDau || !ketThuc) {
+            alert('Vui lòng điền đầy đủ các thông tin bắt buộc.');
+            return;
+        }
+
+        const formData = new URLSearchParams({
+            tenHoatDong: ten,
+            diaDiem: diaDiem,
+            thoiGianBatDau: batDau,
+            thoiGianKetThuc: ketThuc,
+            hanDangKy: batDau,
+            soGioQuyDinh: gio,
+            diemDRLQuyDoi: drl,
+            soLuongToiDa: sl,
+            moTa: moTa
+        });
+
+        try {
+            const res = await fetch('/Manager/TaoHoatDong', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: formData
+            });
+            const data = await res.json();
+            alert(data.message);
+            if (data.success) location.reload();
+        } catch (e) {
+            alert('Lỗi: ' + e.message);
+        }
+    }
+
+    async function xacNhanPvcd(maThamGia) {
+        const sel = document.getElementById('selMucDo_' + maThamGia);
+        const mucDo = sel ? sel.value : 'Dat';
+
+        try {
+            const res = await fetch('/Manager/XacNhanHoanThanhPVCD', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ maThamGia: maThamGia, mucDoDongGop: mucDo })
+            });
+            const data = await res.json();
+            alert(data.message);
+            if (data.success) location.reload();
+        } catch (e) {
+            alert('Lỗi: ' + e.message);
+        }
+    }
+
+    // Xử lý Khiếu nại
+    const modalPhanHoiKNEl = document.getElementById('modalPhanHoiKN') ? new bootstrap.Modal(document.getElementById('modalPhanHoiKN')) : null;
+
+    function moModalPhanHoiKhieuNai(maKn, tenSv, tieuDe) {
+        document.getElementById('knMaKhieuNai').value = maKn;
+        document.getElementById('knTenSv').innerText = tenSv;
+        document.getElementById('knTieuDe').innerText = tieuDe;
+        document.getElementById('knNoiDung').value = '';
+        if (modalPhanHoiKNEl) modalPhanHoiKNEl.show();
+    }
+
+    async function guiPhanHoiKn() {
+        const maKn = document.getElementById('knMaKhieuNai').value;
+        const trangThai = document.getElementById('knTrangThai').value;
+        const noiDung = document.getElementById('knNoiDung').value.trim();
+
+        if (!noiDung) {
+            alert('Vui lòng nhập nội dung phản hồi.');
+            return;
+        }
+
+        try {
+            const res = await fetch('/Manager/PhanHoiKhieuNai', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ maKhieuNai: maKn, trangThai: trangThai, noiDungPhanHoi: noiDung })
+            });
+            const data = await res.json();
+            alert(data.message);
+            if (data.success) location.reload();
+        } catch (e) {
+            alert('Lỗi: ' + e.message);
+        }
+    }
+</script>
+}

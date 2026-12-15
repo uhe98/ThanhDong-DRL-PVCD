@@ -1,0 +1,291 @@
+@model List<ThanhDong_DRL_MVC.Models.NguoiDung>
+@{
+    ViewData["Title"] = "Quản lý thành viên lớp";
+    var manager = ViewBag.Manager as ThanhDong_DRL_MVC.Models.NguoiDung;
+    var hocKy = ViewBag.HocKy as ThanhDong_DRL_MVC.Models.HocKy;
+    string tuKhoa = ViewBag.TuKhoa as string ?? "";
+}
+
+<!-- 1. BANNER SÓNG CÔNG NGHỆ -->
+<div class="tdu-wave-banner">
+    <div class="container-xl">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+                <span class="badge badge-tdu-warning px-3 py-1 rounded-pill mb-2">
+                    <i class="bi bi-people-fill me-1"></i> QUẢN LÝ LỚP HÀNH CHÍNH
+                </span>
+                <h4 class="fw-bold text-dark mb-1">DANH SÁCH THÀNH VIÊN LỚP @(manager?.MaLop)</h4>
+                <div class="small text-muted">
+                    Khoa: <strong>@(manager?.LopHanhChinh?.ChuyenNganh?.Khoa?.TenKhoa ?? "CNTT")</strong> &bull;
+                    Sĩ số hiện tại: <strong class="text-primary">@(Model?.Count ?? 0) sinh viên</strong> &bull;
+                    @(hocKy?.TenHocKy)
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap">
+                <button type="button" class="btn btn-tdu-primary rounded-pill px-4 shadow-sm" onclick="moModalThemSv()">
+                    <i class="bi bi-person-plus-fill me-1"></i> Thêm Thành Viên Mới
+                </button>
+                <a href="/Manager/DuyetPhieuLop" class="btn btn-outline-primary rounded-pill px-3 fw-semibold">
+                    <i class="bi bi-ui-checks me-1"></i> Duyệt Phiếu ĐRL
+                </a>
+                <a href="/Report/XuatExcelLop?maLop=@(manager?.MaLop)&maHocKy=@(hocKy?.MaHocKy)" class="btn btn-tdu-success rounded-pill px-3">
+                    <i class="bi bi-file-earmark-excel-fill me-1"></i> Xuất Excel
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 2. NỘI DUNG QUẢN LÝ LỚP -->
+<div class="container-xl py-4">
+    <!-- Thanh tìm kiếm -->
+    <div class="tdu-card p-3 mb-4">
+        <form method="get" action="/Manager/QuanLyLop" class="row g-2 align-items-center">
+            <div class="col-12 col-md-8">
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                    <input type="text" name="tuKhoa" class="form-control border-start-0" value="@tuKhoa" placeholder="Tìm theo Mã sinh viên, Họ tên hoặc Email..." />
+                </div>
+            </div>
+            <div class="col-12 col-md-4 d-flex gap-2 justify-content-md-end">
+                <button type="submit" class="btn btn-sm btn-tdu-primary rounded-pill px-4">Tìm kiếm</button>
+                @if (!string.IsNullOrEmpty(tuKhoa))
+                {
+                    <a href="/Manager/QuanLyLop" class="btn btn-sm btn-light border rounded-pill px-3">Xóa lọc</a>
+                }
+            </div>
+        </form>
+    </div>
+
+    <!-- Bảng danh sách sinh viên -->
+    <div class="tdu-card overflow-hidden">
+        <div class="tdu-card-header">
+            <span><i class="bi bi-person-lines-fill text-primary me-2"></i>Danh Sách Sinh Viên Lớp @(manager?.MaLop)</span>
+            <span class="badge badge-tdu-blue">Định mức PVCĐ: 24 giờ / kỳ</span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table tdu-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-3">STT</th>
+                        <th>Mã SV</th>
+                        <th>Họ và tên</th>
+                        <th>Liên hệ</th>
+                        <th class="text-center">Điểm ĐRL kỳ này</th>
+                        <th class="text-center">Giờ PVCĐ (/24h)</th>
+                        <th class="text-center">Trạng thái TK</th>
+                        <th class="text-end pe-3">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody class="small">
+                    @if (Model != null && Model.Any())
+                    {
+                        int stt = 1;
+                        foreach (var sv in Model)
+                        {
+                            var phieuKy = hocKy != null ? sv.PhieuRenLuyens.FirstOrDefault(p => p.MaHocKy == hocKy.MaHocKy) : null;
+                            double gioPvcd = sv.ThamGiaHoatDongs.Where(t => t.TrangThaiXacNhan == "HoanThanh").Sum(t => t.SoGioDuocCong);
+                            <tr>
+                                <td class="ps-3 text-muted">@(stt++)</td>
+                                <td class="fw-bold text-primary">@sv.MaDinhDanh</td>
+                                <td class="fw-semibold text-dark">@sv.HoTen</td>
+                                <td>
+                                    <div><i class="bi bi-envelope text-muted me-1"></i>@sv.Email</div>
+                                    @if (!string.IsNullOrEmpty(sv.SoDienThoai))
+                                    {
+                                        <div class="text-muted"><i class="bi bi-telephone me-1"></i>@sv.SoDienThoai</div>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    @if (phieuKy != null)
+                                    {
+                                        <span class="fw-bold text-primary">@phieuKy.TongDiemSinhVienCham đ</span>
+                                        <div class="text-muted" style="font-size:0.72rem;">@phieuKy.TrangThaiPhieu</div>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">Chưa tạo</span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge @(gioPvcd >= 24 ? "badge-tdu-success" : "badge-tdu-warning")">
+                                        @gioPvcd.ToString("0.#") / 24h
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    @if (sv.TrangThaiHoatDong)
+                                    {
+                                        <span class="badge badge-tdu-success">Hoạt động</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-tdu-danger">Đã khóa</span>
+                                    }
+                                </td>
+                                <td class="text-end pe-3">
+                                    <div class="d-inline-flex gap-1">
+                                        <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-2"
+                                                onclick="moModalSuaSv(@sv.MaNguoiDung, '@sv.HoTen', '@sv.Email', '@(sv.SoDienThoai ?? "")', @(sv.TrangThaiHoatDong ? "true" : "false"))"
+                                                title="Sửa thông tin">
+                                            <i class="bi bi-pencil-fill"></i>
+                                        </button>
+                                        @if (phieuKy != null)
+                                        {
+                                            <a href="/Report/XuatPhieuPdf?maPhieu=@phieuKy.MaPhieu" target="_blank" class="btn btn-sm btn-outline-danger rounded-pill px-2" title="Xuất PDF Phiếu ĐRL">
+                                                <i class="bi bi-file-earmark-pdf"></i>
+                                            </a>
+                                        }
+                                        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2"
+                                                onclick="xoaSvKhoiLop(@sv.MaNguoiDung, '@sv.HoTen')" title="Gỡ khỏi lớp">
+                                            <i class="bi bi-person-x"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center py-5 text-muted">
+                                <i class="bi bi-people fs-2 d-block mb-2 opacity-50"></i>
+                                Chưa có sinh viên nào trong danh sách lớp. Bấm <strong>"Thêm Thành Viên Mới"</strong> để thêm sinh viên.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL THÊM SINH VIÊN MỚI VÀO LỚP -->
+<div class="modal fade" id="modalThemSv" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow rounded-4">
+            <div class="modal-header bg-primary text-white">
+                <h6 class="modal-title fw-bold"><i class="bi bi-person-plus-fill me-2"></i>Thêm Sinh Viên Vào Lớp @(manager?.MaLop)</h6>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="formThemSv">
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Mã sinh viên (MSSV) <span class="text-danger">*</span>:</label>
+                        <input type="text" name="maDinhDanh" class="form-control form-control-sm rounded-3" placeholder="VD: 2110002" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Họ và tên <span class="text-danger">*</span>:</label>
+                        <input type="text" name="hoTen" class="form-control form-control-sm rounded-3" placeholder="VD: Nguyễn Minh Anh" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Email sinh viên:</label>
+                        <input type="email" name="email" class="form-control form-control-sm rounded-3" placeholder="Để trống tự tạo: mssv@thanhdong.edu.vn" />
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Số điện thoại:</label>
+                        <input type="text" name="soDienThoai" class="form-control form-control-sm rounded-3" placeholder="09xx xxx xxx" />
+                    </div>
+                    <div class="alert alert-info py-2 px-3 small mb-0 mt-3 rounded-3">
+                        <i class="bi bi-info-circle me-1"></i> Hệ thống tự động tạo tài khoản mật khẩu mặc định <strong>123456</strong> và khởi tạo sẵn Phiếu ĐRL kỳ hiện tại cho sinh viên.
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-sm btn-light rounded-pill px-3" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-sm btn-tdu-primary rounded-pill px-4 fw-bold">
+                        <i class="bi bi-check-lg me-1"></i> Thêm Thành Viên
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL SỬA THÔNG TIN SINH VIÊN -->
+<div class="modal fade" id="modalSuaSv" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow rounded-4">
+            <div class="modal-header bg-warning text-dark">
+                <h6 class="modal-title fw-bold"><i class="bi bi-pencil-square me-2"></i>Cập Nhật Thông Tin Sinh Viên</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="formSuaSv">
+                <input type="hidden" name="maNguoiDung" id="editMaNguoiDung" />
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Họ và tên:</label>
+                        <input type="text" name="hoTen" id="editHoTen" class="form-control form-control-sm rounded-3" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Email:</label>
+                        <input type="email" name="email" id="editEmail" class="form-control form-control-sm rounded-3" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Số điện thoại:</label>
+                        <input type="text" name="soDienThoai" id="editSdt" class="form-control form-control-sm rounded-3" />
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="trangThaiHoatDong" value="true" id="editActive" />
+                        <label class="form-check-label small fw-semibold" for="editActive">Tài khoản đang hoạt động</label>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-sm btn-light rounded-pill px-3" data-bs-dismiss="modal">Đóng</button>
+                    <button type="submit" class="btn btn-sm btn-warning rounded-pill px-4 fw-bold text-dark">Lưu Thay Đổi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    const modalThemSvEl = new bootstrap.Modal(document.getElementById('modalThemSv'));
+    const modalSuaSvEl = new bootstrap.Modal(document.getElementById('modalSuaSv'));
+
+    function moModalThemSv() {
+        document.getElementById('formThemSv').reset();
+        modalThemSvEl.show();
+    }
+
+    function moModalSuaSv(id, hoTen, email, sdt, active) {
+        document.getElementById('editMaNguoiDung').value = id;
+        document.getElementById('editHoTen').value = hoTen;
+        document.getElementById('editEmail').value = email;
+        document.getElementById('editSdt').value = sdt;
+        document.getElementById('editActive').checked = active;
+        modalSuaSvEl.show();
+    }
+
+    document.getElementById('formThemSv').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const res = await fetch('/Manager/ThemSinhVienLop', { method: 'POST', body: new URLSearchParams(new FormData(this)) });
+        const data = await res.json();
+        showTduToast(data.message, data.success ? 'success' : 'danger');
+        if (data.success) setTimeout(() => location.reload(), 900);
+    });
+
+    document.getElementById('formSuaSv').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const fd = new FormData(this);
+        if (!document.getElementById('editActive').checked) fd.set('trangThaiHoatDong', 'false');
+        const res = await fetch('/Manager/SuaSinhVienLop', { method: 'POST', body: new URLSearchParams(fd) });
+        const data = await res.json();
+        showTduToast(data.message, data.success ? 'success' : 'danger');
+        if (data.success) setTimeout(() => location.reload(), 800);
+    });
+
+    async function xoaSvKhoiLop(id, hoTen) {
+        if (!confirm(`Bạn có chắc muốn gỡ sinh viên "${hoTen}" khỏi danh sách lớp?`)) return;
+        const res = await fetch('/Manager/XoaSinhVienKhoiLop', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({ maNguoiDung: id })
+        });
+        const data = await res.json();
+        showTduToast(data.message, data.success ? 'success' : 'danger');
+        if (data.success) setTimeout(() => location.reload(), 800);
+    }
+</script>
+}

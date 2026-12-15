@@ -1,0 +1,269 @@
+@model List<ThanhDong_DRL_MVC.Models.PhieuRenLuyen>
+@{
+    ViewData["Title"] = "Duyệt Phiếu ĐRL Lớp";
+    var manager = ViewBag.Manager as ThanhDong_DRL_MVC.Models.NguoiDung;
+    var hocKy = ViewBag.HocKy as ThanhDong_DRL_MVC.Models.HocKy;
+    string trangThaiLoc = ViewBag.TrangThaiLoc as string ?? "";
+}
+
+<!-- 1. BANNER SÓNG CÔNG NGHỆ CHUẨN TDU -->
+<div class="tdu-wave-banner">
+    <div class="container-xl">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+                <span class="badge badge-tdu-blue px-3 py-1 rounded-pill mb-2">
+                    <i class="bi bi-ui-checks me-1"></i> THẨM ĐỊNH CẤP LỚP &amp; CỐ VẤN HỌC TẬP
+                </span>
+                <h4 class="fw-bold text-dark mb-1">DUYỆT PHIẾU RÈN LUYỆN LỚP @(manager?.MaLop)</h4>
+                <div class="small text-muted">
+                    <i class="bi bi-calendar3 me-1 text-primary"></i>@(hocKy?.TenHocKy ?? "Học kỳ hiện hành") &bull;
+                    Cán bộ phụ trách: <strong>@manager?.HoTen</strong>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap">
+                <a href="/Manager" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+                    <i class="bi bi-arrow-left me-1"></i> Về Tổng Quan
+                </a>
+                <a href="/Report/XuatExcelLop?maLop=@(manager?.MaLop)&maHocKy=@(hocKy?.MaHocKy)" class="btn btn-sm btn-tdu-success rounded-pill px-3">
+                    <i class="bi bi-file-earmark-excel-fill me-1"></i> Xuất Excel Lớp
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 2. NỘI DUNG BẢNG DUYỆT PHIẾU -->
+<div class="container-xl py-4">
+    <!-- Bộ lọc trạng thái -->
+    <div class="tdu-card p-3 mb-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+            <div class="d-flex gap-2 flex-wrap">
+                <a href="/Manager/DuyetPhieuLop" class="btn btn-sm @(string.IsNullOrEmpty(trangThaiLoc) ? "btn-tdu-primary" : "btn-light border") rounded-pill px-3">
+                    Tất cả
+                </a>
+                <a href="/Manager/DuyetPhieuLop?trangThai=ChoLopDuyet" class="btn btn-sm @(trangThaiLoc == "ChoLopDuyet" ? "btn-warning text-dark fw-bold" : "btn-light border") rounded-pill px-3">
+                    Chờ Lớp duyệt
+                </a>
+                <a href="/Manager/DuyetPhieuLop?trangThai=ChoCVHTDuyet" class="btn btn-sm @(trangThaiLoc == "ChoCVHTDuyet" ? "btn-info text-dark fw-bold" : "btn-light border") rounded-pill px-3">
+                    Chờ CVHT duyệt
+                </a>
+                <a href="/Manager/DuyetPhieuLop?trangThai=ChoTruongDuyet" class="btn btn-sm @(trangThaiLoc == "ChoTruongDuyet" ? "btn-tdu-success" : "btn-light border") rounded-pill px-3">
+                    Đã chuyển Trường
+                </a>
+            </div>
+            <div class="small text-muted">
+                Tổng cộng: <strong class="text-dark">@(Model?.Count ?? 0)</strong> phiếu
+            </div>
+        </div>
+    </div>
+
+    <!-- Bảng danh sách phiếu -->
+    <div class="tdu-card overflow-hidden">
+        <div class="tdu-card-header">
+            <span><i class="bi bi-table text-primary me-2"></i>Danh Sách Phiếu ĐRL Sinh Viên</span>
+            <span class="badge badge-tdu-blue">Lớp @(manager?.MaLop)</span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table tdu-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-3">STT</th>
+                        <th>Mã SV</th>
+                        <th>Họ và tên</th>
+                        <th class="text-center">SV Tự Chấm</th>
+                        <th class="text-center">Lớp Chấm</th>
+                        <th class="text-center">CVHT Chấm</th>
+                        <th class="text-center">Trường Chốt</th>
+                        <th class="text-center">Xếp loại</th>
+                        <th class="text-center">Trạng thái</th>
+                        <th class="text-end pe-3">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody class="small">
+                    @if (Model != null && Model.Any())
+                    {
+                        int idx = 1;
+                        foreach (var p in Model)
+                        {
+                            <tr>
+                                <td class="ps-3 text-muted">@(idx++)</td>
+                                <td class="fw-bold text-primary">@p.SinhVien?.MaDinhDanh</td>
+                                <td class="fw-semibold text-dark">@p.SinhVien?.HoTen</td>
+                                <td class="text-center fw-bold text-primary">@p.TongDiemSinhVienCham</td>
+                                <td class="text-center fw-bold text-warning">@p.TongDiemLopDuyet</td>
+                                <td class="text-center fw-bold text-info">@p.TongDiemCVHTDuyet</td>
+                                <td class="text-center fw-bold text-success">@p.TongDiemChinhThuc</td>
+                                <td class="text-center">
+                                    <span class="badge bg-light text-dark border">@(p.XepLoaiRenLuyen ?? "Chưa chấm")</span>
+                                </td>
+                                <td class="text-center">
+                                    @{
+                                        string bColor = p.TrangThaiPhieu switch {
+                                            "ChoLopDuyet" => "badge-tdu-warning",
+                                            "ChoCVHTDuyet" => "badge bg-info bg-opacity-10 text-info border border-info border-opacity-25",
+                                            "ChoTruongDuyet" => "badge-tdu-blue",
+                                            "DaDuyet" => "badge-tdu-success",
+                                            "BiTraLai" => "badge-tdu-danger",
+                                            _ => "badge bg-secondary"
+                                        };
+                                    }
+                                    <span class="badge @bColor px-2 py-1">@p.TrangThaiPhieu</span>
+                                </td>
+                                <td class="text-end pe-3">
+                                    <div class="d-inline-flex gap-1">
+                                        <button type="button" class="btn btn-sm btn-tdu-primary rounded-pill px-3" onclick="moModalDuyetLop(@p.MaPhieu)">
+                                            <i class="bi bi-pencil-square me-1"></i> Chấm &amp; Duyệt
+                                        </button>
+                                        <a href="/Report/XuatPhieuPdf?maPhieu=@p.MaPhieu" target="_blank" class="btn btn-sm btn-outline-danger rounded-pill px-2" title="Xuất PDF">
+                                            <i class="bi bi-file-earmark-pdf"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="10" class="text-center text-muted py-5">
+                                <i class="bi bi-inbox fs-2 d-block mb-2 opacity-50"></i>
+                                Không tìm thấy phiếu nào theo tiêu chí lọc.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL CHẤM & DUYỆT PHIẾU TRỰC TIẾP CẤP LỚP / CVHT -->
+<div class="modal fade" id="modalDuyetLop" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content border-0 shadow rounded-4">
+            <div class="modal-header bg-primary text-white">
+                <div>
+                    <h6 class="modal-title fw-bold mb-0">
+                        <i class="bi bi-check2-square me-2"></i>Thẩm định Phiếu ĐRL: <span id="mlTenSv"></span> (<span id="mlMsv"></span>)
+                    </h6>
+                    <small class="opacity-75">Trạng thái: <span id="mlTrangThai"></span> &bull; Tổng điểm: <strong id="mlTongDiem">0</strong>/100đ</small>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-3 bg-light" id="mlDanhSachMuc">
+                <!-- Nạp động bằng Fetch API -->
+            </div>
+            <div class="modal-footer bg-white d-flex justify-content-between">
+                <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-bold" onclick="duyetChuyenCap('TraLai')">
+                    <i class="bi bi-arrow-return-left me-1"></i> Trả Lại Yêu Cầu Sửa
+                </button>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-sm btn-light border rounded-pill px-3" data-bs-dismiss="modal">Đóng</button>
+                    <button type="button" class="btn btn-sm btn-tdu-success rounded-pill px-4 fw-bold" onclick="duyetChuyenCap('DuyetChuyenCap')">
+                        <i class="bi bi-check-circle-fill me-1"></i> Duyệt &amp; Chuyển Cấp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    let currentMaPhieu = 0;
+    const modalDuyetLopEl = new bootstrap.Modal(document.getElementById('modalDuyetLop'));
+
+    async function moModalDuyetLop(maPhieu) {
+        currentMaPhieu = maPhieu;
+        try {
+            const res = await fetch('/Manager/GetChiTietPhieu?maPhieu=' + maPhieu);
+            const data = await res.json();
+            if (!data.success) {
+                showTduToast(data.message || 'Không tải được chi tiết phiếu.', 'danger');
+                return;
+            }
+            document.getElementById('mlTenSv').innerText = data.phieu.hoTen;
+            document.getElementById('mlMsv').innerText = data.phieu.maDinhDanh;
+            document.getElementById('mlTrangThai').innerText = data.phieu.trangThai;
+            document.getElementById('mlTongDiem').innerText = data.phieu.tongCvht || data.phieu.tongLop || data.phieu.tongSv;
+
+            let html = '';
+            data.chiTiets.forEach(c => {
+                const valCham = c.diemLop || c.diemSinhVien;
+                html += `
+                <div class="tdu-card p-3 mb-2">
+                    <div class="row g-2 align-items-center">
+                        <div class="col-12 col-md-7">
+                            <div class="fw-bold small text-dark">[${c.kyHieuMuc}] ${c.tenMuc}</div>
+                            <div class="small text-muted mt-1">
+                                SV chấm: <strong class="text-primary">${c.diemSinhVien}đ</strong> |
+                                Lớp: <strong>${c.diemLop}đ</strong> |
+                                CVHT: <strong>${c.diemCVHT}đ</strong> |
+                                Tối đa: <strong>${c.diemToiDa}đ</strong>
+                            </div>
+                            ${c.duLieuAI ? `<div class="small text-secondary mt-1"><i class="bi bi-robot text-primary me-1"></i>AI đọc: ${c.duLieuAI}</div>` : ''}
+                            ${c.canhBaoAI ? `<div class="small text-danger fw-semibold mt-1"><i class="bi bi-shield-exclamation me-1"></i>${c.canhBaoAI}</div>` : ''}
+                        </div>
+                        <div class="col-12 col-md-5 d-flex align-items-center justify-content-md-end gap-2 flex-wrap">
+                            ${c.duongDanMinhChung ? `<a href="${c.duongDanMinhChung}" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill px-3"><i class="bi bi-eye me-1"></i>Xem minh chứng</a>` : '<span class="badge bg-light text-muted border">Không có tệp</span>'}
+                            <div class="input-group input-group-sm" style="max-width: 135px;">
+                                <input type="number" class="form-control text-center fw-bold" value="${valCham}" min="0" max="${c.diemToiDa}"
+                                       onchange="luuDiemDuyetMuc(${c.maChiTiet}, this.value)" />
+                                <span class="input-group-text">/${c.diemToiDa}đ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+            });
+            document.getElementById('mlDanhSachMuc').innerHTML = html;
+            modalDuyetLopEl.show();
+        } catch (err) {
+            showTduToast('Lỗi kết nối: ' + err.message, 'danger');
+        }
+    }
+
+    async function luuDiemDuyetMuc(maChiTiet, diem) {
+        try {
+            const res = await fetch('/Manager/ChamDiemMuc', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ maChiTiet: maChiTiet, diem: diem })
+            });
+            const data = await res.json();
+            if (data.success) {
+                document.getElementById('mlTongDiem').innerText = data.tongDiem;
+                showTduToast('Đã lưu điểm mục thành công!', 'success');
+            } else {
+                showTduToast(data.message || 'Không thể lưu điểm.', 'danger');
+            }
+        } catch (err) {
+            showTduToast('Lỗi: ' + err.message, 'danger');
+        }
+    }
+
+    async function duyetChuyenCap(hanhDong) {
+        let lyDo = '';
+        if (hanhDong === 'TraLai') {
+            lyDo = prompt('Nhập lý do trả lại phiếu yêu cầu sinh viên chỉnh sửa:');
+            if (!lyDo) return;
+        } else {
+            if (!confirm('Xác nhận duyệt và chuyển phiếu lên cấp tiếp theo?')) return;
+        }
+
+        try {
+            const res = await fetch('/Manager/DuyetChuyenCap', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ maPhieu: currentMaPhieu, hanhDong: hanhDong, lyDoTraLai: lyDo })
+            });
+            const data = await res.json();
+            showTduToast(data.message, data.success ? 'success' : 'danger');
+            if (data.success) setTimeout(() => location.reload(), 800);
+        } catch (err) {
+            showTduToast('Lỗi: ' + err.message, 'danger');
+        }
+    }
+</script>
+}

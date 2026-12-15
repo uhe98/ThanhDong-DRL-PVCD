@@ -1,0 +1,540 @@
+@model List<ThanhDong_DRL_MVC.Models.PhieuRenLuyen>
+@{
+    ViewData["Title"] = "Thẩm định Điểm Rèn Luyện Toàn trường";
+    var hocKy = ViewBag.HocKy as ThanhDong_DRL_MVC.Models.HocKy;
+    var khoas = ViewBag.Khoas as List<ThanhDong_DRL_MVC.Models.Khoa> ?? new();
+    var lops = ViewBag.Lops as List<ThanhDong_DRL_MVC.Models.LopHanhChinh> ?? new();
+    var nhoms = ViewBag.Nhoms as List<ThanhDong_DRL_MVC.Models.NhomTieuChi> ?? new();
+
+    string maKhoaChon = ViewBag.MaKhoaChon as string ?? "";
+    string maLopChon = ViewBag.MaLopChon as string ?? "";
+    string trangThaiChon = ViewBag.TrangThaiChon as string ?? "";
+    bool chiXemCanhBao = ViewBag.ChiXemCanhBaoAi == true;
+}
+
+<!-- 1. DẢI BANNER HỌA TIẾT SÓNG CÔNG NGHỆ CHUẨN TDU (ABSTRACT BLUE WAVE) -->
+<div class="tdu-wave-banner">
+    <div class="container-xl">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+                <span class="badge badge-tdu-danger px-3 py-1 rounded-pill mb-2 fw-bold">
+                    <i class="bi bi-shield-lock-fill me-1"></i> PHÒNG GDCT &amp; CÔNG TÁC SINH VIÊN (APPROVER)
+                </span>
+                <h4 class="fw-bold mb-1 text-dark">THẨM ĐỊNH &amp; CHỐT ĐIỂM RÈN LUYỆN TOÀN TRƯỜNG</h4>
+                <div class="small text-muted">
+                    <i class="bi bi-calendar3 me-1 text-primary"></i>@(hocKy?.TenHocKy ?? "Học kỳ 1 2025-2026") &bull; 
+                    Trạng thái sổ: 
+                    <strong class="@(hocKy?.DaKhoaSo == true ? "text-danger" : "text-success")">
+                        @(hocKy?.DaKhoaSo == true ? "ĐÃ KHÓA SỔ HỌC KỲ" : "ĐANG MỞ THẨM ĐỊNH")
+                    </strong>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap">
+                <button class="btn btn-warning rounded-pill px-3 fw-bold text-dark shadow-sm" onclick="moModalNhapDieuChinh()">
+                    <i class="bi bi-award-fill me-1"></i> Điểm Thưởng / Kỷ Luật
+                </button>
+                <a href="/Report/XuatExcelToanTruong?maHocKy=@(hocKy?.MaHocKy)" class="btn btn-tdu-success rounded-pill px-3 shadow-sm">
+                    <i class="bi bi-file-earmark-excel-fill me-1"></i> Xuất Báo Cáo Excel
+                </a>
+                @if (hocKy?.DaKhoaSo == false)
+                {
+                    <button class="btn btn-danger rounded-pill px-3 fw-bold shadow-sm" onclick="khoaSoHocKyApprover(@hocKy?.MaHocKy)">
+                        <i class="bi bi-lock-fill me-1"></i> Khóa Sổ Học Kỳ
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-xl py-4">
+    <!-- 2. BỐN THẺ THỐNG KÊ NHANH CHUẨN TDU -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="tdu-card p-3 h-100 border-start border-4 border-primary">
+                <div class="text-muted small fw-semibold text-uppercase">Tổng sinh viên</div>
+                <div class="display-6 fw-bold text-dark mt-1">@ViewBag.TongSv</div>
+                <div class="small text-muted mt-1"><i class="bi bi-people me-1"></i>Toàn trường</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="tdu-card p-3 h-100 border-start border-4 border-warning">
+                <div class="text-muted small fw-semibold text-uppercase">Chờ Trường duyệt</div>
+                <div class="display-6 fw-bold text-warning mt-1">@ViewBag.PhieuChoTruong</div>
+                <div class="small text-muted mt-1"><i class="bi bi-hourglass-split me-1"></i>Cần xử lý</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="tdu-card p-3 h-100 border-start border-4 border-success">
+                <div class="text-muted small fw-semibold text-uppercase">Đã chốt chính thức</div>
+                <div class="display-6 fw-bold text-success mt-1">@ViewBag.PhieuDaDuyet</div>
+                <div class="small text-muted mt-1"><i class="bi bi-check2-circle me-1"></i>Đã phê duyệt</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="tdu-card p-3 h-100 border-start border-4 border-danger">
+                <div class="text-muted small fw-semibold text-uppercase">Cảnh báo AI OCR</div>
+                <div class="display-6 fw-bold text-danger mt-1">@ViewBag.PhieuCanhBaoAi</div>
+                <div class="small text-muted mt-1"><i class="bi bi-shield-alert me-1"></i>Nghi vấn trùng/lệch</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. BỘ LỌC ĐA TIÊU CHÍ -->
+    <div class="tdu-card p-3 mb-4">
+        <form method="get" action="/Approver/Index" class="row g-2 align-items-end">
+            <div class="col-12 col-md-3">
+                <label class="form-label small fw-semibold text-secondary">Khoa đào tạo:</label>
+                <select name="maKhoa" class="form-select form-select-sm rounded-pill" onchange="this.form.submit()">
+                    <option value="">-- Tất cả Khoa --</option>
+                    @foreach (var k in khoas)
+                    {
+                        <option value="@k.MaKhoa" selected="@(k.MaKhoa == maKhoaChon)">@k.TenKhoa</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-12 col-md-3">
+                <label class="form-label small fw-semibold text-secondary">Lớp hành chính:</label>
+                <select name="maLop" class="form-select form-select-sm rounded-pill" onchange="this.form.submit()">
+                    <option value="">-- Tất cả Lớp --</option>
+                    @foreach (var l in lops)
+                    {
+                        <option value="@l.MaLop" selected="@(l.MaLop == maLopChon)">@l.TenLop (@l.MaLop)</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-12 col-md-3">
+                <label class="form-label small fw-semibold text-secondary">Trạng thái phiếu:</label>
+                <select name="trangThai" class="form-select form-select-sm rounded-pill" onchange="this.form.submit()">
+                    <option value="">-- Tất cả trạng thái --</option>
+                    <option value="ChoTruongDuyet" selected="@(trangThaiChon == "ChoTruongDuyet")">Chờ Trường duyệt</option>
+                    <option value="ChoCVHTDuyet" selected="@(trangThaiChon == "ChoCVHTDuyet")">Chờ CVHT duyệt</option>
+                    <option value="ChoLopDuyet" selected="@(trangThaiChon == "ChoLopDuyet")">Chờ Lớp duyệt</option>
+                    <option value="DaDuyet" selected="@(trangThaiChon == "DaDuyet")">Đã duyệt (Chính thức)</option>
+                    <option value="BiTraLai" selected="@(trangThaiChon == "BiTraLai")">Bị trả lại</option>
+                </select>
+            </div>
+
+            <div class="col-12 col-md-3">
+                <div class="form-check mb-1">
+                    <input class="form-check-input" type="checkbox" name="chiXemCanhBaoAi" value="true" id="chkAi" 
+                           checked="@chiXemCanhBao" onchange="this.form.submit()" />
+                    <label class="form-check-label small fw-bold text-danger" for="chkAi">
+                        <i class="bi bi-shield-exclamation me-1"></i> Chỉ xem phiếu có Cảnh báo AI
+                    </label>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- 4. BẢNG DANH SÁCH PHIẾU ĐRL TOÀN TRƯỜNG -->
+    <div class="tdu-card overflow-hidden">
+        <div class="tdu-card-header">
+            <span><i class="bi bi-table me-2 text-primary"></i>Danh sách Phiếu Rèn Luyện Toàn Trường (@(Model?.Count ?? 0) phiếu)</span>
+            <span class="badge badge-tdu-blue">Học kỳ: @(hocKy?.TenHocKy)</span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light small text-secondary">
+                    <tr>
+                        <th class="ps-3">MSSV</th>
+                        <th>Họ và tên</th>
+                        <th>Lớp</th>
+                        <th class="text-center">SV Chấm</th>
+                        <th class="text-center">Lớp Duyệt</th>
+                        <th class="text-center">CVHT</th>
+                        <th class="text-center">Chính thức</th>
+                        <th class="text-center">Xếp loại</th>
+                        <th class="text-center">Cảnh báo AI</th>
+                        <th class="text-center">Trạng thái</th>
+                        <th class="text-end pe-3">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody class="small">
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var p in Model)
+                        {
+                            bool coCanhBaoAi = p.ChiTietPhieus.Any(c => !string.IsNullOrEmpty(c.CanhBaoAI) || c.PhatHienTrungLapAI);
+
+                            <tr class="@(coCanhBaoAi ? "table-danger bg-opacity-25" : "")">
+                                <td class="ps-3 fw-bold text-primary">@p.SinhVien?.MaDinhDanh</td>
+                                <td class="fw-semibold text-dark">@p.SinhVien?.HoTen</td>
+                                <td><span class="badge bg-light text-dark border">@p.SinhVien?.MaLop</span></td>
+                                <td class="text-center fw-bold">@p.TongDiemSinhVienCham</td>
+                                <td class="text-center fw-bold text-warning">@p.TongDiemLopDuyet</td>
+                                <td class="text-center fw-bold text-info">@p.TongDiemCVHTDuyet</td>
+                                <td class="text-center fw-bold text-success fs-6">
+                                    @(p.TrangThaiPhieu == "DaDuyet" ? p.TongDiemChinhThuc.ToString() : "-")
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge @(p.XepLoaiRenLuyen switch {
+                                        "XuatSac" => "bg-success",
+                                        "Tot" => "bg-primary",
+                                        "Kha" => "bg-info text-dark",
+                                        "TrungBinh" => "bg-warning text-dark",
+                                        _ => "bg-secondary"
+                                    }) px-2 py-1">
+                                        @(p.XepLoaiRenLuyen ?? "Chưa chấm")
+                                    </span>
+                                </td>
+                                <td class="text-center">
+                                    @if (coCanhBaoAi)
+                                    {
+                                        <span class="badge bg-danger" title="Phát hiện trùng tệp SHA-256 hoặc lệch tên/MSSV">
+                                            <i class="bi bi-shield-alert me-1"></i> Nghi vấn
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success bg-opacity-10 text-success">
+                                            <i class="bi bi-shield-check me-1"></i> An toàn
+                                        </span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge @(p.TrangThaiPhieu switch {
+                                        "ChoTruongDuyet" => "bg-warning text-dark",
+                                        "ChoCVHTDuyet" => "bg-info text-dark",
+                                        "ChoLopDuyet" => "bg-secondary text-white",
+                                        "DaDuyet" => "bg-success",
+                                        "BiTraLai" => "bg-danger",
+                                        _ => "bg-light text-dark border"
+                                    }) px-2 py-1">
+                                        @p.TrangThaiPhieu
+                                    </span>
+                                </td>
+                                <td class="text-end pe-3">
+                                    <div class="d-inline-flex gap-1">
+                                        <!-- Nút mở Split-Screen Document Viewer -->
+                                        <button class="btn btn-sm btn-tdu-primary rounded-pill px-3 shadow-sm" 
+                                                onclick="moModalDocumentViewer(@p.MaPhieu)">
+                                            <i class="bi bi-eye-fill me-1"></i> Thẩm Định
+                                        </button>
+                                        <a href="/Report/XuatPhieuPdf?maPhieu=@p.MaPhieu" target="_blank" 
+                                           class="btn btn-sm btn-outline-danger rounded-pill px-2" title="Xuất PDF A4">
+                                            <i class="bi bi-file-pdf"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="11" class="text-center py-4 text-muted">
+                                Không tìm thấy phiếu rèn luyện nào khớp với bộ lọc.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- ========================================================================= -->
+<!-- 5. MODAL DOCUMENT VIEWER CHIA ĐÔI MÀN HÌNH (SPLIT-SCREEN MODAL CHUẨN TDU) -->
+<!-- ========================================================================= -->
+<div class="modal fade" id="modalDocViewer" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog modal-fullscreen">
+        <div class="modal-content border-0">
+            <!-- Modal Header -->
+            <div class="modal-header bg-primary text-white py-2 px-3">
+                <div class="d-flex align-items-center gap-3">
+                    <span class="badge bg-warning text-dark fw-bold">DOCUMENT VIEWER &bull; AI OCR</span>
+                    <div>
+                        <h6 class="mb-0 fw-bold">
+                            Thẩm định: <span id="mvTenSv"></span> (<span id="mvMsv"></span>) - Lớp: <span id="mvLop"></span>
+                        </h6>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                    <span class="small">Điểm hiện tại: <strong id="mvTongDiem" class="fs-5 text-warning">0</strong>/100đ</span>
+                    <span class="badge bg-light text-dark" id="mvXepLoai">Chưa xếp loại</span>
+                    <button type="button" class="btn-close btn-close-white ms-3" data-bs-dismiss="modal"></button>
+                </div>
+            </div>
+
+            <!-- Modal Body (Chia đôi màn hình) -->
+            <div class="modal-body p-0">
+                <div class="row g-0 h-100">
+                    <!-- CỘT TRÁI: DOCUMENT VIEWER (Ảnh hoặc PDF) -->
+                    <div class="col-12 col-lg-7 border-end d-flex flex-column h-100 bg-dark position-relative">
+                        <div class="p-2 bg-secondary bg-opacity-25 text-white d-flex justify-content-between align-items-center border-bottom border-secondary">
+                            <span class="small fw-semibold text-truncate">
+                                <i class="bi bi-file-earmark-text me-1 text-warning"></i>
+                                Tệp đang xem: <span id="mvDocFileName">Chưa chọn tệp</span>
+                            </span>
+                            <div class="d-flex align-items-center gap-2">
+                                <div id="mvDocAiBadges"></div>
+                                <a href="#" id="mvDocOpenTab" target="_blank" class="btn btn-sm btn-outline-light py-0 px-2 small">
+                                    <i class="bi bi-box-arrow-up-right me-1"></i> Mở tab mới
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="flex-grow-1 position-relative overflow-hidden d-flex align-items-center justify-content-center bg-dark">
+                            <div id="mvNoDocPlaceholder" class="text-center text-white-50 p-4">
+                                <i class="bi bi-file-earmark-arrow-up fs-1 d-block mb-2 opacity-50"></i>
+                                Bấm vào nút <strong>"Xem tệp &amp; AI"</strong> ở cột bên phải để xem trực tiếp minh chứng tại đây.
+                            </div>
+                            <iframe id="mvIframe" src="" class="w-100 h-100 border-0" style="background-color: #2D3748;"></iframe>
+                        </div>
+                    </div>
+
+                    <!-- CỘT PHẢI: KẾT QUẢ AI & DUYỆT ĐIỂM -->
+                    <div class="col-12 col-lg-5 d-flex flex-column h-100 bg-light">
+                        <div class="p-3 bg-white border-bottom">
+                            <h6 class="fw-bold mb-1 text-primary">
+                                <i class="bi bi-robot me-1"></i>Đối chiếu AI OCR &amp; Danh sách Tiêu chí
+                            </h6>
+                            <small class="text-muted">Kiểm tra kết quả bóc tách họ tên, MSSV và cảnh báo mã băm SHA-256 trùng lặp</small>
+                        </div>
+
+                        <!-- Danh sách các mục tiêu chí của phiếu -->
+                        <div class="flex-grow-1 overflow-auto p-3" id="mvDanhSachMuc" style="max-height: calc(100vh - 190px);">
+                            <!-- Nạp động qua JavaScript -->
+                        </div>
+
+                        <!-- Footer duyệt của Thẩm định viên -->
+                        <div class="p-3 bg-white border-top mt-auto d-flex justify-content-between align-items-center">
+                            <button type="button" class="btn btn-outline-danger rounded-pill px-3 fw-bold btn-sm" onclick="moModalTraLaiApprover()">
+                                <i class="bi bi-arrow-return-left me-1"></i> Trả Lại Yêu Cầu Sửa
+                            </button>
+                            <button type="button" class="btn btn-tdu-primary rounded-pill px-4 fw-bold shadow" onclick="chotDuyetApprover()">
+                                <i class="bi bi-check2-circle me-1"></i> DUYỆT CHỐT ĐIỂM CHÍNH THỨC
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Điểm Thưởng / Kỷ Luật -->
+<div class="modal fade" id="modalNhapDC" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow rounded-4">
+            <div class="modal-header bg-warning text-dark">
+                <h6 class="modal-title fw-bold"><i class="bi bi-award-fill me-2"></i>Quyết Định Điểm Thưởng / Kỷ Luật Toàn Trường</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Mã sinh viên (MSSV):</label>
+                    <input type="text" id="dcMsv" class="form-control rounded-3" placeholder="Ví dụ: 2110001" required />
+                </div>
+                <div class="row g-2 mb-3">
+                    <div class="col-6">
+                        <label class="form-label small fw-semibold">Loại điều chỉnh:</label>
+                        <select id="dcLoai" class="form-select rounded-3">
+                            <option value="Thuong">Điểm Thưởng (+)</option>
+                            <option value="KyLuat">Kỷ Luật (-)</option>
+                        </select>
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small fw-semibold">Số điểm:</label>
+                        <input type="number" id="dcSoDiem" class="form-control rounded-3" value="5" min="1" max="25" />
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Nhóm tiêu chí áp dụng:</label>
+                    <select id="dcNhom" class="form-select rounded-3">
+                        @foreach (var n in nhoms)
+                        {
+                            <option value="@n.MaNhom">Nhóm @n.ThuTu: @n.TenNhom</option>
+                        }
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Lý do điều chỉnh:</label>
+                    <input type="text" id="dcLyDo" class="form-control rounded-3" placeholder="Ví dụ: Đạt giải Nhì NCKH cấp Bộ..." required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Số Quyết định (nếu có):</label>
+                    <input type="text" id="dcSoQd" class="form-control rounded-3" placeholder="Ví dụ: 56/QĐ-ĐHTĐ" />
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-sm btn-light rounded-pill px-3" data-bs-dismiss="modal">Đóng</button>
+                <button type="button" class="btn btn-sm btn-primary rounded-pill px-4 fw-bold" onclick="luuQuyetDinhDieuChinh()">
+                    Lưu Quyết Định
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    let currentViewingPhieuId = 0;
+    const modalDocViewerEl = new bootstrap.Modal(document.getElementById('modalDocViewer'));
+    const modalNhapDCEl = new bootstrap.Modal(document.getElementById('modalNhapDC'));
+
+    function moModalNhapDieuChinh() {
+        modalNhapDCEl.show();
+    }
+
+    async function luuQuyetDinhDieuChinh() {
+        const msv = document.getElementById('dcMsv').value.trim();
+        const loai = document.getElementById('dcLoai').value;
+        const diem = document.getElementById('dcSoDiem').value;
+        const nhom = document.getElementById('dcNhom').value;
+        const lyDo = document.getElementById('dcLyDo').value.trim();
+        const soQd = document.getElementById('dcSoQd').value.trim();
+
+        if (!msv || !lyDo) {
+            alert('Vui lòng nhập Mã sinh viên và Lý do.');
+            return;
+        }
+
+        const formData = new URLSearchParams({
+            maDinhDanh: msv,
+            maNhom: nhom,
+            loaiDieuChinh: loai,
+            soDiem: diem,
+            lyDo: lyDo,
+            soQuyetDinh: soQd
+        });
+
+        try {
+            const res = await fetch('/Approver/NhapDiemDieuChinh', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: formData
+            });
+            const data = await res.json();
+            alert(data.message);
+            if (data.success) location.reload();
+        } catch (e) {
+            alert('Lỗi: ' + e.message);
+        }
+    }
+
+    async function moModalDocumentViewer(maPhieu) {
+        currentViewingPhieuId = maPhieu;
+        document.getElementById('mvIframe').src = '';
+        document.getElementById('mvNoDocPlaceholder').style.display = 'block';
+
+        try {
+            const res = await fetch('/Manager/GetChiTietPhieu?maPhieu=' + maPhieu);
+            const data = await res.json();
+            if (!data.success) {
+                alert(data.message);
+                return;
+            }
+
+            document.getElementById('mvTenSv').innerText = data.phieu.hoTen;
+            document.getElementById('mvMsv').innerText = data.phieu.maDinhDanh;
+            document.getElementById('mvLop').innerText = data.phieu.lop;
+            document.getElementById('mvTongDiem').innerText = data.phieu.tongTruong || data.phieu.tongCvht || data.phieu.tongLop || data.phieu.tongSv;
+            document.getElementById('mvXepLoai').innerText = data.phieu.xepLoai;
+
+            // Render danh sách tiêu chí
+            let html = '';
+            data.chiTiets.forEach(c => {
+                html += `
+                <div class="card p-3 border rounded-3 mb-2 bg-white shadow-sm">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <div class="fw-bold small text-dark">[${c.kyHieuMuc}] ${c.tenMuc}</div>
+                            <div class="small text-muted mt-1">
+                                SV: <strong class="text-primary">${c.diemSinhVien}đ</strong> | 
+                                Lớp: <strong>${c.diemLop}đ</strong> | 
+                                CVHT: <strong>${c.diemCVHT}đ</strong> | 
+                                Trần: <strong>${c.diemToiDa}đ</strong>
+                            </div>
+                        </div>
+                        ${c.duongDanMinhChung ? `
+                            <button class="btn btn-sm btn-outline-primary rounded-pill px-3" 
+                                    onclick="previewFile('${c.duongDanMinhChung}', '${c.tenFileGoc}', '${c.duLieuAI || ''}', '${c.canhBaoAI || ''}', '${c.maBamTep || ''}', ${c.khopThongTinAI}, ${c.trungLapAI})">
+                                <i class="bi bi-file-earmark-check-fill me-1"></i> Xem tệp & AI
+                            </button>
+                        ` : '<span class="badge bg-light text-muted small">Không có tệp</span>'}
+                    </div>
+
+                    ${c.canhBaoAI ? `<div class="small text-danger mt-2 fw-semibold"><i class="bi bi-shield-alert me-1"></i>${c.canhBaoAI}</div>` : ''}
+                    ${c.duLieuAI ? `<div class="small text-secondary mt-1"><i class="bi bi-robot me-1"></i>AI đọc: ${c.duLieuAI}</div>` : ''}
+                </div>`;
+            });
+
+            document.getElementById('mvDanhSachMuc').innerHTML = html;
+            modalDocViewerEl.show();
+        } catch (e) {
+            alert('Lỗi tải dữ liệu: ' + e.message);
+        }
+    }
+
+    function previewFile(url, fileName, aiData, aiWarn, sha, khop, trung) {
+        document.getElementById('mvNoDocPlaceholder').style.display = 'none';
+        document.getElementById('mvIframe').src = url;
+        document.getElementById('mvDocOpenTab').href = url;
+        document.getElementById('mvDocFileName').innerText = fileName;
+
+        let badges = '';
+        if (khop) badges += '<span class="badge bg-success me-1"><i class="bi bi-check me-1"></i>Khớp tên/MSSV</span>';
+        if (trung) badges += '<span class="badge bg-danger me-1"><i class="bi bi-shield-exclamation me-1"></i>Trùng SHA-256</span>';
+        document.getElementById('mvDocAiBadges').innerHTML = badges;
+    }
+
+    async function chotDuyetApprover() {
+        if (!confirm('Bạn có chắc chắn muốn DUYỆT CHỐT ĐIỂM CHÍNH THỨC cho sinh viên này?')) return;
+
+        try {
+            const res = await fetch('/Approver/DuyetChotDiem', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ maPhieu: currentViewingPhieuId, hanhDong: 'ChotDuyet' })
+            });
+            const data = await res.json();
+            alert(data.message);
+            if (data.success) location.reload();
+        } catch (e) {
+            alert('Lỗi: ' + e.message);
+        }
+    }
+
+    async function moModalTraLaiApprover() {
+        const lyDo = prompt('Nhập lý do trả lại phiếu yêu cầu sinh viên / lớp chỉnh sửa:');
+        if (!lyDo) return;
+
+        try {
+            const res = await fetch('/Approver/DuyetChotDiem', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ maPhieu: currentViewingPhieuId, hanhDong: 'TraLai', lyDoTraLai: lyDo })
+            });
+            const data = await res.json();
+            alert(data.message);
+            if (data.success) location.reload();
+        } catch (e) {
+            alert('Lỗi: ' + e.message);
+        }
+    }
+
+    async function khoaSoHocKyApprover(maHocKy) {
+        if (!confirm('CẢNH BÁO: Bạn đang thực hiện KHÓA SỔ HỌC KỲ! Sau khi khóa sổ, toàn bộ điểm rèn luyện sẽ được đóng băng và sinh viên/cán bộ không thể chỉnh sửa. Bạn có chắc chắn muốn tiếp tục?')) return;
+
+        try {
+            const res = await fetch('/Approver/KhoaHocKy', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ maHocKy: maHocKy })
+            });
+            const data = await res.json();
+            alert(data.message);
+            if (data.success) location.reload();
+        } catch (e) {
+            alert('Lỗi: ' + e.message);
+        }
+    }
+</script>
+}

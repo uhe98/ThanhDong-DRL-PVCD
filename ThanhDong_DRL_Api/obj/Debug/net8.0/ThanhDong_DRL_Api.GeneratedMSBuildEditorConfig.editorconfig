@@ -1,0 +1,131 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = ThanhDong_DRL_Api
+build_property.RootNamespace = ThanhDong_DRL_Api
+build_property.ProjectDir = d:\HỌC TẬP\THỰC TẬP TN\KLTN\ĐRL&PVCD\ThanhDong_DRL_Api\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = d:\HỌC TẬP\THỰC TẬP TN\KLTN\ĐRL&PVCD\ThanhDong_DRL_Api
+build_property._RazorSourceGeneratorDebug = 
+
+[d:/HỌC TẬP/THỰC TẬP TN/KLTN/ĐRL&PVCD/ThanhDong_DRL_Api/Views/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[d:/HỌC TẬP/THỰC TẬP TN/KLTN/ĐRL&PVCD/ThanhDong_DRL_Api/Views/Admin/AuditLogs.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQXVkaXRMb2dzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[d:/HỌC TẬP/THỰC TẬP TN/KLTN/ĐRL&PVCD/ThanhDong_DRL_Api/Views/Admin/Config.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cQ29uZmlnLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[d:/HỌC TẬP/THỰC TẬP TN/KLTN/ĐRL&PVCD/ThanhDong_DRL_Api/Views/Admin/Dashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cRGFzaGJvYXJkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[d:/HỌC TẬP/THỰC TẬP TN/KLTN/ĐRL&PVCD/ThanhDong_DRL_Api/Views/Admin/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[d:/HỌC TẬP/THỰC TẬP TN/KLTN/ĐRL&PVCD/ThanhDong_DRL_Api/Views/Admin/QuyCheAI.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cUXV5Q2hlQUkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[d:/HỌC TẬP/THỰC TẬP TN/KLTN/ĐRL&PVCD/ThanhDong_DRL_Api/Views/Admin/Users.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cVXNlcnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[d:/HỌC TẬP/THỰC TẬP TN/KLTN/ĐRL&PVCD/ThanhDong_DRL_Api/Views/Approver/ChiTietThamDinh.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXBwcm92ZXJcQ2hpVGlldFRoYW1EaW5oLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[d:/HỌC TẬP/THỰC TẬP TN/KLTN/ĐRL&PVCD/ThanhDong_DRL_Api/Views/Approver/Dashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXBwcm92ZXJcRGFzaGJvYXJkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[d:/HỌC TẬP/THỰC TẬP TN/KLTN/ĐRL&PVCD/ThanhDong_DRL_Api/Views/Approver/Discipline.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXBwcm92ZXJcRGlzY2lwbGluZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[d:/HỌC TẬP/THỰC TẬP TN/KLTN/ĐRL&PVCD/ThanhDong_DRL_Api/Views/Approver/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXBwcm92ZXJcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[d:/HỌC TẬP/THỰC TẬP TN/KLTN/ĐRL&PVCD/ThanhDong_DRL_Api/Views/Approver/VerifyProofs.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXBwcm92ZXJcVmVyaWZ5UHJvb2ZzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[d:/HỌC TẬP/THỰC TẬP TN/KLTN/ĐRL&PVCD/ThanhDong_DRL_Api/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[d:/HỌC TẬP/THỰC TẬP TN/KLTN/ĐRL&PVCD/ThanhDong_DRL_Api/Views/Manager/ChiTietPhieuDuyet.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFuYWdlclxDaGlUaWV0UGhpZXVEdXlldC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[d:/HỌC TẬP/THỰC TẬP TN/KLTN/ĐRL&PVCD/ThanhDong_DRL_Api/Views/Manager/ChuaDuyetQuyen.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFuYWdlclxDaHVhRHV5ZXRRdXllbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[d:/HỌC TẬP/THỰC TẬP TN/KLTN/ĐRL&PVCD/ThanhDong_DRL_Api/Views/Manager/DashboardCLB.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFuYWdlclxEYXNoYm9hcmRDTEIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[d:/HỌC TẬP/THỰC TẬP TN/KLTN/ĐRL&PVCD/ThanhDong_DRL_Api/Views/Manager/DashboardLop.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFuYWdlclxEYXNoYm9hcmRMb3AuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[d:/HỌC TẬP/THỰC TẬP TN/KLTN/ĐRL&PVCD/ThanhDong_DRL_Api/Views/Manager/DuyetPhieuLop.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFuYWdlclxEdXlldFBoaWV1TG9wLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[d:/HỌC TẬP/THỰC TẬP TN/KLTN/ĐRL&PVCD/ThanhDong_DRL_Api/Views/Manager/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFuYWdlclxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[d:/HỌC TẬP/THỰC TẬP TN/KLTN/ĐRL&PVCD/ThanhDong_DRL_Api/Views/Manager/QuanLyHoatDong.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFuYWdlclxRdWFuTHlIb2F0RG9uZy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[d:/HỌC TẬP/THỰC TẬP TN/KLTN/ĐRL&PVCD/ThanhDong_DRL_Api/Views/Manager/QuanLyLop.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWFuYWdlclxRdWFuTHlMb3AuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[d:/HỌC TẬP/THỰC TẬP TN/KLTN/ĐRL&PVCD/ThanhDong_DRL_Api/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[d:/HỌC TẬP/THỰC TẬP TN/KLTN/ĐRL&PVCD/ThanhDong_DRL_Api/Views/Student/Dashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3R1ZGVudFxEYXNoYm9hcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[d:/HỌC TẬP/THỰC TẬP TN/KLTN/ĐRL&PVCD/ThanhDong_DRL_Api/Views/Student/HoatDongPVCD.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3R1ZGVudFxIb2F0RG9uZ1BWQ0QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[d:/HỌC TẬP/THỰC TẬP TN/KLTN/ĐRL&PVCD/ThanhDong_DRL_Api/Views/Student/HoSo.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3R1ZGVudFxIb1NvLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[d:/HỌC TẬP/THỰC TẬP TN/KLTN/ĐRL&PVCD/ThanhDong_DRL_Api/Views/Student/PhieuRenLuyen.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3R1ZGVudFxQaGlldVJlbkx1eWVuLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[d:/HỌC TẬP/THỰC TẬP TN/KLTN/ĐRL&PVCD/ThanhDong_DRL_Api/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[d:/HỌC TẬP/THỰC TẬP TN/KLTN/ĐRL&PVCD/ThanhDong_DRL_Api/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 

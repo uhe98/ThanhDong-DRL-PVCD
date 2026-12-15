@@ -1,0 +1,207 @@
+@{
+    Layout = null;
+    ViewData["Title"] = "Đăng nhập Hệ thống ĐRL & PVCĐ";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Trường Đại học Thành Đông</title>
+
+    <!-- Bootstrap 5.3.3 & Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+    <!-- Google Fonts: Be Vietnam Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS Chuẩn nhận diện TDU -->
+    <link href="/css/site.css" rel="stylesheet" />
+    <style>
+        .login-page-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--tdu-bg);
+        }
+
+        .login-hero-card {
+            background: #FFFFFF;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px -5px rgba(15, 23, 42, 0.12);
+            border: 1px solid var(--tdu-border);
+            overflow: hidden;
+        }
+
+        .quick-user-badge {
+            background-color: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+            width: 100%;
+        }
+
+        .quick-user-badge:hover {
+            background-color: rgba(0, 119, 230, 0.08);
+            border-color: var(--tdu-blue-primary);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="login-page-wrapper">
+
+    <!-- 1. THANH TOPBAR TRÊN CÙNG CHUẨN ĐH THÀNH ĐÔNG (36px, #0077E6) -->
+    <div class="tdu-topbar">
+        <div class="container-xl d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-mortarboard-fill text-warning"></i>
+                <span>Cổng Đăng Nhập Hệ Thống ĐRL &amp; PVCĐ - Trường Đại học Thành Đông</span>
+            </div>
+            <div>
+                <a href="/launchpad.html" target="_blank">
+                    <i class="bi bi-info-circle me-1"></i>Xem bảng tài khoản đồ án KLTN
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. THANH HEADER (Nền trắng #FFFFFF, Logo TDU) -->
+    <header class="tdu-header py-2">
+        <div class="container-xl d-flex align-items-center justify-content-between">
+            <a class="text-decoration-none d-flex align-items-center gap-2" href="/">
+                <div class="tdu-logo-badge">
+                    <span>TDU</span>
+                </div>
+                <div>
+                    <div class="tdu-brand-title">TRƯỜNG ĐẠI HỌC THÀNH ĐÔNG</div>
+                    <div class="tdu-brand-sub">THANHDONG UNIVERSITY</div>
+                </div>
+            </a>
+            <a href="/" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+                <i class="bi bi-house-door-fill me-1"></i> Trang chủ
+            </a>
+        </div>
+    </header>
+
+    <!-- 3. DẢI BANNER HỌA TIẾT SÓNG CÔNG NGHỆ (ABSTRACT BLUE WAVE) -->
+    <div class="tdu-wave-banner">
+        <div class="container-xl text-center">
+            <span class="badge bg-primary bg-opacity-10 text-primary fw-bold px-3 py-1 rounded-pill mb-2">
+                <i class="bi bi-shield-lock-fill me-1"></i> XÁC THỰC NGƯỜI DÙNG PHÂN HỆ RBAC
+            </span>
+            <h3 class="fw-bold text-dark mb-1">ĐĂNG NHẬP HỆ THỐNG QUẢN LÝ ĐRL &amp; PVCĐ</h3>
+            <p class="text-muted small mb-0">Hỗ trợ 4 vai trò: Sinh viên &bull; Ban cán sự/CVHT/CLB &bull; Phòng GDCT&amp;CTSV &bull; Quản trị viên</p>
+        </div>
+    </div>
+
+    <!-- 4. KHU VỰC FORM ĐĂNG NHẬP -->
+    <main class="container-xl py-4 flex-grow-1 d-flex align-items-center justify-content-center">
+        <div class="row justify-content-center w-100">
+            <div class="col-12 col-md-8 col-lg-5 col-xl-4">
+                <div class="login-hero-card p-4">
+                    <div class="text-center mb-3">
+                        <div class="rounded-circle bg-primary bg-opacity-10 text-primary d-inline-flex align-items-center justify-content-center p-3 mb-2">
+                            <i class="bi bi-person-circle fs-2"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark mb-0">Đăng Nhập Tài Khoản</h5>
+                        <small class="text-muted">Nhập thông tin được Nhà trường cấp để tiếp tục</small>
+                    </div>
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger py-2 px-3 small d-flex align-items-center mb-3 rounded-3">
+                            <i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i>
+                            <div>@ViewBag.Error</div>
+                        </div>
+                    }
+
+                    <form method="post" action="/Account/Login">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold text-secondary" for="maDinhDanh">
+                                <i class="bi bi-person-fill text-primary me-1"></i> Mã sinh viên / Mã cán bộ:
+                            </label>
+                            <input type="text" class="form-control rounded-3" id="maDinhDanh" name="maDinhDanh" 
+                                   placeholder="Ví dụ: 2110001, ctsv01..." required autofocus />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold text-secondary" for="matKhau">
+                                <i class="bi bi-lock-fill text-primary me-1"></i> Mật khẩu:
+                            </label>
+                            <input type="password" class="form-control rounded-3" id="matKhau" name="matKhau" 
+                                   placeholder="Nhập mật khẩu (Mặc định: 123456)" required />
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="rememberMe" checked>
+                                <label class="form-check-label small text-muted" for="rememberMe">Ghi nhớ</label>
+                            </div>
+                            <span class="small text-muted">MK mẫu: <code>123456</code></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-tdu-primary w-100 py-2 fw-bold rounded-3 shadow-sm mb-3">
+                            <i class="bi bi-box-arrow-in-right me-1"></i> ĐĂNG NHẬP
+                        </button>
+                    </form>
+
+                    <!-- Điền nhanh tài khoản thử nghiệm -->
+                    <div class="border-top pt-3 mt-2">
+                        <div class="small fw-bold text-secondary mb-2 text-center">
+                            <i class="bi bi-lightning-charge-fill text-warning me-1"></i>Chọn nhanh tài khoản thử nghiệm:
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <button type="button" class="quick-user-badge" onclick="fillAccount('2110001', '123456')">
+                                    <div class="small fw-bold text-primary">Sinh viên</div>
+                                    <div class="text-muted" style="font-size: 0.72rem;">2110001</div>
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                <button type="button" class="quick-user-badge" onclick="fillAccount('bcs01', '123456')">
+                                    <div class="small fw-bold text-warning">Ban cán sự</div>
+                                    <div class="text-muted" style="font-size: 0.72rem;">bcs01</div>
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                <button type="button" class="quick-user-badge" onclick="fillAccount('cvht01', '123456')">
+                                    <div class="small fw-bold text-info">Cố vấn HT</div>
+                                    <div class="text-muted" style="font-size: 0.72rem;">cvht01</div>
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                <button type="button" class="quick-user-badge" onclick="fillAccount('ctsv01', '123456')">
+                                    <div class="small fw-bold text-danger">Phòng CTSV</div>
+                                    <div class="text-muted" style="font-size: 0.72rem;">ctsv01</div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 5. FOOTER CHUẨN TDU -->
+    <footer class="text-center py-3 text-muted small border-top bg-white">
+        &copy; @DateTime.Now.Year Trường Đại học Thành Đông &bull; Hệ thống ĐRL &amp; Phục vụ cộng đồng
+    </footer>
+
+    <script>
+        function fillAccount(username, pass) {
+            document.getElementById('maDinhDanh').value = username;
+            document.getElementById('matKhau').value = pass;
+        }
+    </script>
+</body>
+</html>

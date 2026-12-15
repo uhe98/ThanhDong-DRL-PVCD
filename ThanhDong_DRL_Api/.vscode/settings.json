@@ -1,0 +1,10 @@
+{
+  "dotnet.dotnetPath": "C:\\Users\\TK\\AppData\\Local\\Microsoft\\dotnet\\dotnet.exe",
+  "dotnetAcquisitionExtension.existingPaths": {
+    "dotnet": "C:\\Users\\TK\\AppData\\Local\\Microsoft\\dotnet\\dotnet.exe"
+  },
+  "terminal.integrated.env.windows": {
+    "PATH": "C:\\Users\\TK\\AppData\\Local\\Microsoft\\dotnet;${env:PATH}",
+    "DOTNET_ROOT": "C:\\Users\\TK\\AppData\\Local\\Microsoft\\dotnet"
+  }
+}

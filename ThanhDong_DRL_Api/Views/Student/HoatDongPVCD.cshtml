@@ -1,0 +1,255 @@
+@{
+    ViewData["Title"] = "Hoạt động & Giờ Phục Vụ Cộng Đồng (PVCĐ)";
+    var hoatDongs = ViewBag.HoatDongs as List<ThanhDong_DRL_MVC.Models.HoatDong> ?? new();
+    var daDangKys = ViewBag.DaDangKys as Dictionary<int, ThanhDong_DRL_MVC.Models.ThamGiaHoatDong> ?? new();
+    double tongGio = ViewBag.TongGio ?? 0.0;
+    double dinhMucKy = 24.0;
+    double pct = Math.Min(100.0, (tongGio / dinhMucKy) * 100);
+}
+
+<!-- 1. BANNER SÓNG CÔNG NGHỆ & TIẾN ĐỘ 24 GIỜ PVCĐ / 1 KỲ -->
+<div class="tdu-wave-banner">
+    <div class="container-xl">
+        <div class="row align-items-center g-3">
+            <div class="col-12 col-md-7">
+                <span class="badge badge-tdu-success px-3 py-1 rounded-pill mb-2">
+                    <i class="bi bi-heart-pulse-fill me-1"></i> PHONG TRÀO TÌNH NGUYỆN &amp; CỘNG ĐỒNG
+                </span>
+                <h4 class="fw-bold text-dark mb-1">HOẠT ĐỘNG &amp; GIỜ PHỤC VỤ CỘNG ĐỒNG (PVCĐ)</h4>
+                <p class="small text-muted mb-2">
+                    Định mức bắt buộc tại Trường Đại học Thành Đông: <strong>24 giờ / 1 học kỳ</strong>.
+                </p>
+                <button type="button" class="btn btn-sm btn-tdu-primary rounded-pill px-3 shadow-sm" data-bs-toggle="modal" data-bs-target="#modalMinhChungNgoaiTruong">
+                    <i class="bi bi-cloud-arrow-up-fill me-1"></i> Nộp minh chứng hoạt động ngoài trường (AI OCR)
+                </button>
+            </div>
+            <div class="col-12 col-md-5">
+                <div class="tdu-card p-3 border-success border-opacity-25 shadow-sm">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="small fw-semibold text-secondary">TIẾN ĐỘ HỌC KỲ HIỆN TẠI</span>
+                        <span class="fw-bold text-success fs-5">@tongGio.ToString("0.#") <span class="small text-muted">/ 24 giờ</span></span>
+                    </div>
+                    <div class="progress" style="height: 10px;">
+                        <div class="progress-bar bg-success rounded-pill" role="progressbar" style="width: @pct%;"></div>
+                    </div>
+                    <div class="d-flex justify-content-between small text-muted mt-1">
+                        <span>Hoàn thành: <strong>@pct.ToString("0")%</strong></span>
+                        <span>@(tongGio >= 24 ? "Đã hoàn thành định mức 24h/kỳ" : $"Còn thiếu {(24 - tongGio):0.#} giờ trong kỳ")</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 2. DANH SÁCH HOẠT ĐỘNG MỞ ĐĂNG KÝ -->
+<div class="container-xl py-4">
+    <!-- Thanh tìm kiếm & lọc nhanh -->
+    <div class="tdu-card p-3 mb-4">
+        <div class="row g-2 align-items-center">
+            <div class="col-12 col-md-6">
+                <div class="input-group input-group-sm">
+                    <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                    <input type="text" id="searchEventInput" class="form-control border-start-0" placeholder="Tìm kiếm tên hoạt động, địa điểm..." oninput="filterEvents()" />
+                </div>
+            </div>
+            <div class="col-12 col-md-6 d-flex justify-content-md-end gap-2 flex-wrap">
+                <button type="button" class="btn btn-sm btn-tdu-primary rounded-pill px-3 filter-btn" data-filter="all" onclick="setEventFilter('all', this)">Tất cả (@hoatDongs.Count)</button>
+                <button type="button" class="btn btn-sm btn-light border rounded-pill px-3 filter-btn" data-filter="registered" onclick="setEventFilter('registered', this)">Đã đăng ký (@daDangKys.Count)</button>
+                <button type="button" class="btn btn-sm btn-light border rounded-pill px-3 filter-btn" data-filter="open" onclick="setEventFilter('open', this)">Chưa đăng ký</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lưới Card Hoạt động -->
+    <div class="row g-3" id="eventGrid">
+        @if (hoatDongs.Any())
+        {
+            @foreach (var hd in hoatDongs)
+            {
+                bool isRegistered = daDangKys.ContainsKey(hd.MaHoatDong);
+                var thamGia = isRegistered ? daDangKys[hd.MaHoatDong] : null;
+                bool hetHan = DateTime.Now > hd.HanDangKy;
+
+                <div class="col-12 col-md-6 col-lg-4 event-card-col"
+                     data-status="@(isRegistered ? "registered" : "open")"
+                     data-search="@((hd.TenHoatDong + " " + hd.DiaDiem).ToLower())">
+                    <div class="tdu-card tdu-card-hover h-100 p-3 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+                            <span class="badge badge-tdu-success px-2 py-1 rounded-pill">
+                                <i class="bi bi-clock-fill me-1"></i>+@hd.SoGioQuyDinh giờ PVCĐ
+                            </span>
+                            <span class="badge badge-tdu-warning px-2 py-1 rounded-pill">
+                                <i class="bi bi-star-fill me-1"></i>+@hd.DiemDRLQuyDoi đ ĐRL
+                            </span>
+                        </div>
+
+                        <h6 class="fw-bold text-dark mb-2">@hd.TenHoatDong</h6>
+                        <p class="small text-secondary mb-3 flex-grow-1">
+                            @(string.IsNullOrEmpty(hd.MoTa) ? "Hoạt động phong trào Đoàn - Hội sinh viên Trường Đại học Thành Đông." : hd.MoTa)
+                        </p>
+
+                        <div class="small text-muted bg-light rounded-3 p-2 mb-3 d-flex flex-column gap-1">
+                            <div><i class="bi bi-geo-alt-fill me-1 text-danger"></i> <strong>Địa điểm:</strong> @hd.DiaDiem</div>
+                            <div><i class="bi bi-calendar-event me-1 text-primary"></i> <strong>Diễn ra:</strong> @hd.ThoiGianBatDau.ToString("dd/MM/yyyy HH:mm")</div>
+                            <div><i class="bi bi-hourglass-split me-1 text-warning"></i> <strong>Hạn ĐK:</strong> @hd.HanDangKy.ToString("dd/MM/yyyy HH:mm")</div>
+                        </div>
+
+                        <div class="pt-2 border-top mt-auto">
+                            @if (isRegistered)
+                            {
+                                <div class="d-flex justify-content-between align-items-center gap-2">
+                                    @if (thamGia?.TrangThaiXacNhan == "HoanThanh")
+                                    {
+                                        <span class="badge bg-success px-3 py-2 rounded-pill w-100">
+                                            <i class="bi bi-patch-check-fill me-1"></i>Đã hoàn thành (+@thamGia.SoGioDuocCong giờ)
+                                        </span>
+                                    }
+                                    else if (thamGia?.TrangThaiXacNhan == "ChuaThamGia")
+                                    {
+                                        <span class="badge badge-tdu-success px-2 py-1 rounded-pill">
+                                            <i class="bi bi-check-circle-fill me-1"></i>Đã đăng ký
+                                        </span>
+                                        <button class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-semibold" onclick="toggleDangKy(@hd.MaHoatDong)">
+                                            Hủy đăng ký
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-tdu-blue px-3 py-2 rounded-pill w-100">@thamGia?.TrangThaiXacNhan</span>
+                                    }
+                                </div>
+                            }
+                            else
+                            {
+                                <button class="btn btn-sm @(hetHan ? "btn-secondary" : "btn-tdu-primary") rounded-pill w-100 py-2 fw-bold"
+                                        @(hetHan ? "disabled" : "")
+                                        onclick="toggleDangKy(@hd.MaHoatDong)">
+                                    <i class="bi @(hetHan ? "bi-lock-fill" : "bi-plus-circle-fill") me-1"></i>
+                                    @(hetHan ? "Đã hết hạn đăng ký" : "Đăng ký tham gia ngay")
+                                </button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="tdu-card text-center py-5 text-muted">
+                    <i class="bi bi-calendar-x fs-1 d-block mb-2 opacity-50"></i>
+                    Hiện chưa có hoạt động nào đang mở đăng ký.
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Modal Nộp Minh Chứng Hoạt Động Ngoài Trường (Hiến máu / Thiện nguyện + AI OCR) -->
+<div class="modal fade" id="modalMinhChungNgoaiTruong" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow rounded-4">
+            <div class="modal-header bg-primary text-white">
+                <h6 class="modal-title fw-bold"><i class="bi bi-heart-pulse-fill me-2"></i>Nộp Minh Chứng Hoạt Động Ngoài Trường</h6>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="formNgoaiTruong" enctype="multipart/form-data">
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Tên hoạt động (VD: Hiến máu nhân đạo, Thiện nguyện địa phương...):</label>
+                        <input type="text" name="tenHoatDong" class="form-control form-control-sm rounded-3" required />
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-7">
+                            <label class="form-label small fw-semibold">Đơn vị / Địa điểm tổ chức:</label>
+                            <input type="text" name="diaDiem" class="form-control form-control-sm rounded-3" placeholder="VD: Viện Huyết học TW" required />
+                        </div>
+                        <div class="col-5">
+                            <label class="form-label small fw-semibold">Số giờ PVCĐ đề xuất:</label>
+                            <input type="number" name="soGioDeXuat" class="form-control form-control-sm rounded-3" value="8" min="1" max="20" step="0.5" required />
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold">Ảnh chụp / PDF Giấy chứng nhận (Quét AI OCR &amp; SHA-256):</label>
+                        <input type="file" name="fileMinhChung" class="form-control form-control-sm rounded-3" accept=".jpg,.jpeg,.png,.pdf" required />
+                    </div>
+                    <div id="ngoaiTruongSpinner" class="text-center py-2" style="display:none;">
+                        <div class="spinner-border spinner-border-sm text-primary"></div>
+                        <span class="small text-muted ms-2">AI đang quét giấy chứng nhận và kiểm tra SHA-256...</span>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-sm btn-light rounded-pill px-3" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-sm btn-tdu-primary rounded-pill px-4 fw-bold">
+                        <i class="bi bi-cloud-arrow-up-fill me-1"></i> Nộp &amp; Quét AI
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    document.getElementById('formNgoaiTruong')?.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const spinner = document.getElementById('ngoaiTruongSpinner');
+        spinner.style.display = 'block';
+        try {
+            const res = await fetch('/Student/NopMinhChungNgoaiTruong', { method: 'POST', body: new FormData(this) });
+            const data = await res.json();
+            spinner.style.display = 'none';
+            showTduToast(data.message, data.success ? 'success' : 'danger');
+            if (data.success) setTimeout(() => location.reload(), 1000);
+        } catch (err) {
+            spinner.style.display = 'none';
+            showTduToast('Lỗi kết nối: ' + err.message, 'danger');
+        }
+    });
+
+    let currentFilter = 'all';
+
+    function setEventFilter(filter, btn) {
+        currentFilter = filter;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+            b.classList.remove('btn-tdu-primary');
+            b.classList.add('btn-light', 'border');
+        });
+        btn.classList.remove('btn-light', 'border');
+        btn.classList.add('btn-tdu-primary');
+        filterEvents();
+    }
+
+    function filterEvents() {
+        const keyword = (document.getElementById('searchEventInput').value || '').toLowerCase().trim();
+        document.querySelectorAll('.event-card-col').forEach(col => {
+            const status = col.getAttribute('data-status');
+            const text = col.getAttribute('data-search') || '';
+            const matchFilter = (currentFilter === 'all' || status === currentFilter);
+            const matchText = (!keyword || text.includes(keyword));
+            col.style.display = (matchFilter && matchText) ? '' : 'none';
+        });
+    }
+
+    async function toggleDangKy(maHoatDong) {
+        try {
+            const res = await fetch('/Student/ToggleDangKyHoatDong', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ maHoatDong: maHoatDong })
+            });
+
+            const data = await res.json();
+            if (data.success) {
+                showTduToast(data.message, 'success');
+                setTimeout(() => location.reload(), 700);
+            } else {
+                showTduToast(data.message || 'Không thể thực hiện thao tác.', 'danger');
+            }
+        } catch (e) {
+            showTduToast('Lỗi kết nối: ' + e.message, 'danger');
+        }
+    }
+</script>
+}

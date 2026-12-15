@@ -1,0 +1,649 @@
+/* ==========================================================================
+   HỆ THỐNG QUẢN LÝ ĐIỂM RÈN LUYỆN & PHỤC VỤ CỘNG ĐỒNG
+   TRƯỜNG ĐẠI HỌC THÀNH ĐÔNG (THANHDONG UNIVERSITY - TDU)
+   Clean Academic Portal Design (Matching Mockup)
+   ========================================================================== */
+
+:root {
+    --tdu-blue-primary: #0077E6;
+    --tdu-blue-dark: #1976D2;
+    --tdu-blue-navy: #0B3B75;
+    --tdu-blue-light: #E3F2FD;
+    --tdu-blue-soft: #F0F7FF;
+
+    --tdu-bg: #F6F9FC;
+    --tdu-card-bg: #FFFFFF;
+    --tdu-border: #E2E8F0;
+    --tdu-text-main: #0F172A;
+    --tdu-text-secondary: #475569;
+    --tdu-text-muted: #64748B;
+
+    --tdu-success: #22C55E;
+    --tdu-warning: #F59E0B;
+    --tdu-danger: #EF4444;
+    --tdu-info: #0EA5E9;
+
+    --tdu-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --tdu-shadow-sm: 0 3px 10px rgba(15, 23, 42, 0.05);
+    --tdu-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.08);
+    --tdu-shadow-lg: 0 18px 36px -8px rgba(15, 23, 42, 0.14);
+    --tdu-radius: 14px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--tdu-bg);
+    color: var(--tdu-text-main);
+    line-height: 1.55;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 1. TOPBAR TRÊN CÙNG (XANH DƯƠNG TƯƠI #0077E6) */
+.tdu-topbar {
+    min-height: 36px;
+    background-color: var(--tdu-blue-primary);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    padding: 4px 0;
+    z-index: 1040;
+}
+
+.tdu-topbar a {
+    color: rgba(255, 255, 255, 0.92);
+    text-decoration: none;
+    font-size: 12.5px;
+    transition: opacity 0.2s ease;
+}
+
+.tdu-topbar a:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
+/* 2. HEADER TRẮNG CHUẨN LOGO ĐH THÀNH ĐÔNG */
+.tdu-header {
+    background-color: #FFFFFF;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    border-bottom: 1px solid #EEF2F6;
+}
+
+.tdu-crest {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+}
+
+.tdu-brand-stack {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.tdu-brand-line1 {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #1E73BE;
+    letter-spacing: 0.8px;
+}
+
+.tdu-brand-line2 {
+    font-size: 1.18rem;
+    font-weight: 800;
+    color: #1565C0;
+    letter-spacing: 0.4px;
+    padding-bottom: 3px;
+    border-bottom: 1.5px solid #93C5FD;
+    margin-bottom: 3px;
+}
+
+.tdu-brand-line3 {
+    font-size: 0.62rem;
+    font-weight: 600;
+    color: #64748B;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+.tdu-nav-link {
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #0F172A !important;
+    padding: 0.55rem 0.9rem !important;
+    border-radius: 8px;
+    letter-spacing: 0.3px;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.tdu-nav-link:hover {
+    color: var(--tdu-blue-primary) !important;
+    background-color: #F0F7FF;
+}
+
+.tdu-nav-link.active {
+    color: var(--tdu-blue-primary) !important;
+    background-color: rgba(0, 119, 230, 0.08);
+}
+
+/* 3. BANNER SÓNG CÔNG NGHỆ XANH DƯƠNG - NGỌC (MATCHING MOCKUP) */
+.tdu-wave-banner {
+    background-color: #EDF6FC;
+    background-image:
+        linear-gradient(110deg, rgba(219, 239, 255, 0.92) 0%, rgba(235, 249, 255, 0.88) 45%, rgba(212, 245, 242, 0.85) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 240'%3E%3Cpath fill='none' stroke='%230077E6' stroke-opacity='0.16' stroke-width='1.5' d='M0,160 C240,80 480,220 720,140 C960,60 1200,200 1440,120'/%3E%3Cpath fill='none' stroke='%230EA5E9' stroke-opacity='0.14' stroke-width='1.5' d='M0,185 C280,105 520,235 780,155 C1020,75 1240,210 1440,145'/%3E%3Cpath fill='none' stroke='%2314B8A6' stroke-opacity='0.14' stroke-width='1.2' d='M0,130 C300,210 600,70 900,150 C1150,215 1300,110 1440,95'/%3E%3Cpath fill='none' stroke='%230077E6' stroke-opacity='0.1' stroke-width='1' d='M0,205 C320,125 560,245 840,165 C1080,95 1280,220 1440,170'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    border-bottom: 1px solid #DCEAF7;
+    padding: 2.25rem 0 2.1rem;
+    position: relative;
+}
+
+.tdu-banner-title {
+    color: var(--tdu-blue-navy);
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+/* 4. 3 THẺ KPI VIỀN MÀU NỔI BẬT (Y HỆT MOCKUP) */
+.tdu-kpi-card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.tdu-kpi-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
+}
+
+.tdu-kpi-card.kpi-blue {
+    border: 2.5px solid #2575D6;
+}
+
+.tdu-kpi-card.kpi-green {
+    border: 2.5px solid #35A854;
+}
+
+.tdu-kpi-card.kpi-amber {
+    border: 2.5px solid #F5B027;
+}
+
+.tdu-kpi-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #0F172A;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 0.55rem;
+}
+
+.tdu-kpi-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #0F172A;
+    line-height: 1.2;
+}
+
+.tdu-kpi-unit {
+    font-size: 1.35rem;
+    font-weight: 500;
+    color: #1E293B;
+}
+
+.tdu-kpi-pill {
+    display: inline-block;
+    margin-top: 0.55rem;
+    padding: 0.22rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background-color: #DCEEFF;
+    color: #1565C0;
+}
+
+/* 5. TIẾN TRÌNH XÉT DUYỆT 3 CẤP (STEPPER 4 BƯỚC TRÒN) */
+.tdu-stepper {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.25rem;
+    padding: 1.25rem 0.5rem 0.75rem;
+}
+
+.tdu-step {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.tdu-step-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #64748B;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.65rem;
+    position: relative;
+    z-index: 2;
+    transition: all 0.2s ease;
+}
+
+.tdu-step.active .tdu-step-circle {
+    background: #0077E6;
+    border-color: #0077E6;
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(0, 119, 230, 0.35);
+}
+
+.tdu-step.done .tdu-step-circle {
+    background: #10B981;
+    border-color: #10B981;
+    color: #FFFFFF;
+}
+
+.tdu-step-arrow {
+    color: #94A3B8;
+    font-size: 1.1rem;
+    margin-top: 10px;
+    flex-shrink: 0;
+}
+
+.tdu-step-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #1E293B;
+    line-height: 1.3;
+}
+
+/* 6. CARDS, TABLES & UI CONTROLS */
+.tdu-card {
+    background-color: var(--tdu-card-bg);
+    border: 1px solid var(--tdu-border);
+    border-radius: var(--tdu-radius);
+    box-shadow: var(--tdu-shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tdu-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--tdu-shadow);
+    border-color: #93C5FD;
+}
+
+.tdu-card-header {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #F1F5F9;
+    padding: 1rem 1.25rem;
+    font-weight: 700;
+    color: var(--tdu-text-main);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top-left-radius: var(--tdu-radius);
+    border-top-right-radius: var(--tdu-radius);
+}
+
+.tdu-stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+}
+
+.tdu-table thead th {
+    background-color: #F1F5F9;
+    color: #334155;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 0.7rem 0.85rem;
+    white-space: nowrap;
+}
+
+.tdu-table tbody td {
+    padding: 0.8rem 0.85rem;
+    border-bottom: 1px solid #F1F5F9;
+    vertical-align: middle;
+}
+
+.tdu-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tdu-table tbody tr:hover {
+    background-color: #F8FAFF;
+}
+
+.tdu-pills .nav-link {
+    color: var(--tdu-text-secondary);
+    font-weight: 600;
+    font-size: 0.88rem;
+    border-radius: 10px;
+    padding: 0.55rem 1.15rem;
+}
+
+.tdu-pills .nav-link.active {
+    background-color: var(--tdu-blue-primary);
+    color: #FFFFFF;
+}
+
+/* 7. BUTTONS & BADGES */
+.btn-tdu-primary {
+    background-color: var(--tdu-blue-primary);
+    border: 1px solid var(--tdu-blue-primary);
+    color: #FFFFFF;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 0.5rem 1.25rem;
+    transition: all 0.2s ease;
+}
+
+.btn-tdu-primary:hover {
+    background-color: var(--tdu-blue-dark);
+    border-color: var(--tdu-blue-dark);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 12px rgba(0, 119, 230, 0.25);
+}
+
+.btn-tdu-success {
+    background-color: #16A34A;
+    border: 1px solid #16A34A;
+    color: #FFFFFF;
+    font-weight: 600;
+    border-radius: 10px;
+}
+
+.btn-tdu-success:hover {
+    background-color: #15803D;
+    color: #FFFFFF;
+}
+
+.badge-tdu-success {
+    background-color: #DCFCE7;
+    color: #15803D;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 0.35em 0.85em;
+}
+
+.badge-tdu-warning {
+    background-color: #FEF3C7;
+    color: #B45309;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 0.35em 0.85em;
+}
+
+.badge-tdu-danger {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 0.35em 0.85em;
+}
+
+.badge-tdu-blue {
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 0.35em 0.85em;
+}
+
+/* Role Cards on Home */
+.role-portal-card {
+    background: #FFFFFF;
+    border: 1px solid var(--tdu-border);
+    border-radius: 16px;
+    padding: 1.35rem;
+    text-align: left;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.22s ease;
+    cursor: pointer;
+}
+
+.role-portal-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--tdu-shadow);
+    border-color: var(--tdu-blue-primary);
+}
+
+/* 8. NÚT CHATBOT AI NỔI DẠNG PILL VÀNG CAM (Y HỆT MOCKUP!) */
+.tdu-ai-pill-fab {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
+    color: #1E293B;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 20px 10px 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    box-shadow: 0 8px 24px rgba(245, 158, 11, 0.42);
+    cursor: pointer;
+    z-index: 1050;
+    transition: all 0.25s ease;
+}
+
+.tdu-ai-pill-fab:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 12px 28px rgba(245, 158, 11, 0.52);
+}
+
+.tdu-ai-pill-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: #0077E6;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.tdu-ai-chatbox {
+    position: fixed;
+    bottom: 88px;
+    right: 24px;
+    width: 390px;
+    max-width: calc(100vw - 32px);
+    height: 510px;
+    max-height: calc(100vh - 120px);
+    background: #FFFFFF;
+    border-radius: 18px;
+    box-shadow: var(--tdu-shadow-lg);
+    border: 1px solid var(--tdu-border);
+    display: none;
+    flex-direction: column;
+    z-index: 1050;
+    overflow: hidden;
+    animation: tduFadeInUp 0.24s ease-out;
+}
+
+.tdu-ai-chat-header {
+    background: linear-gradient(135deg, #1565C0 0%, #0077E6 100%);
+    color: #FFFFFF;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.tdu-ai-chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    background-color: #F8FAFC;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tdu-msg {
+    max-width: 84%;
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.tdu-msg-bot {
+    background-color: #FFFFFF;
+    border: 1px solid var(--tdu-border);
+    align-self: flex-start;
+    color: var(--tdu-text-main);
+}
+
+.tdu-msg-user {
+    background-color: var(--tdu-blue-primary);
+    color: #FFFFFF;
+    align-self: flex-end;
+}
+
+.tdu-chat-chip {
+    font-size: 0.74rem;
+    background: #EFF6FF;
+    color: #1D4ED8;
+    border: 1px solid #BFDBFE;
+    border-radius: 999px;
+    padding: 4px 10px;
+    cursor: pointer;
+}
+
+@keyframes tduFadeInUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 9. MOBILE BOTTOM NAV */
+.tdu-mobile-nav {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #FFFFFF;
+    border-top: 1px solid var(--tdu-border);
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+    z-index: 1040;
+    padding: 6px 0;
+}
+
+.tdu-mobile-nav a {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--tdu-text-muted);
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.tdu-mobile-nav a.active {
+    color: var(--tdu-blue-primary);
+}
+
+@media (max-width: 767.98px) {
+    .has-mobile-nav {
+        padding-bottom: 66px;
+    }
+    .tdu-mobile-nav {
+        display: flex;
+    }
+    .has-mobile-nav .tdu-ai-pill-fab {
+        bottom: 76px;
+        right: 14px;
+        padding: 8px 14px 8px 10px;
+        font-size: 0.82rem;
+    }
+    .tdu-stepper {
+        gap: 0.1rem;
+    }
+    .tdu-step-circle {
+        width: 36px;
+        height: 36px;
+        font-size: 0.82rem;
+    }
+    .tdu-step-label {
+        font-size: 0.72rem;
+    }
+}
+
+/* 10. FOOTER */
+.tdu-footer {
+    background-color: #0F172A;
+    color: #94A3B8;
+    padding: 2rem 0 1.25rem;
+    margin-top: auto;
+    font-size: 0.84rem;
+    border-top: 3px solid var(--tdu-blue-primary);
+}
+
+.tdu-footer h6 {
+    color: #FFFFFF;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+}
+
+.tdu-footer a {
+    color: #94A3B8;
+    text-decoration: none;
+}
+
+.tdu-footer a:hover {
+    color: #FFFFFF;
+}

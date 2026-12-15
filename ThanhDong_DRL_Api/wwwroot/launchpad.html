@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cổng Xem &amp; Điều Hành Hệ Thống ĐRL &amp; PVCĐ - Trường Đại học Thành Đông</title>
+    <!-- Bootstrap 5.3.3 & Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts: Be Vietnam Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --tdu-blue: #0077E6;
+            --tdu-blue-dark: #1565C0;
+            --tdu-navy: #0B3B75;
+            --tdu-bg: #F6F9FC;
+            --tdu-border: #E2E8F0;
+        }
+        body {
+            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--tdu-bg);
+            color: #0F172A;
+            margin: 0;
+        }
+        .tdu-topbar {
+            min-height: 36px;
+            background-color: var(--tdu-blue);
+            color: #fff;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            padding: 4px 0;
+        }
+        .tdu-header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+            border-bottom: 1px solid #EEF2F6;
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+        .tdu-brand-line1 { font-size: 0.72rem; font-weight: 700; color: #1E73BE; letter-spacing: 0.8px; }
+        .tdu-brand-line2 { font-size: 1.15rem; font-weight: 800; color: #1565C0; border-bottom: 1.5px solid #93C5FD; padding-bottom: 2px; margin-bottom: 2px; }
+        .tdu-brand-line3 { font-size: 0.62rem; font-weight: 600; color: #64748B; letter-spacing: 1.6px; }
+        .tdu-wave-banner {
+            background-color: #EDF6FC;
+            background-image:
+                linear-gradient(110deg, rgba(219, 239, 255, 0.92) 0%, rgba(235, 249, 255, 0.88) 45%, rgba(212, 245, 242, 0.85) 100%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 240'%3E%3Cpath fill='none' stroke='%230077E6' stroke-opacity='0.16' stroke-width='1.5' d='M0,160 C240,80 480,220 720,140 C960,60 1200,200 1440,120'/%3E%3Cpath fill='none' stroke='%230EA5E9' stroke-opacity='0.14' stroke-width='1.5' d='M0,185 C280,105 520,235 780,155 C1020,75 1240,210 1440,145'/%3E%3C/svg%3E");
+            background-size: cover;
+            border-bottom: 1px solid #DCEAF7;
+            padding: 2.25rem 0;
+        }
+        .tdu-card {
+            background: #fff;
+            border: 1px solid var(--tdu-border);
+            border-radius: 14px;
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+            transition: all 0.2s ease;
+        }
+        .tdu-card:hover {
+            box-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.08);
+        }
+        .btn-tdu {
+            background-color: var(--tdu-blue);
+            color: #fff;
+            border: none;
+            font-weight: 600;
+            border-radius: 999px;
+        }
+        .btn-tdu:hover {
+            background-color: var(--tdu-blue-dark);
+            color: #fff;
+        }
+        .preview-shell {
+            background: #0F172A;
+            border-radius: 16px;
+            padding: 12px;
+            box-shadow: 0 16px 36px -8px rgba(15, 23, 42, 0.2);
+        }
+        .preview-frame-wrap {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 0 auto;
+            transition: width 0.3s ease;
+            width: 100%;
+            height: 620px;
+        }
+        .preview-frame-wrap.mobile-mode {
+            width: 390px;
+            max-width: 100%;
+            height: 680px;
+            border: 4px solid #334155;
+            border-radius: 26px;
+        }
+        .preview-frame-wrap iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        .route-btn.active {
+            background-color: var(--tdu-blue) !important;
+            color: #fff !important;
+            border-color: var(--tdu-blue) !important;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 1. TOPBAR CHUẨN TDU -->
+<div class="tdu-topbar">
+    <div class="container-xl d-flex justify-content-between align-items-center">
+        <div class="text-truncate">
+            Chào mừng bạn đến với Cổng Điều Hành &amp; Xem Giao Diện Hệ Thống ĐRL &amp; PVCĐ - Trường Đại học Thành Đông
+        </div>
+        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+            <span id="serverStatusBadge" class="badge bg-warning text-dark rounded-pill">
+                <i class="bi bi-broadcast me-1"></i>Đang kiểm tra máy chủ...
+            </span>
+        </div>
+    </div>
+</div>
+
+<!-- 2. HEADER LOGO HUY HIỆU ĐH THÀNH ĐÔNG -->
+<header class="tdu-header py-2">
+    <div class="container-xl d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div class="d-flex align-items-center gap-3">
+            <svg width="52" height="52" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="46" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="3.5" />
+                <circle cx="50" cy="50" r="37" fill="#EFF6FF" stroke="#1976D2" stroke-width="1.5" stroke-dasharray="3,2" />
+                <circle cx="50" cy="46" r="19" fill="#1E3A8A" />
+                <ellipse cx="50" cy="46" rx="19" ry="7" fill="none" stroke="#93C5FD" stroke-width="1.4" />
+                <ellipse cx="50" cy="46" rx="8" ry="19" fill="none" stroke="#93C5FD" stroke-width="1.4" />
+                <path d="M28,60 Q50,52 72,60 L72,68 Q50,60 28,68 Z" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="1.8" />
+                <text x="50" y="83" text-anchor="middle" font-size="11" font-weight="800" fill="#1E3A8A" font-family="Be Vietnam Pro, sans-serif">TDU</text>
+            </svg>
+            <div class="d-flex flex-column" style="line-height: 1.1;">
+                <span class="tdu-brand-line1">TRƯỜNG ĐẠI HỌC</span>
+                <span class="tdu-brand-line2">THÀNH ĐÔNG</span>
+                <span class="tdu-brand-line3">THANHDONG UNIVERSITY</span>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+            <a href="http://localhost:5000/" target="_blank" class="btn btn-tdu px-4 py-2 shadow-sm">
+                <i class="bi bi-rocket-takeoff-fill me-1"></i> Mở Web Toàn Màn Hình (localhost:5000)
+            </a>
+            <a href="http://localhost:5000/Account/Login" target="_blank" class="btn btn-outline-primary rounded-pill px-3 py-2 fw-semibold">
+                <i class="bi bi-box-arrow-in-right me-1"></i> Trang Đăng Nhập
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- 3. BANNER SÓNG CÔNG NGHỆ -->
+<div class="tdu-wave-banner text-center">
+    <div class="container-xl">
+        <span class="badge bg-primary bg-opacity-10 text-primary fw-bold px-3 py-1 rounded-pill mb-2">
+            KHÓA LUẬN TỐT NGHIỆP &bull; ASP.NET CORE .NET 8 + SQL SERVER + GEMINI AI
+        </span>
+        <h2 class="fw-bold mb-2" style="color: var(--tdu-navy);">
+            XEM TRỰC TIẾP GIAO DIỆN HỆ THỐNG ĐRL &amp; PVCĐ
+        </h2>
+        <p class="text-secondary small mb-0 mx-auto" style="max-width: 720px;">
+            Bấm chọn từng màn hình hoặc chuyển chế độ <strong>Máy tính / Điện thoại</strong> bên dưới để trải nghiệm trực tiếp giao diện thật đang chạy tại <code>http://localhost:5000</code>.
+        </p>
+    </div>
+</div>
+
+<!-- 4. KHUNG XEM TRƯỚC TRỰC TIẾP GIAO DIỆN (LIVE INTERACTIVE PREVIEW) -->
+<div class="container-xl py-4">
+    <div class="tdu-card p-3 p-md-4 mb-4">
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-3">
+            <!-- Nút chuyển nhanh màn hình -->
+            <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-sm btn-light border rounded-pill px-3 route-btn active" onclick="loadPreview('http://localhost:5000/', this)">
+                    <i class="bi bi-house-door-fill me-1"></i>Trang Chủ Giới Thiệu
+                </button>
+                <button class="btn btn-sm btn-light border rounded-pill px-3 route-btn" onclick="loadPreview('http://localhost:5000/Account/Login', this)">
+                    <i class="bi bi-person-lock me-1"></i>Đăng Nhập
+                </button>
+                <button class="btn btn-sm btn-light border rounded-pill px-3 route-btn" onclick="loadPreview('http://localhost:5000/Student/Dashboard', this)">
+                    <i class="bi bi-speedometer2 me-1"></i>Dashboard SV
+                </button>
+                <button class="btn btn-sm btn-light border rounded-pill px-3 route-btn" onclick="loadPreview('http://localhost:5000/Student/PhieuRenLuyen', this)">
+                    <i class="bi bi-card-checklist me-1"></i>Phiếu ĐRL
+                </button>
+                <button class="btn btn-sm btn-light border rounded-pill px-3 route-btn" onclick="loadPreview('http://localhost:5000/Student/HoatDongPVCD', this)">
+                    <i class="bi bi-heart-pulse me-1"></i>Giờ PVCĐ
+                </button>
+                <button class="btn btn-sm btn-light border rounded-pill px-3 route-btn" onclick="loadPreview('http://localhost:5000/Student/HoSo', this)">
+                    <i class="bi bi-person-badge me-1"></i>Hồ Sơ &amp; Khiếu Nại
+                </button>
+            </div>
+
+            <!-- Chuyển chế độ Desktop / Mobile & Mở tab mới -->
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                <div class="btn-group btn-group-sm" role="group">
+                    <button type="button" id="btnDesktop" class="btn btn-primary" onclick="setViewport('desktop')">
+                        <i class="bi bi-laptop me-1"></i>Máy tính
+                    </button>
+                    <button type="button" id="btnMobile" class="btn btn-outline-primary" onclick="setViewport('mobile')">
+                        <i class="bi bi-phone me-1"></i>Điện thoại
+                    </button>
+                </div>
+                <a id="openCurrentTab" href="http://localhost:5000/" target="_blank" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+                    <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="preview-shell">
+            <div class="d-flex align-items-center justify-content-between text-white-50 small px-2 pb-2">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="rounded-circle bg-danger d-inline-block" style="width:10px;height:10px;"></span>
+                    <span class="rounded-circle bg-warning d-inline-block" style="width:10px;height:10px;"></span>
+                    <span class="rounded-circle bg-success d-inline-block" style="width:10px;height:10px;"></span>
+                    <span class="ms-2 font-monospace" id="previewUrlText">http://localhost:5000/</span>
+                </div>
+                <button class="btn btn-sm btn-link text-white-50 text-decoration-none p-0" onclick="reloadPreview()">
+                    <i class="bi bi-arrow-clockwise me-1"></i>Tải lại
+                </button>
+            </div>
+            <div class="preview-frame-wrap" id="previewFrameWrap">
+                <iframe id="livePreviewIframe" src="http://localhost:5000/"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. BẢNG 6 TÀI KHOẢN MẪU 4 VAI TRÒ (COPY NHANH) -->
+    <div class="tdu-card p-4 mb-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-3 gap-2">
+            <div>
+                <h5 class="fw-bold text-primary mb-1"><i class="bi bi-key-fill text-warning me-2"></i>6 Tài Khoản Thử Nghiệm Sẵn Trong SQL Server</h5>
+                <div class="small text-muted">Mật khẩu chung cho tất cả tài khoản: <code class="fw-bold text-danger">123456</code> (Hoặc bấm nút 1-Click ngay trên Trang chủ).</div>
+            </div>
+            <button class="btn btn-sm btn-outline-dark rounded-pill px-3" onclick="copyText('123456')">
+                <i class="bi bi-copy me-1"></i>Copy mật khẩu 123456
+            </button>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="p-3 rounded-3 border bg-light h-100 text-center">
+                    <span class="badge bg-primary mb-1">1. Sinh viên</span>
+                    <div class="fw-bold small">Nguyễn Hoàng Long</div>
+                    <div class="font-monospace small text-primary my-1">2110001</div>
+                    <button class="btn btn-sm btn-outline-primary rounded-pill py-0 px-2" onclick="copyText('2110001')">Copy mã</button>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="p-3 rounded-3 border bg-light h-100 text-center">
+                    <span class="badge bg-warning text-dark mb-1">2A. Ban Cán sự</span>
+                    <div class="fw-bold small">Lê Thị Lớp Trưởng</div>
+                    <div class="font-monospace small text-dark my-1">bcs01</div>
+                    <button class="btn btn-sm btn-outline-secondary rounded-pill py-0 px-2" onclick="copyText('bcs01')">Copy mã</button>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="p-3 rounded-3 border bg-light h-100 text-center">
+                    <span class="badge bg-info text-dark mb-1">2B. Cố vấn HT</span>
+                    <div class="fw-bold small">TS. Trần Cố Vấn</div>
+                    <div class="font-monospace small text-dark my-1">cvht01</div>
+                    <button class="btn btn-sm btn-outline-secondary rounded-pill py-0 px-2" onclick="copyText('cvht01')">Copy mã</button>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="p-3 rounded-3 border bg-light h-100 text-center">
+                    <span class="badge bg-success mb-1">2C. Chủ nhiệm CLB</span>
+                    <div class="fw-bold small">Phạm Chủ Nhiệm</div>
+                    <div class="font-monospace small text-success my-1">clb01</div>
+                    <button class="btn btn-sm btn-outline-success rounded-pill py-0 px-2" onclick="copyText('clb01')">Copy mã</button>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="p-3 rounded-3 border bg-light h-100 text-center">
+                    <span class="badge bg-danger mb-1">3. Phòng CTSV</span>
+                    <div class="fw-bold small">Nguyễn Thẩm Định</div>
+                    <div class="font-monospace small text-danger my-1">ctsv01</div>
+                    <button class="btn btn-sm btn-outline-danger rounded-pill py-0 px-2" onclick="copyText('ctsv01')">Copy mã</button>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-2">
+                <div class="p-3 rounded-3 border bg-light h-100 text-center">
+                    <span class="badge bg-dark mb-1">4. Quản trị viên</span>
+                    <div class="fw-bold small">Admin Kỹ Thuật</div>
+                    <div class="font-monospace small text-dark my-1">admin</div>
+                    <button class="btn btn-sm btn-outline-dark rounded-pill py-0 px-2" onclick="copyText('admin')">Copy mã</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. HƯỚNG DẪN CHẠY NHANH TRONG VS CODE -->
+    <div class="tdu-card p-4">
+        <h6 class="fw-bold text-dark mb-3"><i class="bi bi-terminal-fill text-primary me-2"></i>Khởi Chạy Nhanh Dự Án Trên Máy Tính</h6>
+        <div class="row g-3 small">
+            <div class="col-12 col-md-4">
+                <div class="p-3 rounded-3 bg-light border h-100">
+                    <strong>Cách 1 (1-Click .bat):</strong> Nhấp đúp file <code>2_CHAY_DOTNET_RUN.bat</code> trong thư mục gốc để tự khởi động server và mở trình duyệt.
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="p-3 rounded-3 bg-light border h-100">
+                    <strong>Cách 2 (VS Code):</strong> Mở thư mục <code>ThanhDong_DRL_Api</code> trên VS Code, bấm <code>F5</code> hoặc gõ <code>dotnet run</code> trong Terminal.
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="p-3 rounded-3 bg-light border h-100">
+                    <strong>Cơ sở dữ liệu:</strong> 18 bảng SQL Server đã sẵn sàng trong <code>ThanhDong_QuanLyRenLuyen_PVCD</code> (<code>localhost\SQLEXPRESS</code>).
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast Copy -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 9999;">
+    <div id="copyToast" class="toast align-items-center text-bg-dark border-0" role="alert">
+        <div class="d-flex">
+            <div class="toast-body small"><i class="bi bi-check-circle-fill text-success me-2"></i>Đã sao chép: <strong id="copiedVal"></strong></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    function loadPreview(url, btn) {
+        document.getElementById('livePreviewIframe').src = url;
+        document.getElementById('previewUrlText').innerText = url;
+        document.getElementById('openCurrentTab').href = url;
+        document.querySelectorAll('.route-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+    }
+
+    function reloadPreview() {
+        const frame = document.getElementById('livePreviewIframe');
+        frame.src = frame.src;
+    }
+
+    function setViewport(mode) {
+        const wrap = document.getElementById('previewFrameWrap');
+        const btnD = document.getElementById('btnDesktop');
+        const btnM = document.getElementById('btnMobile');
+        if (mode === 'mobile') {
+            wrap.classList.add('mobile-mode');
+            btnM.className = 'btn btn-primary';
+            btnD.className = 'btn btn-outline-primary';
+        } else {
+            wrap.classList.remove('mobile-mode');
+            btnD.className = 'btn btn-primary';
+            btnM.className = 'btn btn-outline-primary';
+        }
+    }
+
+    function copyText(val) {
+        navigator.clipboard.writeText(val).then(() => {
+            document.getElementById('copiedVal').innerText = val;
+            new bootstrap.Toast(document.getElementById('copyToast'), { delay: 1800 }).show();
+        });
+    }
+
+    // Kiểm tra trạng thái máy chủ localhost:5000
+    fetch('http://localhost:5000/', { mode: 'no-cors' })
+        .then(() => {
+            const b = document.getElementById('serverStatusBadge');
+            b.className = 'badge bg-success text-white rounded-pill';
+            b.innerHTML = '<i class="bi bi-check-circle-fill me-1"></i>Máy chủ đang chạy (localhost:5000)';
+        })
+        .catch(() => {
+            const b = document.getElementById('serverStatusBadge');
+            b.className = 'badge bg-danger text-white rounded-pill';
+            b.innerHTML = '<i class="bi bi-exclamation-circle-fill me-1"></i>Chưa bật server (Chạy 2_CHAY_DOTNET_RUN.bat)';
+        });
+</script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+@{
+    ViewData["Title"] = "Bảng điều khiển Sinh viên";
+    var sv = ViewBag.SinhVien as ThanhDong_DRL_MVC.Models.NguoiDung;
+    var hocKy = ViewBag.HocKyHienTai as ThanhDong_DRL_MVC.Models.HocKy;
+    var phieu = ViewBag.PhieuHienTai as ThanhDong_DRL_MVC.Models.PhieuRenLuyen;
+    var breakdown = ViewBag.ScoreBreakdown as ThanhDong_DRL_MVC.Services.ScoreBreakdownResult;
+    double tongGio = ViewBag.TongGioPvcd ?? 0.0;
+    var lichSuThamGia = ViewBag.LichSuThamGia as List<ThanhDong_DRL_MVC.Models.ThamGiaHoatDong> ?? new();
+
+    int diemHienTai = breakdown?.TongDiemSinhVien ?? phieu?.TongDiemSinhVienCham ?? 0;
+    string xepLoaiCode = breakdown?.XepLoai ?? phieu?.XepLoaiRenLuyen ?? "";
+    string tenXepLoai = xepLoaiCode switch
+    {
+        "XuatSac" => "Xuất sắc",
+        "Tot" => "Tốt",
+        "Kha" => "Khá",
+        "TrungBinh" => "Trung bình",
+        "Yeu" => "Yếu",
+        "Kem" => "Kém",
+        _ => diemHienTai >= 90 ? "Xuất sắc" : (diemHienTai >= 80 ? "Tốt" : (diemHienTai >= 65 ? "Khá" : (diemHienTai >= 50 ? "Trung bình" : "Chưa xếp loại")))
+    };
+
+    string trangThaiRaw = phieu?.TrangThaiPhieu ?? "Nhap";
+    string trangThaiText = trangThaiRaw switch
+    {
+        "ChoLopDuyet" => "Chờ lớp duyệt",
+        "ChoCVHTDuyet" => "Chờ CVHT duyệt",
+        "ChoTruongDuyet" => "Chờ Trường duyệt",
+        "DaDuyet" => "Đã duyệt chính thức",
+        "BiTraLai" => "Bị trả lại",
+        _ => "Đang tự chấm"
+    };
+
+    // Tính bước hiện tại trên Stepper (1: SV nộp, 2: BCS lớp duyệt, 3: CVHT thông qua, 4: P.GDCT-CTSV chốt)
+    int currentStep = trangThaiRaw switch
+    {
+        "ChoLopDuyet" => 2,
+        "ChoCVHTDuyet" => 3,
+        "ChoTruongDuyet" => 4,
+        "DaDuyet" => 5,
+        _ => 1
+    };
+}
+
+<!-- 1. BANNER SÓNG CÔNG NGHỆ CĂN GIỮA CHUẨN MOCKUP -->
+<div class="tdu-wave-banner text-center">
+    <div class="container-xl">
+        <h2 class="tdu-banner-title mb-2" style="font-size: clamp(1.45rem, 2.6vw, 2.15rem);">
+            BẢNG ĐIỀU KHIỂN SINH VIÊN
+        </h2>
+        <p class="text-secondary mb-2" style="font-size: 0.98rem;">
+            Cổng Quản lý Điểm rèn luyện &amp; Giờ PVCĐ - Trường Đại học Thành Đông
+        </p>
+        <div class="d-inline-flex flex-wrap justify-content-center align-items-center gap-2 small text-muted bg-white bg-opacity-75 px-3 py-1 rounded-pill border">
+            <span><i class="bi bi-person-fill text-primary me-1"></i><strong>@(sv?.HoTen)</strong></span>
+            <span>&bull;</span>
+            <span>MSSV: <strong>@(sv?.MaDinhDanh)</strong></span>
+            <span>&bull;</span>
+            <span>Lớp: <strong>@(sv?.LopHanhChinh?.TenLop ?? sv?.MaLop ?? "K14-CNTT01")</strong></span>
+            <span>&bull;</span>
+            <span>@(hocKy?.TenHocKy ?? "Học kỳ 1 2025-2026")</span>
+        </div>
+    </div>
+</div>
+
+<!-- 2. NỘI DUNG CHÍNH DASHBOARD -->
+<div class="container-xl py-4">
+
+    <!-- HÀNG 1: 3 THẺ KPI VIỀN MÀU RÕ NÉT (XANH DƯƠNG - XANH LÁ - VÀNG CAM) -->
+    <div class="row g-4 mb-4">
+        <!-- Thẻ 1: ĐIỂM RÈN LUYỆN (Viền xanh dương) -->
+        <div class="col-12 col-md-4">
+            <a href="/Student/PhieuRenLuyen" class="text-decoration-none d-block h-100">
+                <div class="tdu-kpi-card kpi-blue">
+                    <div class="tdu-kpi-label">ĐIỂM RÈN LUYỆN</div>
+                    <div class="tdu-kpi-value">
+                        @diemHienTai <span class="tdu-kpi-unit">/ 100 điểm</span>
+                    </div>
+                    <span class="tdu-kpi-pill">@tenXepLoai</span>
+                </div>
+            </a>
+        </div>
+
+        <!-- Thẻ 2: GIỜ PHỤC VỤ CỘNG ĐỒNG (Viền xanh lá) -->
+        <div class="col-12 col-md-4">
+            <a href="/Student/HoatDongPVCD" class="text-decoration-none d-block h-100">
+                <div class="tdu-kpi-card kpi-green">
+                    <div class="tdu-kpi-label">GIỜ PHỤC VỤ CỘNG ĐỒNG</div>
+                    <div class="tdu-kpi-value">
+                        @tongGio.ToString("0.#") <span class="tdu-kpi-unit">/ 24 giờ</span>
+                    </div>
+                    <small class="text-muted mt-2">Định mức học kỳ: <strong>24 giờ / 1 kỳ</strong></small>
+                </div>
+            </a>
+        </div>
+
+        <!-- Thẻ 3: TRẠNG THÁI PHIẾU (Viền vàng cam) -->
+        <div class="col-12 col-md-4">
+            <a href="/Student/PhieuRenLuyen" class="text-decoration-none d-block h-100">
+                <div class="tdu-kpi-card kpi-amber">
+                    <div class="tdu-kpi-label">TRẠNG THÁI PHIẾU</div>
+                    <div class="tdu-kpi-value" style="font-size: 1.7rem;">
+                        @trangThaiText
+                    </div>
+                    @if (trangThaiRaw == "BiTraLai" && !string.IsNullOrEmpty(phieu?.LyDoTraLai))
+                    {
+                        <small class="text-danger mt-2">@phieu.LyDoTraLai</small>
+                    }
+                    else
+                    {
+                        <small class="text-muted mt-2">Bấm để xem &amp; cập nhật phiếu</small>
+                    }
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- HÀNG 2: 2 CỘT CHÍNH (TIẾN TRÌNH XÉT DUYỆT 3 CẤP & LỊCH SỬ HOẠT ĐỘNG PVCĐ) -->
+    <div class="row g-4 mb-4">
+        <!-- Cột trái: Tiến trình xét duyệt 3 cấp -->
+        <div class="col-12 col-lg-6">
+            <div class="tdu-card p-4 h-100 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="fw-bold text-dark mb-0">Tiến trình xét duyệt 3 cấp</h5>
+                    @if (phieu != null)
+                    {
+                        <a href="/Report/XuatPhieuPdf?maPhieu=@phieu.MaPhieu" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                            <i class="bi bi-file-earmark-pdf me-1"></i>In PDF
+                        </a>
+                    }
+                </div>
+
+                <!-- Stepper 4 bước tròn nối mũi tên y hệt Mockup -->
+                <div class="tdu-stepper my-auto">
+                    <div class="tdu-step @(currentStep > 1 ? "done" : (currentStep == 1 ? "active" : ""))">
+                        <div class="tdu-step-circle">1.</div>
+                        <div class="tdu-step-label">Sinh viên<br />nộp</div>
+                    </div>
+
+                    <div class="tdu-step-arrow"><i class="bi bi-arrow-right"></i></div>
+
+                    <div class="tdu-step @(currentStep > 2 ? "done" : (currentStep == 2 ? "active" : ""))">
+                        <div class="tdu-step-circle">2.</div>
+                        <div class="tdu-step-label">BCS<br />Lớp duyệt</div>
+                    </div>
+
+                    <div class="tdu-step-arrow"><i class="bi bi-arrow-right"></i></div>
+
+                    <div class="tdu-step @(currentStep > 3 ? "done" : (currentStep == 3 ? "active" : ""))">
+                        <div class="tdu-step-circle">3.</div>
+                        <div class="tdu-step-label">CVHT<br />thông qua</div>
+                    </div>
+
+                    <div class="tdu-step-arrow"><i class="bi bi-arrow-right"></i></div>
+
+                    <div class="tdu-step @(currentStep > 4 ? "done" : (currentStep == 4 ? "active" : ""))">
+                        <div class="tdu-step-circle">4.</div>
+                        <div class="tdu-step-label">P.GDCT-CTSV<br />chốt</div>
+                    </div>
+                </div>
+
+                <div class="pt-3 mt-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <span class="small text-muted">
+                        Hạn nộp SV: <strong>@(hocKy != null ? hocKy.HanSinhVienNop.ToString("dd/MM/yyyy") : "30/12/2025")</strong>
+                    </span>
+                    <a href="/Student/PhieuRenLuyen" class="btn btn-sm btn-tdu-primary rounded-pill px-3">
+                        <i class="bi bi-pencil-square me-1"></i>Kê khai / Xem Phiếu ĐRL
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cột phải: Lịch sử Hoạt động Phục vụ Cộng đồng -->
+        <div class="col-12 col-lg-6">
+            <div class="tdu-card p-4 h-100 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold text-dark mb-0">Lịch sử Hoạt động Phục vụ Cộng đồng</h5>
+                    <a href="/Student/HoatDongPVCD" class="small fw-semibold text-primary text-decoration-none">
+                        Đăng ký thêm <i class="bi bi-arrow-right-short"></i>
+                    </a>
+                </div>
+
+                <div class="table-responsive flex-grow-1">
+                    <table class="table tdu-table mb-0">
+                        <thead>
+                            <tr>
+                                <th>Hoạt động</th>
+                                <th class="text-center" style="width: 90px;">Số giờ</th>
+                                <th class="text-center" style="width: 120px;">Trạng thái</th>
+                            </tr>
+                        </thead>
+                        <tbody class="small">
+                            @if (lichSuThamGia.Any())
+                            {
+                                foreach (var item in lichSuThamGia)
+                                {
+                                    bool hopLe = item.TrangThaiXacNhan == "HoanThanh";
+                                    double gioHienThi = hopLe ? item.SoGioDuocCong : (item.HoatDong?.SoGioQuyDinh ?? 0);
+                                    <tr>
+                                        <td class="fw-medium text-dark">
+                                            @(item.HoatDong?.TenHoatDong ?? "Hoạt động Phục vụ Cộng đồng")
+                                        </td>
+                                        <td class="text-center fw-bold text-dark">@gioHienThi.ToString("0.#")</td>
+                                        <td class="text-center">
+                                            @if (hopLe)
+                                            {
+                                                <span class="badge badge-tdu-success">Hợp lệ</span>
+                                            }
+                                            else if (item.TrangThaiXacNhan == "ChuaThamGia")
+                                            {
+                                                <span class="badge badge-tdu-warning">Đã đăng ký</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge badge-tdu-blue">@item.TrangThaiXacNhan</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="3" class="text-center py-4 text-muted">
+                                        Chưa có lịch sử tham gia hoạt động PVCĐ.
+                                        <div class="mt-2">
+                                            <a href="/Student/HoatDongPVCD" class="btn btn-sm btn-outline-success rounded-pill px-3">
+                                                Khám phá hoạt động ngay
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HÀNG 3: CHI TIẾT 5 NHÓM TIÊU CHÍ ĐRL (GỌN ĐẸP) -->
+    @if (breakdown != null && breakdown.NhomDiems.Any())
+    {
+        <div class="tdu-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold text-dark mb-0">
+                    <i class="bi bi-bar-chart-fill text-primary me-2"></i>Chi tiết điểm theo 5 nhóm tiêu chí
+                </h6>
+                <span class="badge badge-tdu-blue">Tổng tối đa 100 điểm</span>
+            </div>
+            <div class="row g-3">
+                @foreach (var nhom in breakdown.NhomDiems)
+                {
+                    double phanTram = nhom.DiemToiDa > 0 ? ((double)nhom.DiemSinhVienChot / nhom.DiemToiDa) * 100 : 0;
+                    <div class="col-12 col-md-6 col-lg">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="badge badge-tdu-blue">Nhóm @nhom.ThuTu</span>
+                                <span class="fw-bold text-dark small">@nhom.DiemSinhVienChot / @nhom.DiemToiDa đ</span>
+                            </div>
+                            <div class="small text-secondary mb-2 text-truncate" title="@nhom.TenNhom">@nhom.TenNhom</div>
+                            <div class="progress" style="height: 7px;">
+                                <div class="progress-bar bg-primary rounded-pill" style="width: @phanTram%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>

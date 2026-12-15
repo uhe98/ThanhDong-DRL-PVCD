@@ -1,0 +1,219 @@
+@{
+    ViewData["Title"] = "Thẩm định phiếu rèn luyện";
+    var phieu = ViewBag.Phieu as ThanhDong_DRL_MVC.Models.PhieuRenLuyen;
+    var cayTieuChi = ViewBag.CayTieuChi as List<ThanhDong_DRL_MVC.Models.NhomTieuChi> ?? new();
+    var breakdown = ViewBag.Breakdown as ThanhDong_DRL_MVC.Services.ScoreBreakdownResult;
+    var manager = ViewBag.Manager as ThanhDong_DRL_MVC.Models.NguoiDung;
+    bool isBCS = manager?.LoaiQuanLyPhu == "BanCanSu";
+}
+
+<div class="row g-3">
+    <!-- Header Thông tin sinh viên & Trạng thái -->
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4 bg-white p-3">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <div>
+                    <a href="/Manager/DuyetPhieuLop" class="btn btn-sm btn-outline-secondary rounded-pill mb-2">
+                        <i class="bi bi-arrow-left"></i> Quay lại danh sách
+                    </a>
+                    <h5 class="fw-bold mb-1 text-primary">
+                        THẨM ĐỊNH ĐRL: @phieu?.SinhVien?.HoTen (@phieu?.SinhVien?.MaDinhDanh)
+                    </h5>
+                    <div class="small text-muted">
+                        Lớp: <strong>@phieu?.SinhVien?.LopHanhChinh?.TenLop</strong> | 
+                        Trạng thái hiện tại: <span class="badge bg-warning text-dark">@phieu?.TrangThaiPhieu</span>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button class="btn btn-danger rounded-pill px-3" onclick="moModalTraLai()">
+                        <i class="bi bi-x-circle me-1"></i> Trả lại phiếu
+                    </button>
+                    <button class="btn btn-success rounded-pill px-4 fw-bold" onclick="duyetChuyenCap(@phieu?.MaPhieu)">
+                        <i class="bi bi-check2-circle me-1"></i> 
+                        @(isBCS ? "Duyệt chuyển CVHT" : "Duyệt chuyển Trường")
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Danh sách Tiêu chí & Minh chứng kèm AI OCR -->
+    <div class="col-12">
+        <div class="accordion d-flex flex-column gap-3" id="accordionDuyet">
+            @foreach (var nhom in cayTieuChi)
+            {
+                <div class="accordion-item border-0 shadow-sm rounded-4 overflow-hidden">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button bg-white text-dark fw-bold px-3 py-3" type="button" data-bs-toggle="collapse" data-bs-target="#c_@nhom.MaNhom">
+                            <span class="badge bg-primary me-2">Nhóm @nhom.ThuTu</span>
+                            @nhom.TenNhom (Tối đa @nhom.DiemToiDa đ)
+                        </button>
+                    </h2>
+                    <div id="c_@nhom.MaNhom" class="accordion-collapse collapse show">
+                        <div class="accordion-body p-0">
+                            <div class="list-group list-group-flush">
+                                @foreach (var muc in nhom.MucTieuChis)
+                                {
+                                    var chiTiet = phieu?.ChiTietPhieus.FirstOrDefault(x => x.MaMuc == muc.MaMuc);
+                                    int diemDangCham = isBCS ? (chiTiet?.DiemLop ?? 0) : (chiTiet?.DiemCVHT ?? 0);
+
+                                    <div class="list-group-item p-3">
+                                        <div class="row g-2 align-items-center">
+                                            <div class="col-12 col-md-7">
+                                                <div class="fw-semibold text-dark">[@muc.KyHieuMuc] @muc.TenMuc</div>
+                                                <div class="small text-muted mt-1">
+                                                    SV tự chấm: <strong class="text-primary">@(chiTiet?.DiemSinhVien ?? 0)đ</strong> / @muc.DiemToiDaMuc đ
+                                                </div>
+                                            </div>
+
+                                            <div class="col-12 col-md-5">
+                                                <div class="d-flex align-items-center justify-content-md-end gap-2">
+                                                    <span class="small text-muted">@(isBCS ? "Điểm Lớp chấm:" : "Điểm CVHT chấm:")</span>
+                                                    <div class="input-group input-group-sm" style="max-width: 130px;">
+                                                        <input type="number" class="form-control text-center fw-bold text-success" 
+                                                               value="@diemDangCham" min="0" max="@muc.DiemToiDaMuc"
+                                                               onchange="chamDiemMuc(@(chiTiet?.MaChiTiet ?? 0), this.value, @muc.DiemToiDaMuc)" />
+                                                        <span class="input-group-text bg-light">/@muc.DiemToiDaMuc</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Card Minh chứng & AI OCR -->
+                                            @if (chiTiet != null && !string.IsNullOrEmpty(chiTiet.DuongDanMinhChung))
+                                            {
+                                                <div class="col-12 mt-2">
+                                                    <div class="p-3 rounded-3 border bg-light">
+                                                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                                                            <div class="d-flex align-items-center">
+                                                                <i class="bi bi-file-earmark-pdf-fill text-danger fs-5 me-2"></i>
+                                                                <span class="fw-bold small">@chiTiet.TenFileGoc</span>
+                                                                <a href="@chiTiet.DuongDanMinhChung" target="_blank" class="btn btn-sm btn-link py-0 px-2 small">
+                                                                    <i class="bi bi-box-arrow-up-right me-1"></i>Xem tệp gốc
+                                                                </a>
+                                                            </div>
+                                                            <div class="d-flex gap-1">
+                                                                @if (chiTiet.KhopThongTinAI == true)
+                                                                {
+                                                                    <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i>Khớp tên & MSSV</span>
+                                                                }
+                                                                @if (chiTiet.PhatHienTrungLapAI)
+                                                                {
+                                                                    <span class="badge bg-danger"><i class="bi bi-exclamation-triangle me-1"></i>Trùng mã SHA-256</span>
+                                                                }
+                                                                @if (chiTiet.DiemGoiYTuAI.HasValue)
+                                                                {
+                                                                    <span class="badge bg-primary">AI gợi ý: @chiTiet.DiemGoiYTuAI đ</span>
+                                                                }
+                                                            </div>
+                                                        </div>
+                                                        <div class="small text-muted">
+                                                            <div><strong>AI trích xuất:</strong> @(chiTiet.DuLieuTrichXuatAI ?? "Không có")</div>
+                                                            @if (!string.IsNullOrEmpty(chiTiet.CanhBaoAI))
+                                                            {
+                                                                <div class="text-danger mt-1"><i class="bi bi-shield-alert me-1"></i>@chiTiet.CanhBaoAI</div>
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Modal Trả lại phiếu -->
+<div class="modal fade" id="modalTraLai" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow rounded-4">
+            <div class="modal-header bg-danger text-white">
+                <h6 class="modal-title fw-bold"><i class="bi bi-exclamation-circle me-2"></i>Trả Lại Phiếu Rèn Luyện</h6>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <label class="form-label small fw-semibold">Nhập lý do trả lại để sinh viên chỉnh sửa:</label>
+                <textarea id="txtLyDoTraLai" class="form-control rounded-3" rows="3" placeholder="Ví dụ: Minh chứng bảng điểm bị mờ, thiếu xác nhận của Đoàn trường..."></textarea>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-sm btn-light rounded-pill px-3" data-bs-dismiss="modal">Đóng</button>
+                <button type="button" class="btn btn-sm btn-danger rounded-pill px-4 fw-bold" onclick="xacNhanTraLai(@phieu?.MaPhieu)">
+                    Xác nhận trả lại
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    const modalTraLaiEl = new bootstrap.Modal(document.getElementById('modalTraLai'));
+
+    function moModalTraLai() {
+        modalTraLaiEl.show();
+    }
+
+    async function chamDiemMuc(maChiTiet, diem, maxDiem) {
+        if (diem < 0 || diem > maxDiem) {
+            alert('Điểm phải từ 0 đến ' + maxDiem);
+            return;
+        }
+
+        try {
+            const res = await fetch('/Manager/ChamDiemMuc', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ maChiTiet: maChiTiet, diem: diem })
+            });
+            const data = await res.json();
+            if (!data.success) alert(data.message);
+        } catch (e) {
+            console.error(e);
+        }
+    }
+
+    async function duyetChuyenCap(maPhieu) {
+        if (!confirm('Bạn có chắc chắn muốn DUYỆT chuyển phiếu này lên cấp tiếp theo?')) return;
+
+        try {
+            const res = await fetch('/Manager/ChuyenTrangThaiPhieu', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ maPhieu: maPhieu, hanhDong: 'Duyet' })
+            });
+            const data = await res.json();
+            alert(data.message);
+            if (data.success) location.href = '/Manager/DuyetPhieuLop';
+        } catch (e) {
+            alert('Lỗi: ' + e.message);
+        }
+    }
+
+    async function xacNhanTraLai(maPhieu) {
+        const lyDo = document.getElementById('txtLyDoTraLai').value.trim();
+        if (!lyDo) {
+            alert('Vui lòng nhập lý do trả lại.');
+            return;
+        }
+
+        try {
+            const res = await fetch('/Manager/ChuyenTrangThaiPhieu', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ maPhieu: maPhieu, hanhDong: 'TraLai', lyDoTraLai: lyDo })
+            });
+            const data = await res.json();
+            alert(data.message);
+            if (data.success) location.href = '/Manager/DuyetPhieuLop';
+        } catch (e) {
+            alert('Lỗi: ' + e.message);
+        }
+    }
+</script>
+}

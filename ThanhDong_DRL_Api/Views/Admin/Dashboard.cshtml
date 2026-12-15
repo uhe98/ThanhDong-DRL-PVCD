@@ -1,0 +1,111 @@
+@{
+    ViewData["Title"] = "Quản trị hệ thống ĐRL & PVCĐ";
+    int tongNd = ViewBag.TongNguoiDung ?? 0;
+    int tongSv = ViewBag.TongSinhVien ?? 0;
+    int managerChoDuyet = ViewBag.ManagerChoDuyet ?? 0;
+    int tongHd = ViewBag.TongHoatDong ?? 0;
+    var logs = ViewBag.Logs as List<ThanhDong_DRL_MVC.Models.NhatKyHeThong> ?? new();
+}
+
+<div class="row g-3">
+    <!-- Header Admin -->
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4 text-white p-3 p-md-4" style="background: linear-gradient(135deg, #1E1B4B, #4338CA);">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <span class="badge bg-warning text-dark px-3 py-1 rounded-pill mb-2 fw-bold">QUẢN TRỊ VIÊN HỆ THỐNG</span>
+                    <h4 class="fw-bold mb-1">TRUNG TÂM QUẢN TRỊ CÔNG NGHỆ THÔNG TIN</h4>
+                    <div class="small opacity-75">Trường Đại học Thành Đông - Hệ thống Quản lý ĐRL & Giờ PVCĐ tích hợp AI</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4 Thẻ Quick Stats -->
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 p-3 bg-white">
+            <div class="text-muted small fw-semibold">TỔNG TÀI KHOẢN</div>
+            <div class="display-6 fw-bold text-dark mt-1">@tongNd</div>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 p-3 bg-white">
+            <div class="text-muted small fw-semibold">SINH VIÊN TOÀN TRƯỜNG</div>
+            <div class="display-6 fw-bold text-primary mt-1">@tongSv</div>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 p-3 bg-white border-start border-4 border-warning">
+            <div class="text-muted small fw-semibold">ACTIVITY MANAGER CHỜ DUYỆT</div>
+            <div class="display-6 fw-bold text-warning mt-1">@managerChoDuyet</div>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 p-3 bg-white">
+            <div class="text-muted small fw-semibold">HOẠT ĐỘNG PHONG TRÀO</div>
+            <div class="display-6 fw-bold text-success mt-1">@tongHd</div>
+        </div>
+    </div>
+
+    <!-- Menu quản trị nhanh -->
+    <div class="col-12 col-md-6">
+        <div class="card border-0 shadow-sm rounded-4 bg-white p-3 h-100">
+            <h6 class="fw-bold text-dark mb-3"><i class="bi bi-gear-wide-connected text-primary me-2"></i>Tính Năng Quản Trị Hệ Thống</h6>
+            <div class="d-flex flex-column gap-2">
+                <a href="/Admin/Users?choDuyet=true" class="btn btn-outline-warning rounded-3 text-start p-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="fw-bold text-dark">Duyệt Cấp Quyền ActivityManager</div>
+                        <small class="text-muted">Phê duyệt Ban Cán sự Lớp, Cố vấn Học tập, Ban Chủ nhiệm CLB</small>
+                    </div>
+                    <span class="badge bg-warning text-dark fs-6 rounded-pill">@managerChoDuyet</span>
+                </a>
+                <a href="/Admin/Config" class="btn btn-outline-primary rounded-3 text-start p-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="fw-bold">Cấu Hình Đợt Chấm & Cây 5 Tiêu Chí ĐRL</div>
+                        <small class="text-muted">Quản lý học kỳ, khung điểm chuẩn MaxScore</small>
+                    </div>
+                    <i class="bi bi-chevron-right fs-5"></i>
+                </a>
+                <a href="/Admin/QuyCheAI" class="btn btn-outline-success rounded-3 text-start p-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="fw-bold">Đồng Bộ Tri Thức Cho RAG AI Chatbot</div>
+                        <small class="text-muted">Cập nhật văn bản quy chế Đại học Thành Đông vào bảng TAI_LIEU_QUY_CHE_AI</small>
+                    </div>
+                    <i class="bi bi-robot fs-5"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nhật ký hệ thống gần đây -->
+    <div class="col-12 col-md-6">
+        <div class="card border-0 shadow-sm rounded-4 bg-white p-3 h-100">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold text-dark mb-0"><i class="bi bi-clock-history text-secondary me-2"></i>Nhật Ký Hệ Thống Gần Đây</h6>
+                <a href="/Admin/AuditLogs" class="small text-decoration-none">Xem toàn bộ</a>
+            </div>
+            <div class="list-group list-group-flush">
+                @if (logs.Any())
+                {
+                    foreach (var l in logs)
+                    {
+                        <div class="list-group-item px-0 py-2">
+                            <div class="d-flex justify-content-between">
+                                <span class="badge bg-light text-dark border">@l.HanhDong</span>
+                                <small class="text-muted">@l.ThoiGian.ToString("dd/MM HH:mm")</small>
+                            </div>
+                            <div class="small text-dark mt-1">@l.NoiDungChiTiet</div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="text-center py-4 text-muted small">Chưa có nhật ký ghi nhận.</div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

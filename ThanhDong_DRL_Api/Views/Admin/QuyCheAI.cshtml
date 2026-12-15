@@ -1,0 +1,166 @@
+@model List<ThanhDong_DRL_MVC.Models.TaiLieuQuyCheAi>
+@{
+    ViewData["Title"] = "Đồng bộ Tri thức Chatbot RAG AI";
+}
+
+<div class="row g-3">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4 bg-white p-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="fw-bold mb-1 text-primary">
+                        <i class="bi bi-robot me-2"></i>KNOWLEDGE BASE QUY CHẾ CHO RAG AI CHATBOT
+                    </h5>
+                    <div class="small text-muted">Các văn bản tại đây sẽ tự động được AI nạp làm ngữ cảnh để trả lời sinh viên chuẩn xác theo quy chế ĐH Thành Đông.</div>
+                </div>
+
+                <button class="btn btn-success rounded-pill px-3 fw-bold" onclick="moModalThemQuyChe()">
+                    <i class="bi bi-plus-circle me-1"></i> Thêm Văn Bản Mới
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Danh sách văn bản quy chế -->
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4 bg-white p-3">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr class="small text-muted">
+                            <th>CHỦ ĐỀ</th>
+                            <th>TIÊU ĐỀ VĂN BẢN & SỐ HIỆU</th>
+                            <th>NỘI DUNG TRÍCH ĐOẠN CHO AI</th>
+                            <th>TỪ KHÓA TÌM KIẾM</th>
+                            <th class="text-center">KÍCH HOẠT</th>
+                            <th class="text-end">CẬP NHẬT</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var q in Model)
+                            {
+                                <tr>
+                                    <td><span class="badge bg-primary bg-opacity-10 text-primary">@q.ChuDe</span></td>
+                                    <td>
+                                        <div class="fw-bold text-dark">@q.TieuDeVanBan</div>
+                                        <small class="text-muted"><i class="bi bi-file-earmark-text me-1"></i>@q.SoHieuVanBan</small>
+                                    </td>
+                                    <td class="small text-muted" style="max-width: 450px;">
+                                        @q.NoiDungTrichDoan
+                                    </td>
+                                    <td class="small text-secondary">@q.TuKhoa</td>
+                                    <td class="text-center">
+                                        @if (q.KichHoat)
+                                        {
+                                            <span class="badge bg-success">Đang dùng</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">Tạm tắt</span>
+                                        }
+                                    </td>
+                                    <td class="text-end small text-muted">
+                                        @q.NgayCapNhat.ToString("dd/MM/yyyy HH:mm")
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr><td colspan="6" class="text-center text-muted py-4">Chưa có văn bản nào.</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Thêm Văn Bản Quy Chế -->
+<div class="modal fade" id="modalThemQC" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow rounded-4">
+            <div class="modal-header bg-success text-white">
+                <h6 class="modal-title fw-bold"><i class="bi bi-file-earmark-plus me-2"></i>Nạp Tri Thức Quy Chế Cho AI</h6>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="row g-2 mb-3">
+                    <div class="col-6">
+                        <label class="form-label small fw-semibold">Chủ đề quy chế:</label>
+                        <input type="text" id="txtChuDe" class="form-control rounded-3" placeholder="Ví dụ: QuyDinhDiemRenLuyen, GioPVCD..." required />
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small fw-semibold">Số hiệu văn bản:</label>
+                        <input type="text" id="txtSoHieu" class="form-control rounded-3" placeholder="Ví dụ: 125/QĐ-ĐHTĐ" />
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Tiêu đề văn bản quy chế:</label>
+                    <input type="text" id="txtTieuDe" class="form-control rounded-3" placeholder="Ví dụ: Quy chế đánh giá kết quả rèn luyện sinh viên ĐH Thành Đông" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Nội dung trích đoạn (Context cho AI):</label>
+                    <textarea id="txtNoiDung" class="form-control rounded-3" rows="5" placeholder="Nhập trích đoạn điều khoản, khung điểm hoặc định mức giờ để AI học và trả lời sinh viên..." required></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Từ khóa liên quan:</label>
+                    <input type="text" id="txtTuKhoa" class="form-control rounded-3" placeholder="Ví dụ: điểm rèn luyện, 5 tiêu chí, hiến máu, 60 giờ tốt nghiệp..." />
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-sm btn-light rounded-pill px-3" data-bs-dismiss="modal">Đóng</button>
+                <button type="button" class="btn btn-sm btn-success rounded-pill px-4 fw-bold" onclick="luuQuyCheMoi()">
+                    <i class="bi bi-cloud-arrow-up-fill me-1"></i> Đồng Bộ Tri Thức AI
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    const modalThemQCEl = new bootstrap.Modal(document.getElementById('modalThemQC'));
+
+    function moModalThemQuyChe() {
+        modalThemQCEl.show();
+    }
+
+    async function luuQuyCheMoi() {
+        const chuDe = document.getElementById('txtChuDe').value.trim();
+        const soHieu = document.getElementById('txtSoHieu').value.trim();
+        const tieuDe = document.getElementById('txtTieuDe').value.trim();
+        const noiDung = document.getElementById('txtNoiDung').value.trim();
+        const tuKhoa = document.getElementById('txtTuKhoa').value.trim();
+
+        if (!chuDe || !tieuDe || !noiDung) {
+            alert('Vui lòng điền đầy đủ Chủ đề, Tiêu đề và Nội dung trích đoạn.');
+            return;
+        }
+
+        const formData = new URLSearchParams({
+            ChuDe: chuDe,
+            SoHieuVanBan: soHieu,
+            TieuDeVanBan: tieuDe,
+            NoiDungTrichDoan: noiDung,
+            TuKhoa: tuKhoa,
+            KichHoat: true
+        });
+
+        try {
+            const res = await fetch('/Admin/LuuQuyCheAI', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: formData
+            });
+            const data = await res.json();
+            alert(data.message);
+            if (data.success) location.reload();
+        } catch (e) {
+            alert('Lỗi: ' + e.message);
+        }
+    }
+</script>
+}

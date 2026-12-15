@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\buildMultiTargeting\ThanhDong_DRL_Api.props" />
+</Project>

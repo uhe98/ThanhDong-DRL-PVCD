@@ -1,0 +1,136 @@
+@{
+    ViewData["Title"] = "Quản lý Lớp - Ban Cán sự & Cố vấn học tập";
+    var manager = ViewBag.Manager as ThanhDong_DRL_MVC.Models.NguoiDung;
+    var hocKy = ViewBag.HocKy as ThanhDong_DRL_MVC.Models.HocKy;
+    var danhSachPhieu = ViewBag.DanhSachPhieu as List<ThanhDong_DRL_MVC.Models.PhieuRenLuyen> ?? new();
+
+    int tongSv = danhSachPhieu.Count;
+    int choDuyet = danhSachPhieu.Count(p => p.TrangThaiPhieu == "ChoLopDuyet" || p.TrangThaiPhieu == "ChoCVHTDuyet");
+    int daChuyenTruong = danhSachPhieu.Count(p => p.TrangThaiPhieu == "ChoTruongDuyet" || p.TrangThaiPhieu == "DaDuyet");
+    int biTraLai = danhSachPhieu.Count(p => p.TrangThaiPhieu == "BiTraLai");
+}
+
+<div class="row g-3">
+    <!-- Header Thông tin Quản lý Lớp -->
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4 text-white p-3 p-md-4" style="background: linear-gradient(135deg, #1E3A8A, #3B82F6);">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <div>
+                    <span class="badge bg-warning text-dark px-3 py-1 rounded-pill mb-2 fw-bold">
+                        @(manager?.LoaiQuanLyPhu == "BanCanSu" ? "BAN CÁN SỰ LỚP" : "CỐ VẤN HỌC TẬP")
+                    </span>
+                    <h4 class="fw-bold mb-1">@manager?.HoTen - Lớp @(manager?.MaLop)</h4>
+                    <div class="small opacity-90"><i class="bi bi-calendar3 me-1"></i>@(hocKy?.TenHocKy ?? "Học kỳ 1 2025-2026")</div>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="/Report/XuatExcelLop?maLop=@(manager?.MaLop)&maHocKy=@(hocKy?.MaHocKy)" class="btn btn-light rounded-pill px-3 fw-bold text-primary">
+                        <i class="bi bi-file-earmark-excel-fill me-1 text-success"></i> Xuất Excel Lớp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 p-3 bg-white">
+            <div class="text-muted small fw-semibold">SĨ SỐ SINH VIÊN</div>
+            <div class="display-6 fw-bold text-dark mt-1">@tongSv</div>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 p-3 bg-white">
+            <div class="text-muted small fw-semibold">CẦN XÉT DUYỆT</div>
+            <div class="display-6 fw-bold text-warning mt-1">@choDuyet</div>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 p-3 bg-white">
+            <div class="text-muted small fw-semibold">ĐÃ CHUYỂN TRƯỜNG</div>
+            <div class="display-6 fw-bold text-success mt-1">@daChuyenTruong</div>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+        <div class="card border-0 shadow-sm rounded-4 p-3 bg-white">
+            <div class="text-muted small fw-semibold">BỊ TRẢ LẠI</div>
+            <div class="display-6 fw-bold text-danger mt-1">@biTraLai</div>
+        </div>
+    </div>
+
+    <!-- Danh sách Phiếu ĐRL của Lớp -->
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4 bg-white p-3">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold text-dark mb-0"><i class="bi bi-people-fill text-primary me-2"></i>Danh Sách Phiếu ĐRL Lớp @(manager?.MaLop)</h6>
+                <a href="/Manager/DuyetPhieuLop" class="btn btn-sm btn-primary rounded-pill px-3">
+                    <i class="bi bi-check2-circle me-1"></i> Mở Bảng Duyệt Nhanh
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr class="small text-muted">
+                            <th>MÃ SV</th>
+                            <th>HỌ VÀ TÊN</th>
+                            <th class="text-center">SV CHẤM</th>
+                            <th class="text-center">LỚP CHẤM</th>
+                            <th class="text-center">CVHT</th>
+                            <th class="text-center">TRƯỜNG</th>
+                            <th class="text-center">XẾP LOẠI</th>
+                            <th class="text-center">TRẠNG THÁI</th>
+                            <th class="text-end">THAO TÁC</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (danhSachPhieu.Any())
+                        {
+                            @foreach (var p in danhSachPhieu)
+                            {
+                                <tr>
+                                    <td class="fw-bold">@p.SinhVien?.MaDinhDanh</td>
+                                    <td>@p.SinhVien?.HoTen</td>
+                                    <td class="text-center fw-bold text-primary">@p.TongDiemSinhVienCham</td>
+                                    <td class="text-center fw-bold">@p.TongDiemLopDuyet</td>
+                                    <td class="text-center fw-bold">@p.TongDiemCVHTDuyet</td>
+                                    <td class="text-center fw-bold text-success">@p.TongDiemChinhThuc</td>
+                                    <td class="text-center">
+                                        <span class="badge bg-light text-dark border">@p.XepLoaiRenLuyen</span>
+                                    </td>
+                                    <td class="text-center">
+                                        @{
+                                            string bColor = p.TrangThaiPhieu switch {
+                                                "ChoLopDuyet" => "bg-warning text-dark",
+                                                "ChoCVHTDuyet" => "bg-info text-dark",
+                                                "ChoTruongDuyet" => "bg-primary",
+                                                "DaDuyet" => "bg-success",
+                                                "BiTraLai" => "bg-danger",
+                                                _ => "bg-secondary"
+                                            };
+                                        }
+                                        <span class="badge @bColor px-2 py-1">@p.TrangThaiPhieu</span>
+                                    </td>
+                                    <td class="text-end">
+                                        <a href="/Manager/ChiTietPhieuDuyet?maPhieu=@p.MaPhieu" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                                            <i class="bi bi-eye-fill me-1"></i> Thẩm định
+                                        </a>
+                                        <a href="/Report/XuatPhieuPdf?maPhieu=@p.MaPhieu" class="btn btn-sm btn-outline-secondary rounded-pill px-2" title="Tải PDF">
+                                            <i class="bi bi-file-earmark-pdf"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr><td colspan="9" class="text-center text-muted py-4">Chưa có sinh viên nào nộp phiếu rèn luyện.</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

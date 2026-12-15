@@ -1,0 +1,188 @@
+@model List<ThanhDong_DRL_MVC.Models.DiemDieuChinh>
+@{
+    ViewData["Title"] = "Quản lý Điểm Thưởng & Kỷ Luật";
+    var hocKy = ViewBag.HocKy as ThanhDong_DRL_MVC.Models.HocKy;
+    var nhoms = ViewBag.NhomTieuChis as List<ThanhDong_DRL_MVC.Models.NhomTieuChi> ?? new();
+}
+
+<div class="row g-3">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4 bg-white p-3">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 class="fw-bold mb-1 text-primary">
+                        <i class="bi bi-award-fill me-2"></i>ĐIỂM KHEN THƯỞNG ĐẶC BIỆT & ĐIỂM TRỪ KỶ LUẬT
+                    </h5>
+                    <div class="small text-muted">Áp dụng cho học kỳ: <strong>@(hocKy?.TenHocKy)</strong></div>
+                </div>
+
+                <button class="btn btn-primary rounded-pill px-3 fw-bold" onclick="moModalThemDieuChinh()">
+                    <i class="bi bi-plus-circle me-1"></i> Nhập Quyết Định Mới
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Danh sách Quyết định đã nhập -->
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4 bg-white p-3">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr class="small text-muted">
+                            <th>MÃ SV</th>
+                            <th>HỌ VÀ TÊN</th>
+                            <th>LỚP</th>
+                            <th>TIÊU CHÍ ÁP DỤNG</th>
+                            <th class="text-center">LOẠI</th>
+                            <th class="text-center">ĐIỂM CỘNG/TRỪ</th>
+                            <th>LÝ DO & SỐ QUYẾT ĐỊNH</th>
+                            <th>NGƯỜI TẠO</th>
+                            <th>NGÀY TẠO</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            foreach (var d in Model)
+                            {
+                                <tr>
+                                    <td class="fw-bold">@d.SinhVien?.MaDinhDanh</td>
+                                    <td>@d.SinhVien?.HoTen</td>
+                                    <td><span class="badge bg-light text-dark border">@d.SinhVien?.MaLop</span></td>
+                                    <td>Nhóm @d.NhomTieuChi?.ThuTu: @d.NhomTieuChi?.TenNhom</td>
+                                    <td class="text-center">
+                                        @if (d.LoaiDieuChinh == "KhenThuong")
+                                        {
+                                            <span class="badge bg-success bg-opacity-10 text-success fw-bold">Khen thưởng</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger bg-opacity-10 text-danger fw-bold">Kỷ luật</span>
+                                        }
+                                    </td>
+                                    <td class="text-center fw-bold fs-6 @(d.SoDiem > 0 ? "text-success" : "text-danger")">
+                                        @(d.SoDiem > 0 ? "+" + d.SoDiem : d.SoDiem.ToString()) đ
+                                    </td>
+                                    <td>
+                                        <div class="text-dark">@d.LyDo</div>
+                                        @if (!string.IsNullOrEmpty(d.SoQuyetDinh))
+                                        {
+                                            <small class="text-muted"><i class="bi bi-file-text me-1"></i>Số QĐ: @d.SoQuyetDinh</small>
+                                        }
+                                    </td>
+                                    <td class="small text-muted">@d.NguoiTao?.HoTen</td>
+                                    <td class="small text-muted">@d.NgayTao.ToString("dd/MM/yyyy")</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr><td colspan="9" class="text-center text-muted py-4">Chưa có quyết định khen thưởng hoặc kỷ luật nào trong học kỳ này.</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Nhập Khen thưởng / Kỷ luật -->
+<div class="modal fade" id="modalThemDC" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow rounded-4">
+            <div class="modal-header bg-primary text-white">
+                <h6 class="modal-title fw-bold"><i class="bi bi-plus-circle me-2"></i>Nhập Điểm Khen Thưởng / Kỷ Luật</h6>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Mã sinh viên (MaDinhDanh):</label>
+                    <input type="text" id="txtMsv" class="form-control rounded-3" placeholder="Ví dụ: 2110001" required />
+                </div>
+                <div class="row g-2 mb-3">
+                    <div class="col-6">
+                        <label class="form-label small fw-semibold">Loại điều chỉnh:</label>
+                        <select id="selLoai" class="form-select rounded-3">
+                            <option value="KhenThuong">Khen thưởng (+)</option>
+                            <option value="KyLuat">Kỷ luật (-)</option>
+                        </select>
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small fw-semibold">Số điểm:</label>
+                        <input type="number" id="txtDiem" class="form-control rounded-3" value="5" min="1" max="50" />
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Nhóm tiêu chí quy thuộc:</label>
+                    <select id="selNhom" class="form-select rounded-3">
+                        @foreach (var n in nhoms)
+                        {
+                            <option value="@n.MaNhom">Nhóm @n.ThuTu: @n.TenNhom</option>
+                        }
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Lý do cụ thể:</label>
+                    <input type="text" id="txtLyDo" class="form-control rounded-3" placeholder="Ví dụ: Khen thưởng đạt giải Nhất NCKH cấp Trường..." required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Số quyết định (nếu có):</label>
+                    <input type="text" id="txtSoQd" class="form-control rounded-3" placeholder="Ví dụ: 89/QĐ-ĐHTĐ" />
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-sm btn-light rounded-pill px-3" data-bs-dismiss="modal">Đóng</button>
+                <button type="button" class="btn btn-sm btn-primary rounded-pill px-4 fw-bold" onclick="luuDieuChinh()">
+                    <i class="bi bi-check-lg me-1"></i> Lưu Quyết Định
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    const modalThemDCEl = new bootstrap.Modal(document.getElementById('modalThemDC'));
+
+    function moModalThemDieuChinh() {
+        modalThemDCEl.show();
+    }
+
+    async function luuDieuChinh() {
+        const msv = document.getElementById('txtMsv').value.trim();
+        const loai = document.getElementById('selLoai').value;
+        const diem = document.getElementById('txtDiem').value;
+        const nhom = document.getElementById('selNhom').value;
+        const lyDo = document.getElementById('txtLyDo').value.trim();
+        const soQd = document.getElementById('txtSoQd').value.trim();
+
+        if (!msv || !lyDo) {
+            alert('Vui lòng nhập Mã sinh viên và Lý do.');
+            return;
+        }
+
+        const formData = new URLSearchParams({
+            maDinhDanh: msv,
+            maNhom: nhom,
+            loai: loai,
+            soDiem: diem,
+            lyDo: lyDo,
+            soQyetDinh: soQd
+        });
+
+        try {
+            const res = await fetch('/Approver/ThemDieuChinhDiem', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: formData
+            });
+            const data = await res.json();
+            alert(data.message);
+            if (data.success) location.reload();
+        } catch (e) {
+            alert('Lỗi: ' + e.message);
+        }
+    }
+</script>
+}
