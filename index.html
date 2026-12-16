@@ -250,6 +250,86 @@
         }
         .gform-check-item:hover { background: #F8FAFC; }
         .gform-check-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: #1E7E34; cursor: pointer; flex-shrink: 0; }
+        /* PORTAL SINH VIÊN CHUẨN GIAO DIỆN ĐH THÀNH ĐÔNG (SẠCH SẼ - DỄ NHÌN) */
+        .ems-bg { background: #EEF2F6; min-height: calc(100vh - 130px); padding: 20px 0 40px; }
+        .ems-card {
+            background: #FFFFFF; border-radius: 10px; border: 1px solid #E5E9F0;
+            box-shadow: 0 1px 4px rgba(15,23,42,.05); padding: 18px 20px;
+        }
+        .ems-card-title { font-size: 1.02rem; font-weight: 700; color: #334155; margin-bottom: 14px; }
+        .ems-stat-white {
+            background: #FFFFFF; border-radius: 10px; border: 1px solid #E5E9F0;
+            box-shadow: 0 1px 4px rgba(15,23,42,.05); padding: 16px 20px; cursor: pointer;
+            transition: transform .15s, box-shadow .15s;
+        }
+        .ems-stat-cyan {
+            background: #E1F5FE; border-radius: 10px; border: 1px solid #B3E5FC;
+            padding: 16px 18px; cursor: pointer; transition: transform .15s, box-shadow .15s;
+        }
+        .ems-stat-orange {
+            background: #FFF3E0; border-radius: 10px; border: 1px solid #FFE0B2;
+            padding: 16px 18px; cursor: pointer; transition: transform .15s, box-shadow .15s;
+        }
+        .ems-stat-white:hover, .ems-stat-cyan:hover, .ems-stat-orange:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15,23,42,.08); }
+        .ems-circle-ico {
+            width: 38px; height: 38px; border-radius: 50%; display: inline-flex;
+            align-items: center; justify-content: center; font-size: 1.05rem; flex-shrink: 0;
+        }
+        .ems-tile {
+            background: #FFFFFF; border: 1px solid #E5E9F0; border-radius: 10px;
+            padding: 18px 10px; text-align: center; cursor: pointer; height: 100%;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+            box-shadow: 0 1px 3px rgba(15,23,42,.04); transition: all .18s;
+        }
+        .ems-tile:hover { transform: translateY(-3px); border-color: #60A5FA; box-shadow: 0 8px 18px rgba(0,119,230,.12); }
+        .ems-tile i { font-size: 1.6rem; color: #1E88E5; }
+        .ems-tile span { font-size: .78rem; font-weight: 500; color: #475569; line-height: 1.3; }
+        .ems-tiles-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px; }
+        @media (max-width: 1199.98px) { .ems-tiles-grid { grid-template-columns: repeat(4, 1fr); } }
+        @media (max-width: 575.98px) { .ems-tiles-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; } }
+        .ems-bar-wrap { display: flex; align-items: flex-end; justify-content: space-around; height: 175px; padding: 14px 8px 6px; border-bottom: 1px solid #E2E8F0; gap: 8px; }
+        .ems-bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+        .ems-bar-fill { width: 34px; max-width: 100%; border-radius: 6px 6px 0 0; transition: height .35s; }
+        /* Slider Hình ảnh TNV lướt ngang mượt mà */
+        .tdu-hero-carousel { border-radius: 14px; overflow: hidden; box-shadow: 0 6px 20px rgba(15,23,42,.12); background: #0F172A; }
+        .tdu-hero-carousel .carousel-item { height: 340px; position: relative; }
+        .tdu-hero-carousel .carousel-item img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+        .tdu-hero-caption {
+            position: absolute; inset: auto 0 0 0; padding: 26px 28px 22px;
+            background: linear-gradient(180deg, rgba(15,23,42,0) 0%, rgba(15,23,42,.72) 45%, rgba(15,23,42,.92) 100%);
+            color: #fff;
+        }
+        @media (max-width: 767.98px) {
+            .tdu-hero-carousel .carousel-item { height: 230px; }
+            .tdu-hero-caption { padding: 16px 16px 14px; }
+            .tdu-hero-caption h4 { font-size: 1.02rem; }
+        }
+        /* SỰ KIỆN NỔI BẬT CHUẨN WEBSITE TRƯỜNG ĐH THÀNH ĐÔNG */
+        .tdu-sec-title { font-size: 1.15rem; font-weight: 800; color: #2B7DE9; letter-spacing: .3px; display: inline-flex; align-items: center; gap: 8px; }
+        .tdu-event-item { cursor: pointer; transition: transform .2s; }
+        .tdu-event-item:hover { transform: translateY(-3px); }
+        .tdu-event-thumb {
+            width: 100%; height: 195px; border-radius: 12px; overflow: hidden;
+            box-shadow: 0 4px 14px rgba(15,23,42,.08); background: #E2E8F0;
+        }
+        .tdu-event-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+        .tdu-event-item:hover .tdu-event-thumb img { transform: scale(1.04); }
+        .tdu-date-box {
+            width: 56px; min-width: 56px; height: 58px; border-radius: 8px;
+            border: 1.5px solid #93C5FD; background: #fff;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            color: #F97316; line-height: 1.1;
+        }
+        .tdu-date-day { font-size: 1.35rem; font-weight: 800; }
+        .tdu-date-month { font-size: .62rem; font-weight: 700; text-transform: uppercase; margin-top: 2px; }
+        .tdu-event-title {
+            font-size: .92rem; font-weight: 700; color: #1E293B; line-height: 1.4;
+            display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .tdu-event-item:hover .tdu-event-title { color: #0077E6; }
+        .tdu-event-dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+        .tdu-event-dot { width: 8px; height: 8px; border-radius: 50%; background: #CBD5E1; border: none; padding: 0; cursor: pointer; transition: all .2s; }
+        .tdu-event-dot.active { background: #2B7DE9; transform: scale(1.15); }
     </style>
 </head>
 <body>
@@ -444,10 +524,11 @@ function getDefaultState() {
             {
                 id: 1,
                 title: 'Hiến máu tình nguyện "Giọt hồng Thành Đông 2026"',
-                desc: 'Chương trình hiến máu nhân đạo phối hợp Viện Huyết học TW.',
+                desc: 'Chương trình hiến máu nhân đạo phối hợp cùng Viện Huyết học – Truyền máu Trung ương. Mỗi giọt máu cho đi góp phần cứu sống nhiều bệnh nhân và lan tỏa tinh thần nhân ái của tuổi trẻ Đại học Thành Đông.',
                 place: 'Hội trường A - ĐH Thành Đông',
                 date: '15/12/2025 07:30',
                 hours: 8, drl: 6, external: false,
+                image: 'img_hienmau.jpg',
                 clubs: 'CLB TN Hoa Sen, Đội TNXK',
                 formTasks: [
                     'Trực bàn đón tiếp, phát phiếu đăng ký & hướng dẫn người hiến máu',
@@ -458,12 +539,29 @@ function getDefaultState() {
                 ]
             },
             {
+                id: 4,
+                title: 'Chương trình thiện nguyện "Dòng chảy Bếp hồng" - Phát cháo miễn phí',
+                desc: 'Chương trình thiện nguyện thường niên "Dòng chảy Bếp hồng – Trao đi yêu thương, nhận lại nụ cười" của CLB Tình nguyện Hoa Sen phối hợp các CLB nấu và phát cháo nóng miễn phí cho bệnh nhân có hoàn cảnh khó khăn.',
+                place: 'Trung tâm Y tế Gia Lộc',
+                date: '01 - 02/12/2026',
+                hours: 8, drl: 5, external: false,
+                image: 'img_bephong.jpg',
+                clubs: 'CLB TN Hoa Sen, CLB Tiếng Trung, Đội TNXK',
+                formTasks: [
+                    'Mua sắm nguyên liệu & chuẩn bị dụng cụ nấu cháo',
+                    'Sơ chế nguyên liệu & nấu cháo (Tối hôm trước – Rạng sáng)',
+                    'Vận chuyển & phát cháo miễn phí tại bệnh viện / trung tâm y tế',
+                    'Thu dọn, vệ sinh dụng cụ & chụp ảnh truyền thông'
+                ]
+            },
+            {
                 id: 2,
                 title: 'Chiến dịch "Chủ nhật Xanh" vệ sinh khuôn viên & Tứ Minh',
-                desc: 'Thu gom rác thải nhựa, trồng cây xanh bảo vệ môi trường.',
+                desc: 'Huy động đoàn viên, sinh viên các CLB ra quân thu gom rác thải nhựa, dọn vệ sinh tuyến đường thanh niên tự quản và trồng thêm cây xanh kiến tạo môi trường học đường Xanh – Sạch – Đẹp.',
                 place: 'Khuôn viên Trường & P. Tứ Minh',
                 date: '21/12/2025 07:00',
                 hours: 8, drl: 5, external: false,
+                image: 'img_xanh.jpg',
                 clubs: 'CLB TN Hoa Sen, CLB Vovinam, CLB Tin học',
                 formTasks: [
                     'Thu gom & phân loại rác thải nhựa trong khuôn viên Trường',
@@ -475,10 +573,11 @@ function getDefaultState() {
             {
                 id: 3,
                 title: 'Tình nguyện hỗ trợ Tiếp sức Mùa thi & Tân sinh viên',
-                desc: 'Hướng dẫn thủ tục nhập học, hỗ trợ tìm nhà trọ cho tân SV.',
+                desc: 'Đội hình sinh viên tình nguyện trực tại cổng trường hỗ trợ phát nước uống miễn phí, hướng dẫn làm thủ tục nhập học, tìm nhà trọ an toàn và đồng hành cùng tân sinh viên trong những ngày đầu đến trường.',
                 place: 'Cổng chính ĐH Thành Đông',
                 date: '28/12/2025 08:00',
                 hours: 8, drl: 5, external: false,
+                image: 'img_tiepsuc.jpg',
                 clubs: 'Đội TNXK, CLB Tiếng Trung, CLB Tin học',
                 formTasks: [
                     'Trực cổng chính đón tiếp, chỉ đường & phát nước miễn phí',
@@ -553,6 +652,16 @@ db.participations.forEach(p => {
     if (!p.club) {
         const sv = db.users.find(u => u.id === p.svId);
         p.club = sv?.club || 'CLB TN Hoa Sen';
+    }
+});
+// Tự động bổ sung chiến dịch Bếp hồng & ảnh bìa cho dữ liệu cũ
+defState.activities.forEach(da => {
+    const ex = db.activities.find(a => a.id === da.id);
+    if (!ex) db.activities.push(da);
+    else {
+        if (!ex.image && da.image) ex.image = da.image;
+        if (!ex.formTasks && da.formTasks) ex.formTasks = da.formTasks;
+        if (ex.desc && ex.desc.length < 70 && da.desc) ex.desc = da.desc;
     }
 });
 // Tự động bổ sung trường thông tin chi tiết cho SV & dữ liệu mới (aiDocs, logs, approved)
@@ -714,12 +823,23 @@ function renderHeader() {
         ];
     }
 
+    const userChip = currentUser ? `
+        <li class="nav-item ms-lg-2 my-1 my-lg-0">
+            <a class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill bg-light border text-decoration-none text-dark fw-semibold small"
+               style="cursor:pointer;" onclick="${currentUser.role==='Student' ? "navigate('student-hoso')" : ''}" title="${currentUser.role==='Student' ? 'Xem hồ sơ sinh viên' : currentUser.name}">
+                <span class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center fw-bold" style="width:26px;height:26px;font-size:.75rem;">
+                    ${(currentUser.name || 'U').split(' ').pop().charAt(0).toUpperCase()}
+                </span>
+                <span>${currentUser.name}</span>
+            </a>
+        </li>` : '';
+
     nav.innerHTML = links.map(l => l.btn
         ? `<li class="nav-item ms-lg-2"><a class="btn btn-tdu-primary btn-sm px-4 rounded-pill" onclick="navigate('${l.id}')">${l.text}</a></li>`
         : (l.isLogout
             ? `<li class="nav-item ms-lg-1"><a class="nav-link tdu-nav-link text-danger" onclick="logout()"><i class="bi bi-box-arrow-right me-1"></i>${l.text}</a></li>`
             : `<li class="nav-item"><a class="nav-link tdu-nav-link ${currentPage === l.id ? 'active' : ''}" onclick="navigate('${l.id}')">${l.text}</a></li>`)
-    ).join('');
+    ).join('') + userChip;
 
     // Thanh điều hướng đáy màn hình trên Điện thoại cho TẤT CẢ các vai trò
     let mobItems = [];
@@ -795,201 +915,310 @@ function renderApp() {
     else if (currentPage === 'approver') root.innerHTML = viewApprover();
     else if (currentPage === 'admin') root.innerHTML = viewAdmin();
     else if (currentPage === 'campaign-form') root.innerHTML = viewCampaignForm();
+    const heroCar = document.getElementById('tnvHeroCarousel');
+    if (heroCar && typeof bootstrap !== 'undefined') {
+        const carInst = bootstrap.Carousel.getOrCreateInstance(heroCar, { interval: 3000, ride: 'carousel', pause: false, touch: true });
+        carInst.cycle();
+    }
 }
+
+let homeEventSlide = 0;
 
 function viewHome() {
     const svCount = db.users.filter(u => u.role === 'Student').length;
-    const gradients = [
-        'linear-gradient(135deg, #0077E6 0%, #38BDF8 100%)',
-        'linear-gradient(135deg, #059669 0%, #34D399 100%)',
-        'linear-gradient(135deg, #D97706 0%, #FBBF24 100%)'
-    ];
-    return `
-    <!-- 1. HERO BANNER GIỚI THIỆU -->
-    <section class="tdu-wave-banner py-5">
-        <div class="container-xl">
-            <div class="row align-items-center g-4">
-                <div class="col-12 col-lg-7">
-                    <div class="d-inline-flex flex-wrap gap-2 mb-3">
-                        <span class="badge badge-tdu-blue px-3 py-2"><i class="bi bi-mortarboard-fill me-1"></i>TRƯỜNG ĐẠI HỌC THÀNH ĐÔNG</span>
-                        <span class="badge badge-tdu-warning px-3 py-2"><i class="bi bi-stars me-1"></i>TÍCH HỢP AI OCR &amp; CHATBOT RAG</span>
-                    </div>
-                    <h1 class="tdu-banner-title mb-3" style="font-size: clamp(1.7rem, 3.2vw, 2.5rem); line-height: 1.22;">
-                        CỔNG QUẢN LÝ ĐIỂM RÈN LUYỆN &amp; GIỜ PHỤC VỤ CỘNG ĐỒNG
-                    </h1>
-                    <p class="text-secondary mb-4" style="line-height: 1.7;">
-                        Nền tảng chuyển đổi số toàn diện của Trường Đại học Thành Đông giúp sinh viên tự đánh giá rèn luyện theo
-                        <strong>5 nhóm tiêu chí chuẩn (100 điểm)</strong>, theo dõi định mức <strong>24 giờ phục vụ cộng đồng / 1 học kỳ</strong>,
-                        tiền kiểm minh chứng tự động bằng <strong>AI Vision OCR</strong> và xuất biểu mẫu PDF chuẩn quy định.
-                    </p>
-                    <div class="d-flex flex-wrap gap-3 mb-4">
-                        <button class="btn btn-tdu-primary btn-lg rounded-pill px-5 shadow" onclick="navigate('login')">
-                            <i class="bi bi-box-arrow-in-right me-2"></i>Đăng Nhập Hệ Thống
-                        </button>
-                        <button class="btn btn-white bg-white border btn-lg rounded-pill px-4 fw-semibold shadow-sm" onclick="document.getElementById('secGioiThieu').scrollIntoView({behavior:'smooth'})">
-                            <i class="bi bi-info-circle text-primary me-2"></i>Tìm Hiểu Hệ Thống
-                        </button>
-                    </div>
-                    <div class="d-flex flex-wrap gap-4 pt-2 border-top border-primary border-opacity-10">
-                        <div><div class="fs-4 fw-bold text-primary">${svCount}+</div><div class="small text-muted">Sinh viên tham gia</div></div>
-                        <div><div class="fs-4 fw-bold text-success">24 giờ/kỳ</div><div class="small text-muted">Định mức PVCĐ</div></div>
-                        <div><div class="fs-4 fw-bold text-warning">5 nhóm</div><div class="small text-muted">32 tiêu chí chuẩn</div></div>
-                        <div><div class="fs-4 fw-bold text-dark">3 cấp</div><div class="small text-muted">Duyệt minh bạch</div></div>
-                    </div>
-                </div>
-                <div class="col-12 col-lg-5">
-                    <div class="tdu-card p-4 shadow border-0" style="border-radius: 20px;">
-                        <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
-                            <span class="small fw-bold text-dark"><i class="bi bi-calendar3 text-primary me-1"></i>${db.semester.name}</span>
-                            <span class="badge ${db.semester.locked ? 'badge-tdu-danger' : 'badge-tdu-success'}">${db.semester.locked ? 'Đã khóa sổ' : 'Đang mở cổng'}</span>
-                        </div>
-                        <div class="row g-2 mb-3">
-                            <div class="col-6"><div class="p-3 rounded-3 text-center kpi-blue bg-light"><div class="small fw-bold">THANG ĐIỂM ĐRL</div><div class="fs-4 fw-bold text-primary">100 điểm</div><div class="small text-muted">5 nhóm tiêu chí</div></div></div>
-                            <div class="col-6"><div class="p-3 rounded-3 text-center kpi-green bg-light"><div class="small fw-bold">ĐỊNH MỨC PVCĐ</div><div class="fs-4 fw-bold text-success">24 giờ</div><div class="small text-muted">/ 1 học kỳ</div></div></div>
-                        </div>
-                        <div class="p-3 rounded-3 bg-light border d-flex align-items-center gap-3 mb-3">
-                            <div class="tdu-stat-icon bg-warning bg-opacity-25 text-warning"><i class="bi bi-robot"></i></div>
-                            <div class="small">
-                                <div class="fw-bold text-dark">AI Vision OCR &amp; SHA-256</div>
-                                <div class="text-muted">Tự động đọc giấy khen, bảng điểm và chống trùng lặp tệp minh chứng.</div>
-                            </div>
-                        </div>
-                        <button class="btn btn-tdu-primary w-100 rounded-pill fw-bold py-2" onclick="navigate('login')">
-                            <i class="bi bi-person-lock me-1"></i>Đăng nhập bằng Mã SV / Cán bộ
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    const allActs = db.activities;
+    const maxStart = Math.max(0, allActs.length - 3);
+    const start = Math.min(homeEventSlide, maxStart);
+    const shownActs = allActs.slice(start, start + 3);
+    const totalDots = Math.max(1, maxStart + 1);
 
-    <!-- 2. GIỚI THIỆU TỔNG QUAN & 4 TÍNH NĂNG NỔI BẬT -->
-    <section id="secGioiThieu" class="py-5">
+    return `
+    <!-- 1. SLIDER HÌNH ẢNH TÌNH NGUYỆN VIÊN TỰ ĐỘNG LƯỚT NGANG (KHÔNG CHỮ ĐÈ ẢNH) -->
+    <section class="pt-3 pb-4" style="background: #EEF2F6;">
         <div class="container-xl">
-            <div class="text-center mx-auto mb-5" style="max-width: 720px;">
-                <span class="badge badge-tdu-blue mb-2">GIỚI THIỆU VỀ HỆ THỐNG</span>
-                <h2 class="fw-bold text-dark mb-2">Giải Pháp Số Hóa Đánh Giá Rèn Luyện &amp; Hoạt Động Cộng Đồng</h2>
-                <p class="text-muted small mb-0">
-                    Được xây dựng theo đúng quy chế đánh giá kết quả rèn luyện của Trường Đại học Thành Đông, giúp tinh giản thủ tục giấy tờ,
-                    minh bạch hóa quá trình chấm điểm và hỗ trợ sinh viên tích lũy đủ 24 giờ phục vụ cộng đồng mỗi học kỳ.
-                </p>
+            <div id="tnvHeroCarousel" class="carousel slide tdu-hero-carousel mb-4" data-bs-ride="carousel" data-bs-interval="3000">
+                <div class="carousel-indicators mb-2">
+                    ${allActs.slice(0, 4).map((a, i) => `
+                        <button type="button" data-bs-target="#tnvHeroCarousel" data-bs-slide-to="${i}" class="${i===0?'active':''}" aria-label="Slide ${i+1}"></button>
+                    `).join('')}
+                </div>
+                <div class="carousel-inner">
+                    ${allActs.slice(0, 4).map((a, i) => `
+                        <div class="carousel-item ${i===0?'active':''}">
+                            <img src="${getCampImage(a)}" alt="${a.title}" />
+                        </div>`).join('')}
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#tnvHeroCarousel" data-bs-slide="prev" style="width:8%;">
+                    <span class="carousel-control-prev-icon rounded-circle bg-dark bg-opacity-50 p-3" aria-hidden="true"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#tnvHeroCarousel" data-bs-slide="next" style="width:8%;">
+                    <span class="carousel-control-next-icon rounded-circle bg-dark bg-opacity-50 p-3" aria-hidden="true"></span>
+                </button>
             </div>
-            <div class="row g-4">
+
+            <!-- 2. SỰ KIỆN NỔI BẬT CHUẨN WEBSITE TRƯỜNG ĐH THÀNH ĐÔNG -->
+            <div class="ems-card p-3 p-md-4 mb-4">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                    <div class="tdu-sec-title">
+                        <i class="bi bi-asterisk" style="color:#F97316; font-size:1.1rem;"></i>
+                        <span>SỰ KIỆN NỔI BẬT</span>
+                    </div>
+                    <a class="small fw-semibold text-dark text-decoration-none d-inline-flex align-items-center gap-1" style="cursor:pointer;" onclick="navigate('login')">
+                        Đăng nhập để xem tất cả <i class="bi bi-arrow-right" style="color:#F97316;"></i>
+                    </a>
+                </div>
+                <div class="row g-3 g-md-4">
+                    ${shownActs.map(a => {
+                        const dm = parseEventDayMonth(a.date);
+                        return `
+                        <div class="col-12 col-md-4">
+                            <div class="tdu-event-item" onclick="openPublicRegForm(${a.id})">
+                                <div class="tdu-event-thumb mb-3">
+                                    <img src="${getCampImage(a)}" alt="${a.title}" />
+                                </div>
+                                <div class="d-flex align-items-start gap-3">
+                                    <div class="tdu-date-box">
+                                        <span class="tdu-date-day">${dm.day}</span>
+                                        <span class="tdu-date-month">${dm.month}</span>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <div class="tdu-event-title mb-1">${a.title}</div>
+                                        <div class="small text-muted d-flex align-items-center gap-2 flex-wrap" style="font-size:.76rem;">
+                                            <span class="text-success fw-semibold">+${a.hours}h PVCĐ</span>
+                                            <span>&bull;</span>
+                                            <span>Bấm để đăng ký TNV</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+                    }).join('')}
+                </div>
+                <div class="tdu-event-dots">
+                    ${Array.from({ length: totalDots }, (_, i) => `
+                        <button type="button" class="tdu-event-dot ${i===start?'active':''}" onclick="homeEventSlide=${i}; renderApp();" aria-label="Trang ${i+1}"></button>
+                    `).join('')}
+                </div>
+            </div>
+
+            <!-- 3. GIỚI THIỆU CỔNG QUẢN LÝ ĐRL & 24H PVCĐ -->
+            <div class="ems-card p-4 p-md-5 mb-4">
+                <div class="row align-items-center g-4">
+                    <div class="col-12 col-lg-7">
+                        <div class="d-inline-flex flex-wrap gap-2 mb-3">
+                            <span class="badge badge-tdu-blue px-3 py-2"><i class="bi bi-mortarboard-fill me-1"></i>TRƯỜNG ĐẠI HỌC THÀNH ĐÔNG</span>
+                            <span class="badge badge-tdu-warning px-3 py-2"><i class="bi bi-stars me-1"></i>TÍCH HỢP AI OCR &amp; CHATBOT RAG</span>
+                        </div>
+                        <h2 class="tdu-banner-title mb-3" style="font-size: clamp(1.5rem, 2.8vw, 2.2rem); line-height: 1.25;">
+                            CỔNG QUẢN LÝ ĐIỂM RÈN LUYỆN &amp; GIỜ PHỤC VỤ CỘNG ĐỒNG
+                        </h2>
+                        <p class="text-secondary mb-4" style="line-height: 1.7;">
+                            Nền tảng chuyển đổi số toàn diện của Trường Đại học Thành Đông giúp sinh viên tự đánh giá rèn luyện theo
+                            <strong>5 nhóm tiêu chí chuẩn (100 điểm)</strong>, đăng ký tham gia các chiến dịch tình nguyện đạt định mức
+                            <strong>24 giờ phục vụ cộng đồng / 1 học kỳ</strong>, tiền kiểm minh chứng bằng <strong>AI Vision OCR</strong> và xuất biểu mẫu PDF/Excel chuẩn quy định.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3 mb-4">
+                            <button class="btn btn-tdu-primary btn-lg rounded-pill px-5 shadow-sm" onclick="navigate('login')">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>Đăng Nhập Hệ Thống
+                            </button>
+                            <button class="btn btn-outline-primary btn-lg rounded-pill px-4 fw-semibold" onclick="toggleChatbot()">
+                                <i class="bi bi-robot me-2"></i>Hỏi Trợ Lý AI
+                            </button>
+                        </div>
+                        <div class="d-flex flex-wrap gap-4 pt-3 border-top">
+                            <div><div class="fs-4 fw-bold text-primary">${svCount}+</div><div class="small text-muted">Sinh viên tham gia</div></div>
+                            <div><div class="fs-4 fw-bold text-success">24 giờ/kỳ</div><div class="small text-muted">Định mức PVCĐ</div></div>
+                            <div><div class="fs-4 fw-bold text-warning">5 nhóm</div><div class="small text-muted">32 tiêu chí chuẩn</div></div>
+                            <div><div class="fs-4 fw-bold text-dark">3 cấp</div><div class="small text-muted">Duyệt minh bạch</div></div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-5">
+                        <div class="p-4 rounded-4 border bg-light">
+                            <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                                <span class="small fw-bold text-dark"><i class="bi bi-calendar3 text-primary me-1"></i>${db.semester.name}</span>
+                                <span class="badge ${db.semester.locked ? 'badge-tdu-danger' : 'badge-tdu-success'}">${db.semester.locked ? 'Đã khóa sổ' : 'Đang mở cổng'}</span>
+                            </div>
+                            <div class="row g-2 mb-3">
+                                <div class="col-6"><div class="p-3 rounded-3 text-center kpi-blue bg-white"><div class="small fw-bold">THANG ĐIỂM ĐRL</div><div class="fs-4 fw-bold text-primary">100 điểm</div><div class="small text-muted">5 nhóm tiêu chí</div></div></div>
+                                <div class="col-6"><div class="p-3 rounded-3 text-center kpi-green bg-white"><div class="small fw-bold">ĐỊNH MỨC PVCĐ</div><div class="fs-4 fw-bold text-success">24 giờ</div><div class="small text-muted">/ 1 học kỳ</div></div></div>
+                            </div>
+                            <div class="p-3 rounded-3 bg-white border d-flex align-items-center gap-3 mb-3">
+                                <div class="tdu-stat-icon bg-warning bg-opacity-25 text-warning"><i class="bi bi-robot"></i></div>
+                                <div class="small">
+                                    <div class="fw-bold text-dark">AI Vision OCR &amp; SHA-256</div>
+                                    <div class="text-muted">Tự động đọc giấy khen, bảng điểm và chống trùng lặp tệp minh chứng.</div>
+                                </div>
+                            </div>
+                            <button class="btn btn-tdu-primary w-100 rounded-pill fw-bold py-2" onclick="navigate('login')">
+                                <i class="bi bi-person-lock me-1"></i>Đăng nhập bằng Mã SV / Cán bộ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. QUY TRÌNH XÉT DUYỆT 3 CẤP & 4 TÍNH NĂNG CỐT LÕI -->
+            <div class="row g-3 mb-4">
                 <div class="col-12 col-md-6 col-lg-3">
-                    <div class="tdu-card tdu-card-hover p-4 h-100">
+                    <div class="ems-card h-100">
                         <div class="tdu-stat-icon bg-primary bg-opacity-10 text-primary mb-3"><i class="bi bi-card-checklist"></i></div>
                         <h6 class="fw-bold text-dark mb-2">Phiếu ĐRL Chuẩn 32 Mục</h6>
-                        <p class="small text-secondary mb-0">Kê khai trực tuyến đầy đủ 5 nhóm tiêu chí theo biểu mẫu chính thức, tự động khống chế trần MaxScore và xếp loại.</p>
+                        <p class="small text-secondary mb-0">Kê khai trực tuyến đủ 5 nhóm tiêu chí chuẩn ĐH Thành Đông, tự động khống chế MaxScore và xếp loại.</p>
                     </div>
                 </div>
                 <div class="col-12 col-md-6 col-lg-3">
-                    <div class="tdu-card tdu-card-hover p-4 h-100">
+                    <div class="ems-card h-100">
                         <div class="tdu-stat-icon bg-success bg-opacity-10 text-success mb-3"><i class="bi bi-heart-pulse-fill"></i></div>
                         <h6 class="fw-bold text-dark mb-2">Tích Lũy 24 Giờ PVCĐ / Kỳ</h6>
-                        <p class="small text-secondary mb-0">Đăng ký trực tuyến các hoạt động tình nguyện Đoàn - Hội, nộp minh chứng hiến máu/thiện nguyện ngoài trường dễ dàng.</p>
+                        <p class="small text-secondary mb-0">Đăng ký nhanh các chiến dịch Đoàn Thanh niên &amp; các CLB (Hoa Sen, TNXK, Tiếng Trung, Vovinam, Tin học...).</p>
                     </div>
                 </div>
                 <div class="col-12 col-md-6 col-lg-3">
-                    <div class="tdu-card tdu-card-hover p-4 h-100">
+                    <div class="ems-card h-100">
                         <div class="tdu-stat-icon bg-danger bg-opacity-10 text-danger mb-3"><i class="bi bi-eye-fill"></i></div>
                         <h6 class="fw-bold text-dark mb-2">AI OCR &amp; Mã Băm SHA-256</h6>
-                        <p class="small text-secondary mb-0">Tự động nhận diện thông tin trên ảnh/PDF giấy khen, bảng điểm và cảnh báo ngay nếu phát hiện tệp minh chứng trùng lặp.</p>
+                        <p class="small text-secondary mb-0">Tiền kiểm ảnh/PDF giấy khen, bảng điểm và cảnh báo ngay nếu phát hiện tệp minh chứng trùng lặp.</p>
                     </div>
                 </div>
                 <div class="col-12 col-md-6 col-lg-3">
-                    <div class="tdu-card tdu-card-hover p-4 h-100">
+                    <div class="ems-card h-100">
                         <div class="tdu-stat-icon bg-warning bg-opacity-10 text-warning mb-3"><i class="bi bi-file-earmark-pdf-fill"></i></div>
-                        <h6 class="fw-bold text-dark mb-2">Xuất PDF Chuẩn Bản Word</h6>
-                        <p class="small text-secondary mb-0">Xuất Phiếu ĐRL cá nhân dạng PDF A4 chuẩn mẫu Times New Roman có đủ 4 chữ ký cùng Trợ lý AI tư vấn quy chế 24/7.</p>
+                        <h6 class="fw-bold text-dark mb-2">Xuất PDF &amp; Excel Chuẩn Mẫu</h6>
+                        <p class="small text-secondary mb-0">Xuất Phiếu ĐRL chuẩn Word (Times New Roman), mẫu BM 02-PVCĐ và bảng Excel minh chứng Đoàn TN.</p>
                     </div>
+                </div>
+            </div>
+
+            <div class="ems-card p-4">
+                <div class="text-center mb-3">
+                    <span class="badge badge-tdu-warning mb-1">QUY TRÌNH XÉT DUYỆT</span>
+                    <h5 class="fw-bold text-dark mb-0">Quy Trình Thẩm Định 3 Cấp Công Khai, Minh Bạch</h5>
+                </div>
+                <div class="tdu-stepper mx-auto" style="max-width: 860px;">
+                    <div class="tdu-step active"><div class="tdu-step-circle">1.</div><div class="tdu-step-label">Sinh viên tự chấm<br/><span class="fw-normal text-muted" style="font-size:.74rem;">Tải minh chứng AI OCR</span></div></div>
+                    <div class="tdu-step-arrow"><i class="bi bi-arrow-right"></i></div>
+                    <div class="tdu-step active"><div class="tdu-step-circle">2.</div><div class="tdu-step-label">Ban Cán sự Lớp<br/><span class="fw-normal text-muted" style="font-size:.74rem;">Họp lớp &amp; chấm điểm</span></div></div>
+                    <div class="tdu-step-arrow"><i class="bi bi-arrow-right"></i></div>
+                    <div class="tdu-step active"><div class="tdu-step-circle">3.</div><div class="tdu-step-label">Cố vấn Học tập<br/><span class="fw-normal text-muted" style="font-size:.74rem;">Kiểm tra &amp; thông qua</span></div></div>
+                    <div class="tdu-step-arrow"><i class="bi bi-arrow-right"></i></div>
+                    <div class="tdu-step done"><div class="tdu-step-circle">4.</div><div class="tdu-step-label">Phòng GDCT-CTSV<br/><span class="fw-normal text-muted" style="font-size:.74rem;">Chốt điểm &amp; khóa sổ</span></div></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 3. QUY TRÌNH XÉT DUYỆT 3 CẤP MINH BẠCH -->
-    <section class="py-5 bg-white border-top border-bottom">
+    <!-- 5. KHỐI LIÊN HỆ & ĐĂNG KÝ HỖ TRỢ CHUẨN WEBSITE TRƯỜNG ĐH THÀNH ĐÔNG -->
+    <section class="py-5" style="background: linear-gradient(180deg, #F8FAFC 0%, #EFF6FF 100%); border-top: 1px solid #E2E8F0;">
         <div class="container-xl">
-            <div class="text-center mx-auto mb-4" style="max-width: 660px;">
-                <span class="badge badge-tdu-warning mb-2">QUY TRÌNH XÉT DUYỆT</span>
-                <h3 class="fw-bold text-dark mb-2">Quy Trình Thẩm Định 3 Cấp Công Khai, Minh Bạch</h3>
-                <p class="text-muted small mb-0">Sinh viên có thể theo dõi trạng thái xử lý hồ sơ ở từng cấp duyệt theo thời gian thực.</p>
-            </div>
-            <div class="tdu-card p-4 mx-auto" style="max-width: 920px;">
-                <div class="tdu-stepper">
-                    <div class="tdu-step active">
-                        <div class="tdu-step-circle">1.</div>
-                        <div class="tdu-step-label">Sinh viên tự chấm<br/><span class="fw-normal text-muted" style="font-size:.74rem;">Tải minh chứng AI OCR</span></div>
-                    </div>
-                    <div class="tdu-step-arrow"><i class="bi bi-arrow-right"></i></div>
-                    <div class="tdu-step active">
-                        <div class="tdu-step-circle">2.</div>
-                        <div class="tdu-step-label">Ban Cán sự Lớp<br/><span class="fw-normal text-muted" style="font-size:.74rem;">Họp lớp &amp; chấm điểm</span></div>
-                    </div>
-                    <div class="tdu-step-arrow"><i class="bi bi-arrow-right"></i></div>
-                    <div class="tdu-step active">
-                        <div class="tdu-step-circle">3.</div>
-                        <div class="tdu-step-label">Cố vấn Học tập<br/><span class="fw-normal text-muted" style="font-size:.74rem;">Kiểm tra &amp; thông qua</span></div>
-                    </div>
-                    <div class="tdu-step-arrow"><i class="bi bi-arrow-right"></i></div>
-                    <div class="tdu-step done">
-                        <div class="tdu-step-circle">4.</div>
-                        <div class="tdu-step-label">Phòng GDCT-CTSV<br/><span class="fw-normal text-muted" style="font-size:.74rem;">Chốt điểm &amp; khóa sổ</span></div>
-                    </div>
+            <div class="mb-4">
+                <div class="tdu-sec-title mb-1">
+                    <i class="bi bi-asterisk" style="color:#F97316; font-size:1.1rem;"></i>
+                    <span>PHÒNG GDCT &amp; CTSV — ĐOÀN THANH NIÊN ĐH THÀNH ĐÔNG</span>
                 </div>
+                <p class="small text-secondary mb-0" style="max-width: 680px;">
+                    Hỗ trợ giải đáp thắc mắc về chấm Điểm rèn luyện, xác nhận 24 giờ Phục vụ Cộng đồng và đăng ký tham gia các câu lạc bộ sinh viên Trường Đại học Thành Đông.
+                </p>
             </div>
-        </div>
-    </section>
-
-    <!-- 4. HOẠT ĐỘNG PHỤC VỤ CỘNG ĐỒNG NỔI BẬT -->
-    <section class="py-5">
-        <div class="container-xl">
-            <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-2">
-                <div>
-                    <span class="badge badge-tdu-success mb-1">PHONG TRÀO TÌNH NGUYỆN</span>
-                    <h3 class="fw-bold text-dark mb-0">Hoạt Động Phục Vụ Cộng Đồng Đang Mở</h3>
-                </div>
-                <button class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold" onclick="navigate('login')">Đăng nhập để đăng ký &rarr;</button>
-            </div>
-            <div class="row g-3">
-                ${db.activities.slice(0, 3).map((a, i) => `
-                <div class="col-12 col-md-4">
-                    <div class="tdu-card tdu-card-hover h-100 overflow-hidden d-flex flex-column">
-                        <div class="p-3 text-white d-flex flex-column justify-content-between" style="background:${gradients[i%3]}; min-height:96px;">
-                            <div class="d-flex justify-content-between align-items-start">
-                                <span class="badge bg-white text-success fw-bold px-3 py-1 rounded-pill">+${a.hours} Giờ PVCĐ</span>
-                                <span class="badge bg-dark bg-opacity-50 text-white px-2 py-1 rounded-pill">+${a.drl}đ ĐRL</span>
+            <div class="row g-4 align-items-stretch">
+                <!-- CỘT TRÁI: FORM LIÊN HỆ TRẮNG + NÚT GỬI CAM ĐỎ -->
+                <div class="col-12 col-lg-5">
+                    <div class="bg-white rounded-4 shadow-sm border p-4 h-100 d-flex flex-column">
+                        <div class="small text-secondary mb-3">Vui lòng nhập đầy đủ thông tin chúng tôi sẽ liên hệ lại</div>
+                        <form onsubmit="submitHomeContact(event)" class="d-flex flex-column flex-grow-1">
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold mb-1">Họ và tên <span class="text-danger">*</span></label>
+                                <input id="hcName" class="form-control form-control-sm py-2" placeholder="Họ và tên" required />
                             </div>
-                            <div class="small opacity-90 mt-2"><i class="bi bi-calendar-event me-1"></i>${a.date}</div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold mb-1">Số điện thoại <span class="text-danger">*</span></label>
+                                <input id="hcPhone" type="tel" class="form-control form-control-sm py-2" placeholder="Số điện thoại" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold mb-1">Email</label>
+                                <input id="hcEmail" type="email" class="form-control form-control-sm py-2" placeholder="Email" />
+                            </div>
+                            <div class="mb-3 flex-grow-1 d-flex flex-column">
+                                <label class="form-label small fw-semibold mb-1">Nội dung <span class="text-danger">*</span></label>
+                                <textarea id="hcBody" class="form-control form-control-sm flex-grow-1" rows="4" placeholder="Nội dung cần hỗ trợ (điểm rèn luyện, giờ PVCĐ, đăng ký CLB...)" required></textarea>
+                            </div>
+                            <button type="submit" class="btn w-100 py-2 fw-bold text-white rounded-3 shadow-sm" style="background: #F94F00; border: none;">
+                                Gửi <i class="bi bi-arrow-right ms-1"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- CỘT PHẢI: POSTER XANH DƯƠNG ĐĂNG KÝ THAM GIA PVCĐ & ĐRL 2026 -->
+                <div class="col-12 col-lg-7">
+                    <div class="rounded-4 shadow h-100 p-4 p-md-5 text-white position-relative overflow-hidden d-flex flex-column justify-content-between"
+                         style="background: radial-gradient(circle at 80% 25%, #00A8FF 0%, #0052CC 45%, #002B7A 100%); min-height: 410px;">
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <img src="logo_tdu.png" alt="Logo TDU" class="rounded-circle bg-white p-1 shadow" style="width: 56px; height: 56px; object-fit: cover;" />
+                            <div>
+                                <div class="small fw-semibold opacity-75" style="letter-spacing: 1px;">TRƯỜNG ĐẠI HỌC THÀNH ĐÔNG</div>
+                                <div class="fw-bold fs-6">PHÒNG GDCT &amp; CTSV &bull; ĐOÀN THANH NIÊN</div>
+                            </div>
                         </div>
-                        <div class="p-3 d-flex flex-column flex-grow-1">
-                            <h6 class="fw-bold text-dark mb-2">${a.title}</h6>
-                            <p class="small text-secondary mb-3 flex-grow-1">${a.desc}</p>
-                            <div class="small text-muted"><i class="bi bi-geo-alt-fill text-danger me-1"></i>${a.place}</div>
+
+                        <div class="my-auto">
+                            <div class="fs-4 fst-italic fw-semibold mb-1" style="color: #BAE6FD;">Đăng Ký &raquo;&raquo;&raquo;</div>
+                            <h2 class="fw-extrabold mb-1" style="font-size: clamp(1.7rem, 3.2vw, 2.55rem); line-height: 1.15; letter-spacing: .5px;">
+                                CHẤM ĐIỂM RÈN LUYỆN
+                            </h2>
+                            <div class="d-flex align-items-baseline flex-wrap gap-2 mb-4">
+                                <span class="fs-4 fw-bold" style="color: #E0F2FE;">&amp; PHỤC VỤ CỘNG ĐỒNG</span>
+                                <span class="fw-extrabold" style="font-size: 2.4rem; color: #FDE047; line-height: 1;">2026</span>
+                            </div>
+
+                            <div class="row g-3 align-items-center mb-4">
+                                <div class="col-12 col-sm-7 small" style="line-height: 1.9;">
+                                    <div><i class="bi bi-caret-right-fill text-warning me-1"></i>5 Nhóm tiêu chí chuẩn <strong>(100 điểm)</strong></div>
+                                    <div><i class="bi bi-caret-right-fill text-warning me-1"></i>Tích lũy <strong>24 giờ PVCĐ / 1 học kỳ</strong></div>
+                                    <div><i class="bi bi-caret-right-fill text-warning me-1"></i>Tích hợp <strong>AI OCR &amp; Chatbot Quy chế</strong></div>
+                                </div>
+                                <div class="col-12 col-sm-5 text-sm-end">
+                                    <div class="d-inline-block bg-white text-dark rounded-3 p-2 shadow text-center">
+                                        <img src="logo_tdu.png" alt="TDU" style="width:68px;height:68px;object-fit:contain;" />
+                                        <div class="fw-bold text-primary mt-1" style="font-size:.65rem;">TDU PORTAL 2026</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2 pt-2">
+                            <button class="btn btn-light text-primary fw-bold px-4 py-2 rounded-3 shadow-sm" onclick="navigate('login')">
+                                ĐĂNG NHẬP NGAY
+                            </button>
+                            <button class="btn btn-outline-light fw-semibold px-4 py-2 rounded-3" onclick="openPublicRegForm(db.activities[0]?.id || 1)">
+                                ĐĂNG KÝ TNV CHIẾN DỊCH
+                            </button>
                         </div>
                     </div>
-                </div>`).join('')}
-            </div>
-        </div>
-    </section>
-
-    <!-- 5. CALL TO ACTION ĐĂNG NHẬP CUỐI TRANG -->
-    <section class="py-5" style="background: linear-gradient(135deg, #0B3B75 0%, #0077E6 100%);">
-        <div class="container-xl text-center text-white">
-            <h3 class="fw-bold mb-2">Bắt Đầu Đánh Giá Rèn Luyện &amp; Tích Lũy 24 Giờ PVCĐ Ngay Hôm Nay</h3>
-            <p class="opacity-75 mb-4 mx-auto" style="max-width: 600px;">
-                Đăng nhập bằng tài khoản sinh viên hoặc cán bộ Trường Đại học Thành Đông để kê khai phiếu ĐRL, quản lý lớp và theo dõi kết quả trực tuyến.
-            </p>
-            <div class="d-flex justify-content-center gap-3 flex-wrap">
-                <button class="btn btn-warning btn-lg rounded-pill px-5 fw-bold text-dark shadow" onclick="navigate('login')">
-                    <i class="bi bi-box-arrow-in-right me-2"></i>Đăng Nhập Hệ Thống
-                </button>
-                <button class="btn btn-outline-light btn-lg rounded-pill px-4" onclick="toggleChatbot()">
-                    <i class="bi bi-robot me-2"></i>Hỏi Trợ Lý AI
-                </button>
+                </div>
             </div>
         </div>
     </section>`;
+}
+
+function submitHomeContact(e) {
+    e.preventDefault();
+    const name = document.getElementById('hcName').value.trim();
+    const phone = document.getElementById('hcPhone').value.trim();
+    const email = document.getElementById('hcEmail').value.trim();
+    const body = document.getElementById('hcBody').value.trim();
+    db.complaints.unshift({
+        id: Date.now(),
+        svId: currentUser ? currentUser.id : (phone || 'Khach'),
+        title: `[Liên hệ Trang chủ] ${name} (${phone})`,
+        content: email ? `${body} — Email: ${email}` : body,
+        status: 'MoiGui',
+        reply: '',
+        date: new Date().toLocaleDateString('vi-VN')
+    });
+    addLog('Gửi liên hệ', `${name} (${phone}) gửi yêu cầu hỗ trợ từ Trang chủ`);
+    saveDB();
+    e.target.reset();
+    toast('Đã gửi thông tin thành công! Phòng CTSV & Đoàn Thanh niên sẽ liên hệ lại sớm nhất.', 'success');
 }
 
 function viewLogin() {
@@ -1041,121 +1270,240 @@ function handleManualLogin(e) {
 // ============================================================================
 // 5. PHÂN HỆ SINH VIÊN (DASHBOARD CHUẨN MOCKUP + PHIẾU WORD + 24H PVCĐ + HỒ SƠ)
 // ============================================================================
+let svPhieuTab = 'all'; // 'all' hoặc 1..5
+
+let svEventSlide = 0;
+
+function parseEventDayMonth(dateStr) {
+    const m = String(dateStr || '').match(/(\d{1,2})\s*[\/\-]\s*(\d{1,2})/);
+    if (m) return { day: String(Number(m[1])), month: `THÁNG ${Number(m[2])}` };
+    const now = new Date();
+    return { day: String(now.getDate()), month: `THÁNG ${now.getMonth() + 1}` };
+}
+
 function viewStudentDashboard() {
     const sv = currentUser;
     const sheet = db.sheets[sv.id] || (db.sheets[sv.id] = { ...createDefaultScores(), status: 'Nhap', bonus: 0, returnReason: '' });
     const calc = calcSheetTotals(sv.id);
     const hours = getStudentPvcdHours(sv.id);
+    const pvcdPct = Math.min(100, Math.round((hours / 24) * 100));
+    const drlPct = Math.min(100, Math.round((calc.finalScore / 100) * 100));
     const step = { Nhap: 1, BiTraLai: 1, ChoLopDuyet: 2, ChoCVHTDuyet: 3, ChoTruongDuyet: 4, DaDuyet: 5 }[sheet.status] || 1;
     const myParts = db.participations.filter(p => p.svId === sv.id);
+    const myComplaints = db.complaints.filter(c => c.svId === sv.id);
+    const reminderCount = (sheet.returnReason ? 1 : 0) + (hours < 24 ? 1 : 0) + (sheet.status === 'Nhap' ? 1 : 0);
+
+    // Tính vòng tròn SVG Donut cho Tiến độ (giống biểu đồ 2 vòng xanh dương + xanh lá)
+    const rOut = 66, cOut = 2 * Math.PI * rOut, offOut = cOut * (1 - drlPct / 100);
+    const rIn = 48, cIn = 2 * Math.PI * rIn, offIn = cIn * (1 - pvcdPct / 100);
+    const barColors = ['#3B82F6', '#10B981', '#0EA5E9', '#6366F1', '#F59E0B'];
 
     return `
-    <div class="tdu-wave-banner text-center">
+    <div class="ems-bg">
         <div class="container-xl">
-            <h2 class="tdu-banner-title mb-2" style="font-size: clamp(1.45rem, 2.6vw, 2.15rem);">BẢNG ĐIỀU KHIỂN SINH VIÊN</h2>
-            <p class="text-secondary mb-2">Cổng Quản lý Điểm rèn luyện &amp; Giờ PVCĐ - Trường Đại học Thành Đông</p>
-            <div class="d-inline-flex flex-wrap justify-content-center gap-2 small text-muted bg-white bg-opacity-75 px-3 py-1 rounded-pill border">
-                <span><strong>${sv.name}</strong></span> &bull; <span>MSSV: <strong>${sv.id}</strong></span> &bull; <span>Lớp: <strong>${sv.lop}</strong></span> &bull; <span>${db.semester.name}</span>
-            </div>
-        </div>
-    </div>
-    <div class="container-xl py-4">
-        <!-- THẺ THÔNG TIN CHI TIẾT SINH VIÊN -->
-        <div class="tdu-card p-4 mb-4">
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3 pb-2 border-bottom">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="rounded-circle bg-primary text-white fw-bold d-flex align-items-center justify-content-center shadow-sm" style="width:52px;height:52px;font-size:1.25rem;">
-                        ${sv.name.split(' ').pop().charAt(0).toUpperCase()}
-                    </div>
-                    <div>
-                        <h5 class="fw-bold text-dark mb-0">${sv.name}</h5>
-                        <div class="small text-muted">Mã sinh viên: <strong class="text-primary">${sv.id}</strong> &bull; <span class="badge badge-tdu-success">Đang theo học</span></div>
-                    </div>
+            ${sheet.returnReason ? `
+            <div class="alert alert-danger border-0 rounded-3 shadow-sm d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3 py-2 px-3 small">
+                <div><i class="bi bi-exclamation-triangle-fill me-2"></i><strong>Nhắc nhở quan trọng — Phiếu ĐRL bị trả lại:</strong> ${sheet.returnReason}</div>
+                <button class="btn btn-sm btn-danger rounded-pill px-3 text-nowrap" onclick="navigate('student-phieu')">Sửa ngay</button>
+            </div>` : ''}
+
+            <!-- HÀNG 1 (TRÊN CÙNG): SLIDER HÌNH ẢNH TÌNH NGUYỆN VIÊN TỰ ĐỘNG LƯỚT NGANG -->
+            <div id="tnvHeroCarousel" class="carousel slide tdu-hero-carousel mb-3" data-bs-ride="carousel" data-bs-interval="3500">
+                <div class="carousel-indicators mb-2">
+                    ${db.activities.slice(0, 4).map((a, i) => `
+                        <button type="button" data-bs-target="#tnvHeroCarousel" data-bs-slide-to="${i}" class="${i===0?'active':''}" aria-label="Slide ${i+1}"></button>
+                    `).join('')}
                 </div>
-                <button class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold" onclick="navigate('student-hoso')">
-                    <i class="bi bi-pencil-square me-1"></i>Cập nhật thông tin
+                <div class="carousel-inner">
+                    ${db.activities.slice(0, 4).map((a, i) => {
+                        const imgSrc = getCampImage(a);
+                        return `
+                        <div class="carousel-item ${i===0?'active':''}">
+                            <img src="${imgSrc}" alt="${a.title}" />
+                        </div>`;
+                    }).join('')}
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#tnvHeroCarousel" data-bs-slide="prev" style="width:8%;">
+                    <span class="carousel-control-prev-icon rounded-circle bg-dark bg-opacity-50 p-3" aria-hidden="true"></span>
+                    <span class="visually-hidden">Trước</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#tnvHeroCarousel" data-bs-slide="next" style="width:8%;">
+                    <span class="carousel-control-next-icon rounded-circle bg-dark bg-opacity-50 p-3" aria-hidden="true"></span>
+                    <span class="visually-hidden">Tiếp</span>
                 </button>
             </div>
-            <div class="row g-3 small">
-                <div class="col-6 col-md-4 col-lg-3"><span class="text-muted d-block">Ngày tháng năm sinh</span><strong class="text-dark">${sv.dob || '---'}</strong></div>
-                <div class="col-6 col-md-4 col-lg-3"><span class="text-muted d-block">Giới tính</span><strong class="text-dark">${sv.gender || '---'}</strong></div>
-                <div class="col-6 col-md-4 col-lg-3"><span class="text-muted d-block">Lớp hành chính</span><strong class="text-dark">${sv.lop || '---'}</strong></div>
-                <div class="col-6 col-md-4 col-lg-3"><span class="text-muted d-block">Khóa học</span><strong class="text-dark">${sv.khoaHoc || '---'}</strong></div>
-                <div class="col-6 col-md-4 col-lg-3"><span class="text-muted d-block">Ngành đào tạo</span><strong class="text-primary">${sv.nganh || '---'}</strong></div>
-                <div class="col-6 col-md-4 col-lg-3"><span class="text-muted d-block">Khoa quản lý</span><strong class="text-dark">${sv.khoa || '---'}</strong></div>
-                <div class="col-12 col-md-4 col-lg-3"><span class="text-muted d-block">Quê quán</span><strong class="text-dark">${sv.queQuan || '---'}</strong></div>
-                <div class="col-12 col-md-4 col-lg-3"><span class="text-muted d-block">Cố vấn học tập</span><strong class="text-dark">${sv.cvht || 'TS. Trần Cố Vấn'}</strong></div>
-            </div>
-        </div>
 
-        <div class="row g-4 mb-4">
-            <div class="col-12 col-md-4">
-                <div class="tdu-kpi-card kpi-blue" onclick="navigate('student-phieu')">
-                    <div class="tdu-kpi-label">ĐIỂM RÈN LUYỆN</div>
-                    <div class="tdu-kpi-value">${calc.finalScore} <span class="tdu-kpi-unit">/ 100 điểm</span></div>
-                    <span class="tdu-kpi-pill">${calc.rank}</span>
+            <!-- HÀNG 2: 3 THẺ THỐNG KÊ NHANH (NHẮC NHỞ | ĐIỂM ĐRL | GIỜ PVCĐ) -->
+            <div class="row g-3 mb-3">
+                <div class="col-12 col-md-4">
+                    <div class="ems-stat-white h-100" onclick="navigate('student-phieu')">
+                        <div class="small text-muted fw-medium mb-1">Nhắc nhở mới, chưa xem</div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="fw-bold text-secondary" style="font-size: 2rem; line-height: 1.1;">${reminderCount}</div>
+                                <span class="small text-primary">Trạng thái: ${statusLabel(sheet.status)}</span>
+                            </div>
+                            <div class="ems-circle-ico border text-secondary bg-light"><i class="bi bi-bell"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4">
+                    <div class="ems-stat-cyan h-100 d-flex flex-column justify-content-between" onclick="navigate('student-phieu')">
+                        <div class="small fw-semibold" style="color:#0288D1;">Điểm rèn luyện</div>
+                        <div class="d-flex justify-content-between align-items-center my-1">
+                            <div class="fw-bold" style="font-size: 2rem; color:#0288D1; line-height:1;">${calc.finalScore}<span class="fs-6 fw-normal">/100</span></div>
+                            <div class="ems-circle-ico border" style="border-color:#81D4FA !important; color:#0288D1; background:rgba(255,255,255,.55);"><i class="bi bi-award"></i></div>
+                        </div>
+                        <span class="small" style="color:#0288D1;">Xếp loại: <strong>${calc.rank}</strong></span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4">
+                    <div class="ems-stat-orange h-100 d-flex flex-column justify-content-between" onclick="navigate('student-pvcd')">
+                        <div class="small fw-semibold" style="color:#EF6C00;">Giờ PVCĐ / 24h</div>
+                        <div class="d-flex justify-content-between align-items-center my-1">
+                            <div class="fw-bold" style="font-size: 2rem; color:#EF6C00; line-height:1;">${hours}<span class="fs-6 fw-normal">/24h</span></div>
+                            <div class="ems-circle-ico border" style="border-color:#FFCC80 !important; color:#EF6C00; background:rgba(255,255,255,.55);"><i class="bi bi-clock-history"></i></div>
+                        </div>
+                        <span class="small" style="color:#EF6C00;">${hours>=24?'Đạt chuẩn kỳ':'Thiếu '+(24-hours)+' giờ'}</span>
+                    </div>
                 </div>
             </div>
-            <div class="col-12 col-md-4">
-                <div class="tdu-kpi-card kpi-green" onclick="navigate('student-pvcd')">
-                    <div class="tdu-kpi-label">GIỜ PHỤC VỤ CỘNG ĐỒNG</div>
-                    <div class="tdu-kpi-value">${hours} <span class="tdu-kpi-unit">/ 24 giờ</span></div>
-                    <small class="text-muted mt-2">Định mức học kỳ: <strong>24 giờ / 1 kỳ</strong></small>
-                </div>
-            </div>
-            <div class="col-12 col-md-4">
-                <div class="tdu-kpi-card kpi-amber" onclick="navigate('student-phieu')">
-                    <div class="tdu-kpi-label">TRẠNG THÁI PHIẾU</div>
-                    <div class="tdu-kpi-value" style="font-size: 1.6rem;">${statusLabel(sheet.status)}</div>
-                    ${sheet.returnReason ? `<small class="text-danger mt-2">${sheet.returnReason}</small>` : `<small class="text-muted mt-2">Bấm để kê khai &amp; xuất PDF</small>`}
-                </div>
-            </div>
-        </div>
 
-        <div class="row g-4 mb-4">
-            <div class="col-12 col-lg-6">
-                <div class="tdu-card p-4 h-100 d-flex flex-column">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <h5 class="fw-bold mb-0">Tiến trình xét duyệt 3 cấp</h5>
-                        <button class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-semibold" onclick="exportWordPdf('${sv.id}')">
-                            <i class="bi bi-file-earmark-pdf-fill me-1"></i>Xuất PDF Bản Word
-                        </button>
+            <!-- HÀNG 3: SỰ KIỆN NỔI BẬT (BỐ CỤC CHUẨN WEBSITE TRƯỜNG ĐH THÀNH ĐÔNG) -->
+            <div class="ems-card mb-3 p-3 p-md-4">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                    <div class="tdu-sec-title">
+                        <i class="bi bi-asterisk" style="color:#F97316; font-size:1.1rem;"></i>
+                        <span>SỰ KIỆN NỔI BẬT</span>
                     </div>
-                    <div class="tdu-stepper my-auto">
-                        <div class="tdu-step ${step>1?'done':(step===1?'active':'')}"><div class="tdu-step-circle">1.</div><div class="tdu-step-label">Sinh viên<br/>nộp</div></div>
-                        <div class="tdu-step-arrow"><i class="bi bi-arrow-right"></i></div>
-                        <div class="tdu-step ${step>2?'done':(step===2?'active':'')}"><div class="tdu-step-circle">2.</div><div class="tdu-step-label">BCS<br/>Lớp duyệt</div></div>
-                        <div class="tdu-step-arrow"><i class="bi bi-arrow-right"></i></div>
-                        <div class="tdu-step ${step>3?'done':(step===3?'active':'')}"><div class="tdu-step-circle">3.</div><div class="tdu-step-label">CVHT<br/>thông qua</div></div>
-                        <div class="tdu-step-arrow"><i class="bi bi-arrow-right"></i></div>
-                        <div class="tdu-step ${step>4?'done':(step===4?'active':'')}"><div class="tdu-step-circle">4.</div><div class="tdu-step-label">P.GDCT-CTSV<br/>chốt</div></div>
+                    <a class="small fw-semibold text-dark text-decoration-none d-inline-flex align-items-center gap-1" style="cursor:pointer;" onclick="navigate('student-pvcd')">
+                        Xem tất cả sự kiện <i class="bi bi-arrow-right" style="color:#F97316;"></i>
+                    </a>
+                </div>
+                ${(() => {
+                    const allActs = db.activities;
+                    const maxStart = Math.max(0, allActs.length - 3);
+                    const start = Math.min(svEventSlide, maxStart);
+                    const shown = allActs.slice(start, start + 3);
+                    const totalDots = Math.max(1, maxStart + 1);
+                    return `
+                    <div class="row g-3 g-md-4">
+                        ${shown.map(a => {
+                            const dm = parseEventDayMonth(a.date);
+                            const imgSrc = getCampImage(a);
+                            const reg = db.participations.find(p => p.actId === a.id && p.svId === sv.id);
+                            return `
+                            <div class="col-12 col-md-4">
+                                <div class="tdu-event-item" onclick="openPublicRegForm(${a.id})">
+                                    <div class="tdu-event-thumb mb-3">
+                                        <img src="${imgSrc}" alt="${a.title}" />
+                                    </div>
+                                    <div class="d-flex align-items-start gap-3">
+                                        <div class="tdu-date-box">
+                                            <span class="tdu-date-day">${dm.day}</span>
+                                            <span class="tdu-date-month">${dm.month}</span>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <div class="tdu-event-title mb-1">${a.title}</div>
+                                            <div class="small text-muted d-flex align-items-center gap-2 flex-wrap" style="font-size:.76rem;">
+                                                <span class="text-success fw-semibold">+${a.hours}h PVCĐ</span>
+                                                <span>&bull;</span>
+                                                <span>${reg ? (reg.status==='HoanThanh'?'Đã hoàn thành':'Đã đăng ký') : 'Bấm để đăng ký'}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>`;
+                        }).join('')}
                     </div>
-                    <div class="pt-3 mt-3 border-top d-flex justify-content-between align-items-center">
-                        <span class="small text-muted">Hạn nộp: <strong>${db.semester.deadline}</strong></span>
-                        <button class="btn btn-sm btn-tdu-primary rounded-pill px-3" onclick="navigate('student-phieu')">Mở Phiếu ĐRL</button>
+                    <div class="tdu-event-dots">
+                        ${Array.from({ length: totalDots }, (_, i) => `
+                            <button type="button" class="tdu-event-dot ${i===start?'active':''}" onclick="svEventSlide=${i}; renderApp();" aria-label="Trang ${i+1}"></button>
+                        `).join('')}
+                    </div>`;
+                })()}
+            </div>
+
+            <!-- HÀNG 3: 3 KHỐI THỐNG KÊ TRỰC QUAN (BIỂU ĐỒ 5 TIÊU CHÍ | VÒNG TRÒN TIẾN ĐỘ | HOẠT ĐỘNG PVCĐ) -->
+            <div class="row g-3">
+                <!-- Cột 1: Biểu đồ cột 5 Nhóm Tiêu chí ĐRL -->
+                <div class="col-12 col-lg-5">
+                    <div class="ems-card h-100 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div class="ems-card-title mb-0">Kết quả rèn luyện</div>
+                            <span class="badge bg-light text-secondary border fw-normal px-2 py-1">HK ${db.semester.term} (${db.semester.year})</span>
+                        </div>
+                        <div class="ems-bar-wrap my-auto">
+                            ${calc.groups.map((g, idx) => {
+                                const val = sheet.status === 'DaDuyet' ? g.lop : g.sv;
+                                const hPct = Math.max(8, Math.round((val / g.max) * 100));
+                                return `<div class="ems-bar-col" title="${g.title}: ${val}/${g.max}đ">
+                                    <div class="small fw-bold text-dark mb-1" style="font-size:.76rem;">${val}/${g.max}</div>
+                                    <div class="ems-bar-fill" style="height:${hPct}%; background:${barColors[idx % barColors.length]};"></div>
+                                </div>`;
+                            }).join('')}
+                        </div>
+                        <div class="d-flex justify-content-around pt-2 text-muted fw-semibold" style="font-size:.75rem;">
+                            <span>TC 1</span><span>TC 2</span><span>TC 3</span><span>TC 4</span><span>TC 5</span>
+                        </div>
+                        <div class="mt-3 pt-2 border-top d-flex justify-content-between align-items-center small">
+                            <span class="text-muted">Tổng điểm: <strong class="text-primary">${calc.finalScore}/100đ (${calc.rank})</strong></span>
+                            <a class="text-primary text-decoration-none fw-semibold" style="cursor:pointer;" onclick="navigate('student-phieu')">Mở Phiếu ĐRL &rarr;</a>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="col-12 col-lg-6">
-                <div class="tdu-card p-4 h-100">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <h5 class="fw-bold mb-0">Lịch sử Hoạt động Phục vụ Cộng đồng</h5>
-                        <a class="small fw-semibold text-primary text-decoration-none" style="cursor:pointer;" onclick="navigate('student-pvcd')">Đăng ký thêm &rarr;</a>
+
+                <!-- Cột 2: Biểu đồ vòng tròn kép Tiến độ ĐRL & PVCĐ -->
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="ems-card h-100 d-flex flex-column align-items-center justify-content-between">
+                        <div class="ems-card-title w-100 mb-1">Tiến độ rèn luyện</div>
+                        <div class="position-relative d-flex align-items-center justify-content-center my-2" style="width:165px;height:165px;">
+                            <svg width="165" height="165" viewBox="0 0 165 165" style="transform:rotate(-90deg);">
+                                <circle cx="82.5" cy="82.5" r="${rOut}" fill="none" stroke="#E2E8F0" stroke-width="11"></circle>
+                                <circle cx="82.5" cy="82.5" r="${rOut}" fill="none" stroke="#1E88E5" stroke-width="11" stroke-linecap="round" stroke-dasharray="${cOut}" stroke-dashoffset="${offOut}"></circle>
+                                <circle cx="82.5" cy="82.5" r="${rIn}" fill="none" stroke="#E2E8F0" stroke-width="10"></circle>
+                                <circle cx="82.5" cy="82.5" r="${rIn}" fill="none" stroke="#10B981" stroke-width="10" stroke-linecap="round" stroke-dasharray="${cIn}" stroke-dashoffset="${offIn}"></circle>
+                            </svg>
+                            <div class="position-absolute text-center">
+                                <div class="fw-bold text-primary" style="font-size:1.1rem; line-height:1.1;">${calc.finalScore}đ</div>
+                                <div class="text-success fw-semibold" style="font-size:.76rem;">${hours}/24h</div>
+                            </div>
+                        </div>
+                        <div class="w-100 small border-top pt-2 d-flex justify-content-around">
+                            <span><i class="bi bi-circle-fill text-primary me-1" style="font-size:.6rem;"></i>ĐRL (${drlPct}%)</span>
+                            <span><i class="bi bi-circle-fill text-success me-1" style="font-size:.6rem;"></i>PVCĐ (${pvcdPct}%)</span>
+                        </div>
                     </div>
-                    <div class="table-responsive">
-                        <table class="table tdu-table mb-0 small">
-                            <thead><tr><th>Hoạt động</th><th class="text-center">Số giờ</th><th class="text-center">Trạng thái</th></tr></thead>
-                            <tbody>
-                                ${myParts.length ? myParts.map(p => {
-                                    const act = db.activities.find(a => a.id === p.actId);
-                                    return `<tr>
-                                        <td class="fw-medium">${act ? act.title : 'Hoạt động PVCĐ'}</td>
-                                        <td class="text-center fw-bold">${p.hours}</td>
-                                        <td class="text-center"><span class="badge ${p.status==='HoanThanh'?'badge-tdu-success':'badge-tdu-warning'}">${p.status==='HoanThanh'?'Hợp lệ':'Đã đăng ký'}</span></td>
-                                    </tr>`;
-                                }).join('') : `<tr><td colspan="3" class="text-center text-muted py-4">Chưa có hoạt động PVCĐ nào.</td></tr>`}
-                            </tbody>
-                        </table>
+                </div>
+
+                <!-- Cột 3: Hoạt động PVCĐ & Tiến trình duyệt 3 cấp -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="ems-card h-100 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div class="ems-card-title mb-0">Hoạt động PVCĐ</div>
+                            <span class="badge bg-light text-secondary border fw-normal px-2 py-1">HK ${db.semester.term} (${db.semester.year})</span>
+                        </div>
+                        <div class="flex-grow-1" style="max-height: 165px; overflow-y: auto;">
+                            ${myParts.length ? myParts.map(p => {
+                                const act = db.activities.find(a => a.id === p.actId);
+                                return `<div class="py-2 border-bottom d-flex justify-content-between align-items-center gap-2 small">
+                                    <div class="text-truncate">
+                                        <div class="fw-semibold text-dark text-truncate">${act ? act.title : 'Hoạt động PVCĐ'}</div>
+                                        <div class="text-muted" style="font-size:.73rem;">${p.club || 'CLB SV'} &bull; ${act?.date || ''}</div>
+                                    </div>
+                                    <div class="text-end flex-shrink-0">
+                                        <span class="badge ${p.status==='HoanThanh'?'badge-tdu-success':'badge-tdu-warning'}">+${p.hours}h</span>
+                                    </div>
+                                </div>`;
+                            }).join('') : `<div class="text-center text-muted small py-4">Chưa có hoạt động PVCĐ nào.</div>`}
+                        </div>
+                        <div class="mt-3 pt-2 border-top">
+                            <div class="d-flex justify-content-between align-items-center small mb-1">
+                                <span class="text-muted">Duyệt 3 cấp:</span>
+                                <strong class="text-primary">${statusLabel(sheet.status)}</strong>
+                            </div>
+                            <div class="progress" style="height:6px;"><div class="progress-bar bg-primary rounded-pill" style="width:${Math.min(100, step * 20)}%"></div></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1167,40 +1515,59 @@ function viewStudentPhieu() {
     const sv = currentUser;
     const sheet = db.sheets[sv.id] || (db.sheets[sv.id] = { ...createDefaultScores(), status: 'Nhap', bonus: 0, returnReason: '' });
     const calc = calcSheetTotals(sv.id);
-    // Cho phép sinh viên nhập điểm & tải minh chứng miễn là học kỳ chưa khóa sổ và Trường chưa chốt duyệt cuối
     const editable = (sheet.status !== 'DaDuyet') && !db.semester.locked;
+    const visibleGroups = svPhieuTab === 'all' ? CRITERIA_GROUPS : CRITERIA_GROUPS.filter(g => g.id === Number(svPhieuTab));
 
     return `
     <div class="tdu-wave-banner">
         <div class="container-xl d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
             <div>
-                <span class="badge badge-tdu-blue mb-2">PHIẾU ĐÁNH GIÁ KẾT QUẢ RÈN LUYỆN (32 MỤC CHUẨN WORD)</span>
+                <span class="badge badge-tdu-blue mb-2">PHIẾU ĐÁNH GIÁ KẾT QUẢ RÈN LUYỆN (5 NHÓM &bull; 32 MỤC)</span>
                 <h4 class="fw-bold text-dark mb-1">${sv.name} (${sv.id}) &bull; Lớp ${sv.lop}</h4>
                 <div class="small text-muted">Trạng thái: <strong class="text-primary">${statusLabel(sheet.status)}</strong> &bull; ${db.semester.name}</div>
             </div>
             <div class="d-flex gap-2 flex-wrap">
-                <button class="btn btn-danger rounded-pill px-4 fw-bold shadow-sm" onclick="exportWordPdf('${sv.id}')">
-                    <i class="bi bi-file-earmark-pdf-fill me-1"></i>Xuất PDF Giống Bản Word
+                <button class="btn btn-danger rounded-pill px-3 fw-bold shadow-sm" onclick="exportWordPdf('${sv.id}')">
+                    <i class="bi bi-file-earmark-pdf-fill me-1"></i>Xuất PDF Bản Word
                 </button>
                 ${editable ? `<button class="btn btn-warning rounded-pill px-4 fw-bold text-dark shadow-sm" onclick="submitStudentSheet()"><i class="bi bi-send-fill me-1"></i>Nộp Phiếu ĐRL</button>` : ''}
             </div>
         </div>
     </div>
+
     <div class="container-xl py-4">
-        <div class="sticky-top mb-4" style="top: 72px; z-index: 1020;">
-            <div class="tdu-card p-3 text-white shadow border-0 d-flex justify-content-between align-items-center" style="background: linear-gradient(135deg, #0077E6, #1565C0);">
-                <div><div class="small opacity-75">TỔNG ĐIỂM TỰ CHẤM (KHỐNG CHẾ MAXSCORE):</div><div class="fs-4 fw-bold">${calc.totalSv} / 100 điểm</div></div>
-                <div class="text-end"><div class="small opacity-75">XẾP LOẠI DỰ KIẾN:</div><div class="fs-5 fw-bold text-warning">${calc.rank}</div></div>
+        <!-- THANH TỔNG ĐIỂM GHIM CỐ ĐỊNH + TAB 5 NHÓM TIÊU CHÍ -->
+        <div class="sticky-top mb-3" style="top: 70px; z-index: 1020;">
+            <div class="tdu-card p-3 shadow border-0 text-white" style="background: linear-gradient(135deg, #0077E6, #1565C0);">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div>
+                        <div class="small opacity-75">TỔNG ĐIỂM TỰ CHẤM</div>
+                        <div class="fs-4 fw-bold lh-1">${calc.totalSv} <span class="fs-6 fw-normal opacity-75">/ 100 điểm</span></div>
+                    </div>
+                    <div class="text-end">
+                        <div class="small opacity-75">XẾP LOẠI DỰ KIẾN</div>
+                        <span class="badge bg-warning text-dark fs-6 px-3 rounded-pill">${calc.rank}</span>
+                    </div>
+                </div>
+                <!-- CHỌN NHANH NHÓM TIÊU CHÍ ĐỂ KHÔNG PHẢI CUỘN DÀI -->
+                <div class="d-flex gap-1 overflow-auto pb-1" style="-webkit-overflow-scrolling:touch;">
+                    <button class="btn btn-sm rounded-pill px-3 text-nowrap ${svPhieuTab==='all'?'btn-light text-primary fw-bold':'btn-outline-light'}" onclick="svPhieuTab='all'; renderApp();">Tất cả (32)</button>
+                    ${CRITERIA_GROUPS.map(g => {
+                        const gi = calc.groups.find(x => x.id === g.id);
+                        return `<button class="btn btn-sm rounded-pill px-3 text-nowrap ${String(svPhieuTab)===String(g.id)?'btn-light text-primary fw-bold':'btn-outline-light'}" onclick="svPhieuTab=${g.id}; renderApp();">Nhóm ${g.id} (${gi.sv}/${g.max})</button>`;
+                    }).join('')}
+                </div>
             </div>
         </div>
+
         <div class="d-flex flex-column gap-3">
-            ${CRITERIA_GROUPS.map(g => {
+            ${visibleGroups.map(g => {
                 const gInfo = calc.groups.find(x => x.id === g.id);
                 return `
                 <div class="tdu-card overflow-hidden">
-                    <div class="p-3 bg-light border-bottom d-flex justify-content-between align-items-center">
+                    <div class="p-3 bg-light border-bottom d-flex justify-content-between align-items-center gap-2">
                         <strong class="text-dark small">${g.title}</strong>
-                        <span class="badge badge-tdu-blue">${gInfo.sv} / ${g.max} điểm</span>
+                        <span class="badge badge-tdu-blue flex-shrink-0">${gInfo.sv} / ${g.max} điểm</span>
                     </div>
                     <div class="list-group list-group-flush">
                         ${g.items.map(it => {
@@ -1210,19 +1577,22 @@ function viewStudentPhieu() {
                             ${it.sub ? `<div class="list-group-item bg-primary bg-opacity-10 py-2 px-3 small fw-bold text-primary">${it.sub}</div>` : ''}
                             <div class="list-group-item p-3">
                                 <div class="row g-2 align-items-center">
-                                    <div class="col-12 col-md-7">
-                                        <span class="badge bg-secondary me-2">${it.code}</span>
+                                    <div class="col-12 col-lg-7">
+                                        <span class="badge bg-secondary me-1">${it.code}</span>
                                         <span class="small fw-medium text-dark">${it.name}</span>
                                         ${it.note ? `<span class="badge badge-tdu-warning ms-1">${it.note}</span>` : ''}
-                                        ${it.reqProof ? `<div class="mt-1"><span class="badge badge-tdu-danger">Bắt buộc minh chứng AI</span> ${it.hint ? `<span class="small text-muted ms-1">${it.hint}</span>` : ''}</div>` : ''}
+                                        ${it.reqProof ? `<div class="mt-1"><span class="badge badge-tdu-danger">Cần minh chứng AI</span> ${it.hint ? `<span class="small text-muted ms-1">${it.hint}</span>` : ''}</div>` : ''}
                                     </div>
-                                    <div class="col-12 col-md-5 d-flex justify-content-md-end align-items-center gap-2 flex-wrap">
-                                        <div class="input-group input-group-sm" style="max-width: 145px;">
+                                    <div class="col-12 col-lg-5 d-flex justify-content-lg-end align-items-center gap-2 flex-wrap">
+                                        <!-- BỘ TĂNG/GIẢM ĐIỂM DỄ BẤM TRÊN ĐIỆN THOẠI & MÁY TÍNH -->
+                                        <div class="input-group input-group-sm" style="width: 158px;">
+                                            <button type="button" class="btn btn-outline-secondary fw-bold" ${editable?'':'disabled'} onclick="updateStudentScore('${it.code}', ${Math.max(0, val - 1)}, ${it.max})">&minus;</button>
                                             <input type="number" class="form-control text-center fw-bold text-primary" value="${val}" min="0" max="${it.max}" ${editable?'':'disabled'}
                                                    onchange="updateStudentScore('${it.code}', this.value, ${it.max})" />
-                                            <span class="input-group-text">/${it.quyDinh}đ</span>
+                                            <button type="button" class="btn btn-outline-secondary fw-bold" ${editable?'':'disabled'} onclick="updateStudentScore('${it.code}', ${Math.min(it.max, val + 1)}, ${it.max})">+</button>
+                                            <button type="button" class="btn btn-outline-primary fw-semibold" title="Chọn điểm tối đa (${it.max}đ)" ${editable?'':'disabled'} onclick="updateStudentScore('${it.code}', ${it.max}, ${it.max})">${it.max}đ</button>
                                         </div>
-                                        ${editable ? `<label class="btn btn-sm btn-outline-primary rounded-pill px-3 mb-0"><i class="bi bi-cloud-arrow-up me-1"></i>Tải ảnh/PDF (AI)<input type="file" hidden accept=".jpg,.jpeg,.png,.pdf" onchange="uploadProofAI('${it.code}', ${it.max}, this)" /></label>` : ''}
+                                        ${editable ? `<label class="btn btn-sm ${proof?'btn-outline-success':'btn-outline-primary'} rounded-pill px-3 mb-0 fw-semibold" style="cursor:pointer;"><i class="bi bi-cloud-arrow-up me-1"></i>${proof?'Đổi tệp':'Tải ảnh/PDF'}<input type="file" hidden accept=".jpg,.jpeg,.png,.pdf" onchange="uploadProofAI('${it.code}', ${it.max}, this)" /></label>` : ''}
                                     </div>
                                     ${proof ? `
                                     <div class="col-12 mt-2">
@@ -1230,12 +1600,11 @@ function viewStudentPhieu() {
                                             <div class="d-flex align-items-center gap-2 flex-wrap">
                                                 <i class="bi bi-file-earmark-check-fill text-success"></i>
                                                 <strong>${proof.name}</strong>
-                                                <span class="text-muted">SHA-256: ${proof.hash.slice(0,12)}...</span>
-                                                ${proof.dataUrl ? `<button type="button" class="btn btn-sm btn-link py-0 px-1 small" onclick="previewProofModal('${it.code}')"><i class="bi bi-eye"></i> Xem tệp</button>` : ''}
+                                                ${proof.dataUrl ? `<button type="button" class="btn btn-sm btn-link py-0 px-1 small fw-semibold" onclick="previewProofModal('${it.code}')"><i class="bi bi-eye"></i> Xem tệp</button>` : ''}
                                             </div>
                                             <div class="d-flex align-items-center gap-1 flex-wrap">
-                                                ${proof.dup ? `<span class="badge badge-tdu-danger">Cảnh báo trùng SHA-256!</span>` : `<span class="badge badge-tdu-success">AI OCR: Khớp SV (${sv.id})</span>`}
-                                                <span class="badge badge-tdu-blue">AI gợi ý: ${proof.aiScore}đ</span>
+                                                ${proof.dup ? `<span class="badge badge-tdu-danger">Cảnh báo trùng SHA-256!</span>` : `<span class="badge badge-tdu-success">AI OCR: Hợp lệ</span>`}
+                                                <span class="badge badge-tdu-blue">Gợi ý: ${proof.aiScore}đ</span>
                                                 ${editable ? `<button type="button" class="btn btn-sm btn-outline-danger py-0 px-2 rounded-pill" onclick="removeProof('${it.code}')" title="Xóa minh chứng"><i class="bi bi-x-lg"></i></button>` : ''}
                                             </div>
                                         </div>
@@ -1247,6 +1616,15 @@ function viewStudentPhieu() {
                 </div>`;
             }).join('')}
         </div>
+
+        ${editable ? `
+        <div class="mt-4 d-flex justify-content-between align-items-center flex-wrap gap-2 p-3 tdu-card">
+            <div class="small text-muted">Đã kiểm tra xong 5 nhóm tiêu chí? Bấm <strong>Nộp Phiếu ĐRL</strong> để chuyển Ban Cán sự Lớp duyệt.</div>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-danger rounded-pill px-3 fw-semibold" onclick="exportWordPdf('${sv.id}')"><i class="bi bi-file-earmark-pdf me-1"></i>Xuất PDF</button>
+                <button class="btn btn-warning rounded-pill px-4 fw-bold text-dark" onclick="submitStudentSheet()"><i class="bi bi-send-fill me-1"></i>Nộp Phiếu ĐRL</button>
+            </div>
+        </div>` : ''}
     </div>`;
 }
 
@@ -1345,6 +1723,16 @@ function submitStudentSheet() {
     navigate('student-dashboard');
 }
 
+function getCampImage(act) {
+    if (act && act.formBanner) return act.formBanner;
+    if (act && act.image) return act.image;
+    const t = ((act?.title || '') + ' ' + (act?.desc || '')).toLowerCase();
+    if (t.includes('hiến máu') || t.includes('giọt hồng')) return 'img_hienmau.jpg';
+    if (t.includes('cháo') || t.includes('bếp hồng')) return 'img_bephong.jpg';
+    if (t.includes('xanh') || t.includes('vệ sinh') || t.includes('môi trường')) return 'img_xanh.jpg';
+    return 'img_tiepsuc.jpg';
+}
+
 function getCampTheme(act) {
     const t = ((act?.title || '') + ' ' + (act?.desc || '')).toLowerCase();
     if (t.includes('hiến máu') || t.includes('giọt hồng')) return { bg: 'linear-gradient(90deg,#DC2626,#F87171)', icon: 'bi-droplet-fill text-danger', tag: 'Hiến máu nhân đạo' };
@@ -1389,25 +1777,26 @@ function viewStudentPvcd() {
             ${db.activities.map(a => {
                 const reg = db.participations.find(p => p.actId === a.id && p.svId === sv.id);
                 const th = getCampTheme(a);
+                const imgSrc = getCampImage(a);
                 const regCount = db.participations.filter(p => p.actId === a.id).length;
                 return `
-                <div class="col-12 col-md-6 col-lg-4">
+                <div class="col-12 col-md-6 col-lg-6">
                     <div class="tdu-camp-card">
-                        <div class="tdu-camp-strip" style="background:${th.bg};"></div>
-                        <div class="p-3 d-flex flex-column flex-grow-1">
-                            <div class="d-flex justify-content-between align-items-center gap-1 mb-2">
-                                <span class="badge bg-light text-dark border"><i class="bi ${th.icon} me-1"></i>${th.tag}</span>
-                                <div class="d-flex gap-1">
-                                    <span class="badge badge-tdu-success">+${a.hours}h PVCĐ</span>
-                                    <span class="badge badge-tdu-warning">+${a.drl}đ</span>
-                                </div>
+                        <div class="position-relative" style="height: 190px; overflow: hidden; background: #E2E8F0;">
+                            <img src="${imgSrc}" alt="${a.title}" class="w-100 h-100" style="object-fit: cover;" />
+                            <span class="position-absolute top-0 start-0 m-2 badge bg-dark bg-opacity-75 text-white"><i class="bi ${th.icon} me-1"></i>${th.tag}</span>
+                            <div class="position-absolute top-0 end-0 m-2 d-flex gap-1">
+                                <span class="badge bg-success shadow-sm">+${a.hours}h PVCĐ</span>
+                                <span class="badge bg-warning text-dark shadow-sm">+${a.drl}đ</span>
                             </div>
+                        </div>
+                        <div class="p-3 d-flex flex-column flex-grow-1">
                             <h6 class="fw-bold text-dark mb-1" style="line-height:1.35;">${a.title}</h6>
-                            <p class="small text-secondary mb-3 flex-grow-1">${a.desc}</p>
+                            <p class="small text-secondary mb-3 flex-grow-1" style="line-height:1.55;">${a.desc}</p>
                             <div class="small text-muted bg-light p-2 rounded-3 mb-3 border">
                                 <div class="mb-1"><i class="bi bi-calendar-event text-primary me-1"></i>${a.date}</div>
                                 <div class="mb-1"><i class="bi bi-geo-alt-fill text-danger me-1"></i>${a.place}</div>
-                                <div><i class="bi bi-people-fill text-success me-1"></i>Đã có <strong>${regCount}</strong> TNV đăng ký</div>
+                                <div><i class="bi bi-people-fill text-success me-1"></i>Đã có <strong>${regCount}</strong> TNV đăng ký ${a.clubs ? `&bull; <strong>${a.clubs}</strong>` : ''}</div>
                             </div>
                             ${reg ? (reg.status === 'HoanThanh'
                                 ? `<div class="d-flex gap-2"><span class="badge bg-success py-2 rounded-3 flex-grow-1 d-flex align-items-center justify-content-center"><i class="bi bi-check-circle-fill me-1"></i>Đã cộng +${reg.hours}h (${reg.club||'CLB'})</span><button class="btn btn-sm btn-outline-danger rounded-3 px-3" onclick="exportPvcdPdf(${a.id}, '${sv.id}')" title="Xuất PDF BM 02"><i class="bi bi-file-earmark-pdf-fill"></i></button></div>`
@@ -1492,7 +1881,8 @@ function viewStudentHoso() {
                             <div class="col-6 col-md-4 mb-2"><label class="form-label small fw-semibold">Khóa học:</label><input id="pfKhoaHoc" class="form-control form-control-sm" value="${sv.khoaHoc||''}" /></div>
                             <div class="col-12 col-md-6 mb-2"><label class="form-label small fw-semibold">Ngành đào tạo:</label><input id="pfNganh" class="form-control form-control-sm" value="${sv.nganh||''}" /></div>
                             <div class="col-12 col-md-6 mb-2"><label class="form-label small fw-semibold">Khoa quản lý:</label><input id="pfKhoa" class="form-control form-control-sm" value="${sv.khoa||''}" /></div>
-                            <div class="col-12 mb-2"><label class="form-label small fw-semibold">Quê quán:</label><input id="pfQueQuan" class="form-control form-control-sm" value="${sv.queQuan||''}" placeholder="Tỉnh / Thành phố..." /></div>
+                            <div class="col-12 col-md-7 mb-2"><label class="form-label small fw-semibold">Quê quán:</label><input id="pfQueQuan" class="form-control form-control-sm" value="${sv.queQuan||''}" placeholder="Tỉnh / Thành phố..." /></div>
+                            <div class="col-12 col-md-5 mb-2"><label class="form-label small fw-semibold">Cố vấn học tập:</label><input id="pfCvht" class="form-control form-control-sm" value="${sv.cvht||''}" placeholder="TS. Trần Cố Vấn" /></div>
                             <div class="col-12 col-md-6 mb-3"><label class="form-label small fw-semibold">Email liên hệ:</label><input id="pfEmail" type="email" class="form-control form-control-sm" value="${sv.email||''}" /></div>
                             <div class="col-12 col-md-6 mb-3"><label class="form-label small fw-semibold">Số điện thoại:</label><input id="pfPhone" class="form-control form-control-sm" value="${sv.phone||''}" /></div>
                         </div>
@@ -1530,6 +1920,7 @@ function saveProfile(e) {
     currentUser.nganh = document.getElementById('pfNganh').value.trim();
     currentUser.khoa = document.getElementById('pfKhoa').value.trim();
     currentUser.queQuan = document.getElementById('pfQueQuan').value.trim();
+    if (document.getElementById('pfCvht')) currentUser.cvht = document.getElementById('pfCvht').value.trim();
     currentUser.email = document.getElementById('pfEmail').value.trim();
     currentUser.phone = document.getElementById('pfPhone').value.trim();
     saveDB();
@@ -1961,15 +2352,16 @@ function viewManagerClb() {
                     const pctDone = parts.length ? Math.round((doneParts / parts.length) * 100) : 0;
                     const clubsInAct = [...new Set(parts.map(p => p.club).filter(Boolean))];
                     const th = getCampTheme(a);
+                    const imgSrc = getCampImage(a);
                     return `
                     <div class="col-12 col-md-6 col-xl-4">
                         <div class="tdu-camp-card">
-                            <div class="tdu-camp-strip" style="background:${th.bg};"></div>
+                            <div class="position-relative" style="height: 145px; overflow: hidden; background: #E2E8F0;">
+                                <img src="${imgSrc}" alt="${a.title}" class="w-100 h-100" style="object-fit: cover;" />
+                                <span class="position-absolute top-0 start-0 m-2 badge bg-dark bg-opacity-75 text-white"><i class="bi ${th.icon} me-1"></i>${th.tag}</span>
+                                <span class="position-absolute top-0 end-0 m-2 badge bg-success shadow-sm">+${a.hours} giờ PVCĐ</span>
+                            </div>
                             <div class="p-3 d-flex flex-column flex-grow-1">
-                                <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
-                                    <span class="badge bg-light text-dark border"><i class="bi ${th.icon} me-1"></i>${th.tag}</span>
-                                    <span class="badge badge-tdu-success">+${a.hours} giờ PVCĐ</span>
-                                </div>
                                 <h6 class="fw-bold text-dark mb-2" style="line-height:1.35;">${a.title}</h6>
                                 <div class="small text-muted bg-light rounded-3 p-2 mb-2 border">
                                     <div class="mb-1"><i class="bi bi-calendar-event text-primary me-1"></i>${a.date}</div>
@@ -2580,16 +2972,8 @@ function viewCampaignForm() {
         if (parts.length === 3) preDobIso = `${parts[2]}-${parts[1].padStart(2,'0')}-${parts[0].padStart(2,'0')}`;
     }
 
-    const bannerHtml = act.formBanner
-        ? `<img src="${act.formBanner}" alt="Banner chiến dịch" />`
-        : `<div class="w-100 h-100 d-flex align-items-center justify-content-between px-4 text-white">
-               <div>
-                   <span class="badge bg-white text-success fw-bold mb-2">ĐOÀN TNCS HCM TRƯỜNG ĐH THÀNH ĐÔNG</span>
-                   <h4 class="fw-bold mb-1" style="text-shadow: 0 2px 6px rgba(0,0,0,.25);">${act.title}</h4>
-                   <div class="small opacity-75"><i class="bi bi-geo-alt-fill me-1"></i>${act.place} &bull; <i class="bi bi-calendar-event ms-1 me-1"></i>${act.date}</div>
-               </div>
-               <img src="logo_tdu.png" alt="Logo TDU" class="rounded-circle bg-white p-1 shadow d-none d-sm-block" style="width:82px;height:82px;object-fit:cover;" />
-           </div>`;
+    const bannerImg = getCampImage(act);
+    const bannerHtml = `<img src="${bannerImg}" alt="Banner chiến dịch" />`;
 
     if (lastSubmittedReg && lastSubmittedReg.actId === act.id) {
         return `
