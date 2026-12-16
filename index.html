@@ -2,7 +2,11 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0077E6" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="ĐRL & PVCĐ TDU" />
     <title>Cổng Quản lý Điểm rèn luyện &amp; Giờ PVCĐ - Trường Đại học Thành Đông</title>
     <link rel="icon" type="image/png" href="logo_tdu.png" />
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
@@ -141,20 +145,54 @@
         .tdu-msg-bot { background: #fff; border: 1px solid var(--tdu-border); align-self: flex-start; }
         .tdu-msg-user { background: var(--tdu-blue); color: #fff; align-self: flex-end; }
         .tdu-chat-chip { font-size: .74rem; background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; border-radius: 999px; padding: 4px 10px; cursor: pointer; }
-        /* Mobile Bottom Nav */
-        .tdu-mobile-nav {
-            display: none; position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
-            border-top: 1px solid var(--tdu-border); box-shadow: 0 -4px 14px rgba(15,23,42,.08);
-            z-index: 1040; padding: 6px 0;
+        /* Campaign Card hiện đại cho Desktop & Mobile */
+        .tdu-camp-card {
+            background: #fff; border: 1px solid var(--tdu-border); border-radius: 16px;
+            overflow: hidden; height: 100%; display: flex; flex-direction: column;
+            box-shadow: 0 3px 12px rgba(15,23,42,.05); transition: transform .2s, box-shadow .2s;
         }
-        .tdu-mobile-nav a { flex: 1; display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #64748B; font-size: .7rem; font-weight: 600; cursor: pointer; }
-        .tdu-mobile-nav a.active { color: var(--tdu-blue); }
-        @media (max-width: 767.98px) {
-            body.has-mobile-nav { padding-bottom: 64px; }
+        .tdu-camp-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,119,230,.1); }
+        .tdu-camp-strip { height: 6px; width: 100%; }
+        .tdu-camp-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+        .tdu-camp-actions-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+        .tdu-camp-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+            font-size: .76rem; font-weight: 600; padding: 7px 6px; border-radius: 10px;
+            white-space: nowrap; transition: all .15s; min-height: 36px;
+        }
+        /* Mobile Bottom Nav (Hỗ trợ toàn bộ 4 vai trò trên điện thoại) */
+        .tdu-mobile-nav {
+            display: none; position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255,255,255,.97);
+            backdrop-filter: blur(8px);
+            border-top: 1px solid var(--tdu-border); box-shadow: 0 -4px 16px rgba(15,23,42,.1);
+            z-index: 1045; padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+        }
+        .tdu-mobile-nav a {
+            flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-decoration: none; color: #64748B; font-size: .68rem; font-weight: 600; cursor: pointer;
+            padding: 3px 2px; border-radius: 10px; transition: color .15s, background .15s;
+        }
+        .tdu-mobile-nav a i { font-size: 1.18rem; margin-bottom: 1px; }
+        .tdu-mobile-nav a.active { color: var(--tdu-blue); background: #EFF6FF; }
+        .table-responsive { -webkit-overflow-scrolling: touch; }
+        @media (max-width: 991.98px) {
+            body.has-mobile-nav { padding-bottom: 72px; }
             .tdu-mobile-nav.show-mobile { display: flex; }
-            body.has-mobile-nav .tdu-ai-pill-fab { bottom: 74px; right: 14px; padding: 8px 14px 8px 10px; font-size: .8rem; }
+            body.has-mobile-nav .tdu-ai-pill-fab { bottom: 78px; right: 12px; padding: 8px 14px 8px 10px; font-size: .78rem; }
+            .tdu-ai-chatbox { bottom: 132px; right: 12px; width: calc(100vw - 24px); max-height: 68vh; }
+            .tdu-wave-banner { padding: 1.25rem 0 !important; }
+            .tdu-banner-title { font-size: 1.35rem !important; }
+            .tdu-brand-line1 { font-size: .72rem; }
+            .tdu-brand-line2 { font-size: 1.05rem; }
+            .tdu-brand-line3 { font-size: .56rem; }
+            .modal-dialog { margin: 8px; }
+            .modal-content { border-radius: 16px !important; }
             .tdu-step-circle { width: 34px; height: 34px; font-size: .8rem; }
             .tdu-step-label { font-size: .7rem; }
+            .tdu-camp-actions { grid-template-columns: repeat(3, 1fr); }
+            .tdu-camp-actions-4 { grid-template-columns: repeat(2, 1fr); }
+            .gform-card { padding: 18px 16px; }
+            .gform-banner { height: 145px; }
         }
         .tdu-footer { background: #0F172A; color: #94A3B8; padding: 1.75rem 0; margin-top: auto; font-size: .84rem; border-top: 3px solid var(--tdu-blue); }
 
@@ -403,9 +441,52 @@ function getDefaultState() {
             '2110006': { ...createDefaultScores(), status: 'Nhap', bonus: 0, returnReason: '' }
         },
         activities: [
-            { id: 1, title: 'Hiến máu tình nguyện "Giọt hồng Thành Đông 2026"', desc: 'Chương trình hiến máu nhân đạo phối hợp Viện Huyết học TW.', place: 'Hội trường A - ĐH Thành Đông', date: '15/12/2025 07:30', hours: 8, drl: 6, external: false, clubs: 'CLB TN Hoa Sen, Đội TNXK' },
-            { id: 2, title: 'Chiến dịch "Chủ nhật Xanh" vệ sinh khuôn viên & Tứ Minh', desc: 'Thu gom rác thải nhựa, trồng cây xanh bảo vệ môi trường.', place: 'Khuôn viên Trường & P. Tứ Minh', date: '21/12/2025 07:00', hours: 8, drl: 5, external: false, clubs: 'CLB TN Hoa Sen, CLB Vovinam, CLB Tin học' },
-            { id: 3, title: 'Tình nguyện hỗ trợ Tiếp sức Mùa thi & Tân sinh viên', desc: 'Hướng dẫn thủ tục nhập học, hỗ trợ tìm nhà trọ cho tân SV.', place: 'Cổng chính ĐH Thành Đông', date: '28/12/2025 08:00', hours: 8, drl: 5, external: false, clubs: 'Đội TNXK, CLB Tiếng Trung, CLB Tin học' }
+            {
+                id: 1,
+                title: 'Hiến máu tình nguyện "Giọt hồng Thành Đông 2026"',
+                desc: 'Chương trình hiến máu nhân đạo phối hợp Viện Huyết học TW.',
+                place: 'Hội trường A - ĐH Thành Đông',
+                date: '15/12/2025 07:30',
+                hours: 8, drl: 6, external: false,
+                clubs: 'CLB TN Hoa Sen, Đội TNXK',
+                formTasks: [
+                    'Trực bàn đón tiếp, phát phiếu đăng ký & hướng dẫn người hiến máu',
+                    'Hỗ trợ điều phối hàng chờ, khu vực khám sàng lọc & xét nghiệm',
+                    'Chăm sóc sau hiến máu (phát sữa, bánh, nước đường, theo dõi sức khỏe)',
+                    'Truyền thông, chụp ảnh sự kiện & điểm danh tình nguyện viên',
+                    'Hậu cần, kê bàn ghế & thu dọn hội trường sau chương trình'
+                ]
+            },
+            {
+                id: 2,
+                title: 'Chiến dịch "Chủ nhật Xanh" vệ sinh khuôn viên & Tứ Minh',
+                desc: 'Thu gom rác thải nhựa, trồng cây xanh bảo vệ môi trường.',
+                place: 'Khuôn viên Trường & P. Tứ Minh',
+                date: '21/12/2025 07:00',
+                hours: 8, drl: 5, external: false,
+                clubs: 'CLB TN Hoa Sen, CLB Vovinam, CLB Tin học',
+                formTasks: [
+                    'Thu gom & phân loại rác thải nhựa trong khuôn viên Trường',
+                    'Dọn vệ sinh tuyến đường thanh niên tự quản Phường Tứ Minh',
+                    'Trồng mới, nhổ cỏ & chăm sóc cây xanh, bồn hoa cảnh quan',
+                    'Hậu cần (phát găng tay, bao rác, nước uống) & chụp ảnh truyền thông'
+                ]
+            },
+            {
+                id: 3,
+                title: 'Tình nguyện hỗ trợ Tiếp sức Mùa thi & Tân sinh viên',
+                desc: 'Hướng dẫn thủ tục nhập học, hỗ trợ tìm nhà trọ cho tân SV.',
+                place: 'Cổng chính ĐH Thành Đông',
+                date: '28/12/2025 08:00',
+                hours: 8, drl: 5, external: false,
+                clubs: 'Đội TNXK, CLB Tiếng Trung, CLB Tin học',
+                formTasks: [
+                    'Trực cổng chính đón tiếp, chỉ đường & phát nước miễn phí',
+                    'Hướng dẫn làm thủ tục nhập học, nộp hồ sơ tại bàn tư vấn',
+                    'Hỗ trợ tìm nhà trọ, ký túc xá & vận chuyển hành lý cho tân SV',
+                    'Phân luồng giao thông & giữ gìn trật tự khu vực cổng trường'
+                ]
+            }
         ],
         participations: [
             { id: 1, actId: 1, svId: '2110001', club: 'CLB TN Hoa Sen', hours: 8, status: 'HoanThanh', proof: '', aiNote: 'Điểm danh hiện trường hợp lệ' },
@@ -418,7 +499,19 @@ function getDefaultState() {
             { id: 8, actId: 3, svId: '2110003', club: 'Đội TNXK', hours: 8, status: 'HoanThanh', proof: '', aiNote: 'Trực cổng đón tân sinh viên' }
         ],
         complaints: [
-            { id: 1, svId: '2110001', title: 'Đề nghị xác nhận thêm giờ hiến máu đợt 1', content: 'Em đã tham gia hiến máu đầy đủ và nộp giấy chứng nhận.', status: 'DaXuLy', reply: 'Phòng CTSV đã kiểm tra và cộng đủ 8 giờ PVCĐ.', date: '28/11/2025' }
+            { id: 1, svId: '2110001', title: 'Đề nghị xác nhận thêm giờ hiến máu đợt 1', content: 'Em đã tham gia hiến máu đầy đủ và nộp giấy chứng nhận.', status: 'DaXuLy', reply: 'Phòng CTSV đã kiểm tra và cộng đủ 8 giờ PVCĐ.', date: '28/11/2025' },
+            { id: 2, svId: '2110002', title: 'Kiểm tra lại điểm mục 3.2.1 hoạt động CLB', content: 'Em có tham gia đội văn nghệ chào tân sinh viên nhưng chưa thấy cộng điểm.', status: 'MoiGui', reply: '', date: '02/12/2025' }
+        ],
+        aiDocs: [
+            { id: 1, title: 'Định mức Giờ Phục vụ Cộng đồng (24 giờ / kỳ)', keywords: '24,pvcd,cộng đồng,giờ,tình nguyện', content: 'Mỗi sinh viên Trường Đại học Thành Đông cần tích lũy tối thiểu 24 giờ Phục vụ Cộng đồng (PVCĐ) trong 1 học kỳ thông qua các chiến dịch do Đoàn Thanh niên & các CLB (CLB TN Hoa Sen, Đội TNXK, CLB Tiếng Trung, CLB Vovinam, CLB Tin học...) tổ chức hoặc nộp minh chứng ngoài trường theo biểu mẫu BM 02-PVCĐ/CTSV.', active: true },
+            { id: 2, title: 'Cấu trúc 5 Nhóm tiêu chí Điểm rèn luyện (100 điểm)', keywords: 'tiêu chí,thang điểm,5 nhóm,điểm tối đa,maxscore', content: 'Phiếu ĐRL gồm 5 nhóm tiêu chí chuẩn (tổng 100 điểm): (1) Ý thức học tập: tối đa 20đ; (2) Chấp hành nội quy, quy chế: tối đa 25đ; (3) Hoạt động chính trị - xã hội, phong trào: tối đa 20đ; (4) Phẩm chất công dân & cộng đồng: tối đa 25đ; (5) Công tác lớp, Đoàn - Hội: tối đa 10đ. Điểm mỗi nhóm tự động khống chế không vượt quá MaxScore.', active: true },
+            { id: 3, title: 'Quy trình duyệt 3 cấp & Xếp loại Rèn luyện', keywords: 'duyệt,3 cấp,xếp loại,xuất sắc,tốt,khá,trả lại', content: 'Quy trình duyệt gồm 4 bước minh bạch: (1) Sinh viên tự chấm & nộp minh chứng AI → (2) Ban Cán sự Lớp duyệt → (3) Cố vấn Học tập thông qua → (4) Phòng GDCT & CTSV thẩm định chốt điểm chính thức. Xếp loại: Xuất sắc (≥90đ), Tốt (80–89đ), Khá (65–79đ), Trung bình (50–64đ), Yếu (35–49đ), Kém (<35đ).', active: true },
+            { id: 4, title: 'Xuất biểu mẫu PDF & Excel chính thức', keywords: 'pdf,in,word,excel,bm 02,biểu mẫu', content: 'Hệ thống hỗ trợ xuất trực tiếp file PDF chuẩn font Times New Roman cho Phiếu ĐRL cá nhân (đủ 32 mục & 4 chữ ký) và Bảng xác nhận giờ PVCĐ mẫu BM 02-PVCĐ/CTSV, đồng thời xuất file Excel (.xlsx) chuẩn mẫu Đoàn Thanh niên và Phòng GDCT&CTSV.', active: true }
+        ],
+        logs: [
+            { id: 1, time: '10/12/2025 08:15', actor: 'admin', role: 'Admin', action: 'Mở đợt đánh giá', detail: 'Khởi tạo đợt chấm điểm Học kỳ 1 - Năm học 2025 - 2026 (Hạn nộp: 30/12/2025)' },
+            { id: 2, time: '10/12/2025 09:30', actor: 'doantn', role: 'Đoàn Thanh niên', action: 'Tạo chiến dịch', detail: 'Phát động chiến dịch Hiến máu "Giọt hồng Thành Đông 2026" (+8 giờ PVCĐ)' },
+            { id: 3, time: '10/12/2025 14:20', actor: 'ctsv01', role: 'Approver', action: 'Xử lý khiếu nại', detail: 'Phản hồi & cộng 8 giờ PVCĐ cho SV 2110001' }
         ],
         hashes: {}
     };
@@ -462,8 +555,11 @@ db.participations.forEach(p => {
         p.club = sv?.club || 'CLB TN Hoa Sen';
     }
 });
-// Tự động bổ sung trường thông tin chi tiết cho SV nếu dữ liệu cũ chưa có
+// Tự động bổ sung trường thông tin chi tiết cho SV & dữ liệu mới (aiDocs, logs, approved)
+if (!db.aiDocs) db.aiDocs = defState.aiDocs;
+if (!db.logs) db.logs = defState.logs;
 db.users.forEach(u => {
+    if (u.approved === undefined) u.approved = true;
     if (u.role === 'Student') {
         if (u.dob === undefined) u.dob = '15/08/2005';
         if (u.gender === undefined) u.gender = 'Nam';
@@ -477,6 +573,20 @@ let currentUser = null;
 let currentPage = 'home';
 
 function saveDB() { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
+function addLog(action, detail) {
+    if (!db.logs) db.logs = [];
+    const now = new Date();
+    const time = `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+    db.logs.unshift({
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        time,
+        actor: currentUser ? currentUser.id : 'guest',
+        role: currentUser ? (currentUser.subRole === 'BanChuNhiemCLB' ? 'Đoàn TN' : (currentUser.subRole || currentUser.role)) : 'Khách',
+        action,
+        detail
+    });
+    if (db.logs.length > 200) db.logs.length = 200;
+}
 function resetDB() {
     if (!confirm('Khôi phục toàn bộ dữ liệu mẫu ban đầu?')) return;
     db = getDefaultState();
@@ -537,8 +647,11 @@ function loginAs(userId) {
     if (userId === 'clb01') userId = 'doantn';
     const u = db.users.find(x => x.id === userId);
     if (!u) return toast('Không tìm thấy tài khoản!', 'danger');
-    if (!u.active) return toast('Tài khoản đang bị khóa!', 'danger');
+    if (!u.active) return toast('Tài khoản đang bị khóa! Vui lòng liên hệ Quản trị viên.', 'danger');
+    if (u.role === 'ActivityManager' && u.approved === false) return toast('Tài khoản quản lý đang chờ Admin duyệt kích hoạt quyền!', 'warning');
     currentUser = u;
+    addLog('Đăng nhập', `${u.name} (${u.id}) đăng nhập hệ thống`);
+    saveDB();
     if (u.role === 'Student') navigate('student-dashboard');
     else if (u.role === 'ActivityManager') navigate(u.subRole === 'BanChuNhiemCLB' ? 'manager-clb' : 'manager-lop');
     else if (u.role === 'Approver') navigate('approver');
@@ -608,10 +721,60 @@ function renderHeader() {
             : `<li class="nav-item"><a class="nav-link tdu-nav-link ${currentPage === l.id ? 'active' : ''}" onclick="navigate('${l.id}')">${l.text}</a></li>`)
     ).join('');
 
-    const isStudent = currentUser && currentUser.role === 'Student';
-    document.body.classList.toggle('has-mobile-nav', isStudent);
-    mob.classList.toggle('show-mobile', isStudent);
-    mob.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.dataset.page === currentPage));
+    // Thanh điều hướng đáy màn hình trên Điện thoại cho TẤT CẢ các vai trò
+    let mobItems = [];
+    if (!currentUser) {
+        mobItems = [
+            { icon: 'bi-house-door-fill', label: 'Trang chủ', fn: "navigate('home')", active: currentPage === 'home' },
+            { icon: 'bi-box-arrow-in-right', label: 'Đăng nhập', fn: "navigate('login')", active: currentPage === 'login' },
+            { icon: 'bi-robot', label: 'Trợ lý AI', fn: 'toggleChatbot()', active: false }
+        ];
+    } else if (currentUser.role === 'Student') {
+        mobItems = [
+            { icon: 'bi-speedometer2', label: 'Tổng quan', fn: "navigate('student-dashboard')", active: currentPage === 'student-dashboard' },
+            { icon: 'bi-card-checklist', label: 'Phiếu ĐRL', fn: "navigate('student-phieu')", active: currentPage === 'student-phieu' },
+            { icon: 'bi-heart-pulse', label: '24h PVCĐ', fn: "navigate('student-pvcd')", active: currentPage === 'student-pvcd' },
+            { icon: 'bi-person-badge', label: 'Hồ sơ', fn: "navigate('student-hoso')", active: currentPage === 'student-hoso' }
+        ];
+    } else if (currentUser.role === 'ActivityManager' && currentUser.subRole === 'BanChuNhiemCLB') {
+        mobItems = [
+            { icon: 'bi-flag-fill', label: 'Chiến dịch', fn: "navigate('manager-clb')", active: currentPage === 'manager-clb' },
+            { icon: 'bi-plus-circle-fill', label: 'Tạo mới', fn: 'openCreateActModal()', active: false },
+            { icon: 'bi-ui-checks-grid', label: 'Form ĐK', fn: 'openCampaignFormModal()', active: currentPage === 'campaign-form' },
+            { icon: 'bi-file-earmark-spreadsheet', label: 'Tải Excel', fn: 'openImportExcelModal()', active: false }
+        ];
+    } else if (currentUser.role === 'ActivityManager') {
+        mobItems = [
+            { icon: 'bi-people-fill', label: 'Lớp ' + currentUser.lop, fn: "navigate('manager-lop')", active: currentPage === 'manager-lop' },
+            { icon: 'bi-ui-checks', label: 'Duyệt ĐRL', fn: "navigate('manager-duyet')", active: currentPage === 'manager-duyet' },
+            { icon: 'bi-file-earmark-pdf', label: 'PDF BM 02', fn: 'exportPvcdPdf(null,null)', active: false },
+            { icon: 'bi-box-arrow-right', label: 'Đăng xuất', fn: 'logout()', active: false }
+        ];
+    } else if (currentUser.role === 'Approver') {
+        mobItems = [
+            { icon: 'bi-clipboard2-check', label: 'Thẩm định', fn: "navigate('approver')", active: currentPage === 'approver' },
+            { icon: 'bi-file-earmark-excel', label: 'Xuất Excel', fn: "exportDrlExcel('')", active: false },
+            { icon: 'bi-lock-fill', label: db.semester.locked ? 'Mở sổ' : 'Khóa sổ', fn: 'toggleLockSemester()', active: false },
+            { icon: 'bi-box-arrow-right', label: 'Đăng xuất', fn: 'logout()', active: false }
+        ];
+    } else {
+        mobItems = [
+            { icon: 'bi-calendar-check', label: 'Học kỳ', fn: "adminTab='semester';navigate('admin')", active: currentPage === 'admin' && adminTab === 'semester' },
+            { icon: 'bi-people-fill', label: 'Tài khoản', fn: "adminTab='users';navigate('admin')", active: currentPage === 'admin' && adminTab === 'users' },
+            { icon: 'bi-robot', label: 'AI RAG', fn: "adminTab='ai';navigate('admin')", active: currentPage === 'admin' && adminTab === 'ai' },
+            { icon: 'bi-shield-check', label: 'Nhật ký', fn: "adminTab='logs';navigate('admin')", active: currentPage === 'admin' && adminTab === 'logs' }
+        ];
+    }
+    mob.innerHTML = mobItems.map(m => `<a class="${m.active?'active':''}" onclick="${m.fn}"><i class="bi ${m.icon}"></i><span>${m.label}</span></a>`).join('');
+    document.body.classList.add('has-mobile-nav');
+    mob.classList.add('show-mobile');
+
+    // Tự động thu gọn menu Hamburger trên mobile sau khi bấm chuyển trang
+    const col = document.getElementById('mainNavCollapse');
+    if (col && col.classList.contains('show')) {
+        const bsCol = bootstrap.Collapse.getInstance(col);
+        if (bsCol) bsCol.hide();
+    }
 }
 
 // ============================================================================
@@ -1182,6 +1345,15 @@ function submitStudentSheet() {
     navigate('student-dashboard');
 }
 
+function getCampTheme(act) {
+    const t = ((act?.title || '') + ' ' + (act?.desc || '')).toLowerCase();
+    if (t.includes('hiến máu') || t.includes('giọt hồng')) return { bg: 'linear-gradient(90deg,#DC2626,#F87171)', icon: 'bi-droplet-fill text-danger', tag: 'Hiến máu nhân đạo' };
+    if (t.includes('cháo') || t.includes('bếp hồng')) return { bg: 'linear-gradient(90deg,#EA580C,#FBBF24)', icon: 'bi-cup-hot-fill text-warning', tag: 'Thiện nguyện' };
+    if (t.includes('xanh') || t.includes('vệ sinh') || t.includes('môi trường')) return { bg: 'linear-gradient(90deg,#059669,#34D399)', icon: 'bi-tree-fill text-success', tag: 'Môi trường xanh' };
+    if (t.includes('tiếp sức') || t.includes('mùa thi') || t.includes('tân sinh viên')) return { bg: 'linear-gradient(90deg,#0077E6,#38BDF8)', icon: 'bi-mortarboard-fill text-primary', tag: 'Tiếp sức SV' };
+    return { bg: 'linear-gradient(90deg,#4F46E5,#818CF8)', icon: 'bi-flag-fill text-primary', tag: 'Phong trào Đoàn' };
+}
+
 function viewStudentPvcd() {
     const sv = currentUser;
     const hours = getStudentPvcdHours(sv.id);
@@ -1195,10 +1367,10 @@ function viewStudentPvcd() {
                     <h4 class="fw-bold text-dark mb-1">HOẠT ĐỘNG &amp; GIỜ PHỤC VỤ CỘNG ĐỒNG</h4>
                     <div class="d-flex flex-wrap gap-2 mt-2">
                         <button class="btn btn-sm btn-tdu-primary rounded-pill px-3" onclick="openExternalPvcdModal()">
-                            <i class="bi bi-cloud-arrow-up-fill me-1"></i>Nộp minh chứng hoạt động ngoài trường
+                            <i class="bi bi-cloud-arrow-up-fill me-1"></i>Nộp minh chứng ngoài trường
                         </button>
                         <button class="btn btn-sm btn-danger rounded-pill px-3 fw-semibold" onclick="exportPvcdPdf(null, '${sv.id}')">
-                            <i class="bi bi-file-earmark-pdf-fill me-1"></i>Xuất PDF Xác Nhận PVCĐ (BM 02)
+                            <i class="bi bi-file-earmark-pdf-fill me-1"></i>Xuất PDF PVCĐ (BM 02)
                         </button>
                     </div>
                 </div>
@@ -1216,23 +1388,32 @@ function viewStudentPvcd() {
         <div class="row g-3">
             ${db.activities.map(a => {
                 const reg = db.participations.find(p => p.actId === a.id && p.svId === sv.id);
+                const th = getCampTheme(a);
+                const regCount = db.participations.filter(p => p.actId === a.id).length;
                 return `
                 <div class="col-12 col-md-6 col-lg-4">
-                    <div class="tdu-card tdu-card-hover p-3 h-100 d-flex flex-column">
-                        <div class="d-flex justify-content-between mb-2">
-                            <span class="badge badge-tdu-success">+${a.hours} giờ PVCĐ</span>
-                            <span class="badge badge-tdu-warning">+${a.drl}đ ĐRL</span>
+                    <div class="tdu-camp-card">
+                        <div class="tdu-camp-strip" style="background:${th.bg};"></div>
+                        <div class="p-3 d-flex flex-column flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-center gap-1 mb-2">
+                                <span class="badge bg-light text-dark border"><i class="bi ${th.icon} me-1"></i>${th.tag}</span>
+                                <div class="d-flex gap-1">
+                                    <span class="badge badge-tdu-success">+${a.hours}h PVCĐ</span>
+                                    <span class="badge badge-tdu-warning">+${a.drl}đ</span>
+                                </div>
+                            </div>
+                            <h6 class="fw-bold text-dark mb-1" style="line-height:1.35;">${a.title}</h6>
+                            <p class="small text-secondary mb-3 flex-grow-1">${a.desc}</p>
+                            <div class="small text-muted bg-light p-2 rounded-3 mb-3 border">
+                                <div class="mb-1"><i class="bi bi-calendar-event text-primary me-1"></i>${a.date}</div>
+                                <div class="mb-1"><i class="bi bi-geo-alt-fill text-danger me-1"></i>${a.place}</div>
+                                <div><i class="bi bi-people-fill text-success me-1"></i>Đã có <strong>${regCount}</strong> TNV đăng ký</div>
+                            </div>
+                            ${reg ? (reg.status === 'HoanThanh'
+                                ? `<div class="d-flex gap-2"><span class="badge bg-success py-2 rounded-3 flex-grow-1 d-flex align-items-center justify-content-center"><i class="bi bi-check-circle-fill me-1"></i>Đã cộng +${reg.hours}h (${reg.club||'CLB'})</span><button class="btn btn-sm btn-outline-danger rounded-3 px-3" onclick="exportPvcdPdf(${a.id}, '${sv.id}')" title="Xuất PDF BM 02"><i class="bi bi-file-earmark-pdf-fill"></i></button></div>`
+                                : `<div class="d-flex gap-2"><button class="btn btn-sm btn-outline-danger rounded-3 flex-grow-1 fw-semibold py-2" onclick="toggleReg(${a.id})"><i class="bi bi-x-circle me-1"></i>Hủy đăng ký</button><button class="btn btn-sm btn-outline-secondary rounded-3 px-3" onclick="exportPvcdPdf(${a.id}, '${sv.id}')" title="Xuất PDF BM 02"><i class="bi bi-file-earmark-pdf"></i></button></div>`)
+                                : `<button class="btn btn-tdu-primary rounded-3 w-100 fw-semibold py-2" onclick="openPublicRegForm(${a.id})"><i class="bi bi-pencil-square me-1"></i>Điền Form Đăng Ký TNV</button>`}
                         </div>
-                        <h6 class="fw-bold text-dark mb-2">${a.title}</h6>
-                        <p class="small text-secondary flex-grow-1">${a.desc}</p>
-                        <div class="small text-muted bg-light p-2 rounded-3 mb-3">
-                            <div><i class="bi bi-geo-alt-fill text-danger me-1"></i>${a.place}</div>
-                            <div><i class="bi bi-clock text-primary me-1"></i>${a.date}</div>
-                        </div>
-                        ${reg ? (reg.status === 'HoanThanh'
-                            ? `<div class="d-flex gap-2"><span class="badge bg-success py-2 rounded-pill flex-grow-1">Đã hoàn thành (+${reg.hours}h)</span><button class="btn btn-sm btn-outline-danger rounded-pill px-2" onclick="exportPvcdPdf(${a.id}, '${sv.id}')" title="Xuất PDF BM 02"><i class="bi bi-file-earmark-pdf"></i></button></div>`
-                            : `<div class="d-flex gap-2"><button class="btn btn-sm btn-outline-danger rounded-pill flex-grow-1" onclick="toggleReg(${a.id})">Hủy đăng ký</button><button class="btn btn-sm btn-outline-secondary rounded-pill px-2" onclick="exportPvcdPdf(${a.id}, '${sv.id}')" title="Xuất PDF BM 02"><i class="bi bi-file-earmark-pdf"></i></button></div>`)
-                            : `<button class="btn btn-sm btn-tdu-primary rounded-pill w-100" onclick="openPublicRegForm(${a.id})"><i class="bi bi-pencil-square me-1"></i>Điền Form đăng ký TNV</button>`}
                     </div>
                 </div>`;
             }).join('')}
@@ -1520,15 +1701,24 @@ function removeStudent(id) {
 
 function viewManagerDuyet() {
     const students = db.users.filter(u => u.role === 'Student' && u.lop === currentUser.lop);
+    const classIds = new Set(students.map(s => s.id));
+    const classComplaints = db.complaints.filter(c => classIds.has(c.svId));
     return `
     <div class="tdu-wave-banner">
         <div class="container-xl d-flex justify-content-between align-items-center flex-wrap gap-2">
-            <div><h4 class="fw-bold text-dark mb-1">DUYỆT PHIẾU RÈN LUYỆN LỚP ${currentUser.lop}</h4><div class="small text-muted">${db.semester.name}</div></div>
-            <button class="btn btn-outline-primary rounded-pill btn-sm px-3" onclick="navigate('manager-lop')">&larr; Về Quản lý lớp</button>
+            <div>
+                <span class="badge badge-tdu-warning mb-1">${currentUser.subRole==='BanCanSu'?'BAN CÁN SỰ LỚP':'CỐ VẤN HỌC TẬP'}</span>
+                <h4 class="fw-bold text-dark mb-1">DUYỆT PHIẾU RÈN LUYỆN &amp; KHIẾU NẠI LỚP ${currentUser.lop}</h4>
+                <div class="small text-muted">${db.semester.name} &bull; ${students.length} sinh viên</div>
+            </div>
+            <div class="d-flex gap-2 flex-wrap">
+                <button class="btn btn-tdu-success rounded-pill btn-sm px-3" onclick="exportDrlExcel('${currentUser.lop}')"><i class="bi bi-file-earmark-excel-fill me-1"></i>Xuất Excel Lớp (.xlsx)</button>
+                <button class="btn btn-outline-primary rounded-pill btn-sm px-3" onclick="navigate('manager-lop')">&larr; Về Quản lý lớp</button>
+            </div>
         </div>
     </div>
     <div class="container-xl py-4">
-        <div class="tdu-card overflow-hidden">
+        <div class="tdu-card overflow-hidden mb-4">
             <div class="table-responsive">
                 <table class="table tdu-table mb-0 small">
                     <thead><tr><th>MSSV</th><th>Họ tên</th><th class="text-center">SV chấm</th><th class="text-center">Lớp chấm</th><th class="text-center">Xếp loại</th><th class="text-center">Trạng thái</th><th class="text-end">Thao tác</th></tr></thead>
@@ -1536,13 +1726,14 @@ function viewManagerDuyet() {
                         ${students.map(s => {
                             const c = calcSheetTotals(s.id);
                             const st = db.sheets[s.id]?.status || 'Nhap';
+                            const hasWarn = Object.values(db.sheets[s.id]?.proofs || {}).some(p => p.dup);
                             return `<tr>
                                 <td class="fw-bold text-primary">${s.id}</td>
-                                <td class="fw-semibold">${s.name}</td>
+                                <td class="fw-semibold">${s.name} ${hasWarn ? '<span class="badge badge-tdu-danger ms-1">Cảnh báo AI</span>' : ''}</td>
                                 <td class="text-center fw-bold">${c.totalSv}</td>
                                 <td class="text-center fw-bold text-success">${c.totalLop}</td>
                                 <td class="text-center"><span class="badge badge-tdu-blue">${c.rank}</span></td>
-                                <td class="text-center"><span class="badge badge-tdu-warning">${statusLabel(st)}</span></td>
+                                <td class="text-center"><span class="badge ${st==='DaDuyet'?'badge-tdu-success':(st==='BiTraLai'?'badge-tdu-danger':'badge-tdu-warning')}">${statusLabel(st)}</span></td>
                                 <td class="text-end">
                                     <button class="btn btn-sm btn-tdu-primary rounded-pill px-3" onclick="openReviewModal('${s.id}','manager')">Chấm &amp; Duyệt</button>
                                     <button class="btn btn-sm btn-outline-danger rounded-pill px-2" onclick="exportWordPdf('${s.id}')"><i class="bi bi-file-earmark-pdf"></i></button>
@@ -1553,7 +1744,37 @@ function viewManagerDuyet() {
                 </table>
             </div>
         </div>
+
+        <!-- KHIẾU NẠI / PHÚC KHẢO CẤP LỚP -->
+        <div class="tdu-card p-4">
+            <h6 class="fw-bold mb-3"><i class="bi bi-chat-left-dots-fill text-warning me-2"></i>Khiếu Nại / Phúc Khảo Của Sinh Viên Lớp ${currentUser.lop} (${classComplaints.length})</h6>
+            ${classComplaints.length ? classComplaints.map(k => {
+                const sv = db.users.find(u => u.id === k.svId);
+                return `<div class="p-3 border rounded-3 bg-light mb-2 small d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+                    <div>
+                        <div class="fw-bold text-dark">${k.title} <span class="badge ${k.status==='DaXuLy'?'badge-tdu-success':'badge-tdu-warning'} ms-1">${k.status==='DaXuLy'?'Đã xử lý':'Chờ xử lý'}</span></div>
+                        <div class="text-muted">SV: <strong>${sv?.name || k.svId}</strong> (${k.svId}) &bull; Ngày: ${k.date}</div>
+                        <div class="mt-1">${k.content}</div>
+                        ${k.reply ? `<div class="mt-2 p-2 bg-white border-start border-3 border-success"><strong>Phản hồi:</strong> ${k.reply}</div>` : ''}
+                    </div>
+                    <button class="btn btn-sm btn-outline-primary rounded-pill px-3 text-nowrap" onclick="replyComplaint(${k.id})"><i class="bi bi-reply-fill me-1"></i>Phản hồi</button>
+                </div>`;
+            }).join('') : '<div class="text-muted small">Chưa có khiếu nại nào trong lớp.</div>'}
+        </div>
     </div>`;
+}
+
+function replyComplaint(cid) {
+    const k = db.complaints.find(x => x.id === cid);
+    if (!k) return;
+    const ans = prompt(`Nhập nội dung phản hồi cho khiếu nại "${k.title}":`, k.reply || '');
+    if (ans === null || !ans.trim()) return;
+    k.reply = `${ans.trim()} (${currentUser.name})`;
+    k.status = 'DaXuLy';
+    addLog('Xử lý khiếu nại', `Phản hồi khiếu nại #${cid} của SV ${k.svId}`);
+    saveDB();
+    toast('Đã gửi phản hồi khiếu nại đến sinh viên!', 'success');
+    renderApp();
 }
 
 function openReviewModal(svId, mode) {
@@ -1562,47 +1783,113 @@ function openReviewModal(svId, mode) {
     const calc = calcSheetTotals(svId);
     const nextStatus = mode === 'approver' ? 'DaDuyet' : (currentUser.subRole === 'BanCanSu' ? 'ChoCVHTDuyet' : 'ChoTruongDuyet');
     const nextLabel = mode === 'approver' ? 'CHỐT DUYỆT CHÍNH THỨC' : (currentUser.subRole === 'BanCanSu' ? 'Duyệt & Chuyển CVHT' : 'Duyệt & Chuyển Trường');
+    const proofEntries = Object.entries(sheet.proofs || {});
+    const firstCode = proofEntries.length ? proofEntries[0][0] : null;
+
     showModal(`
         <div class="modal-header bg-primary text-white">
-            <h6 class="modal-title fw-bold">Thẩm định Phiếu: ${s.name} (${s.id}) &bull; Điểm Lớp: ${calc.totalLop}đ</h6>
+            <h6 class="modal-title fw-bold">
+                <i class="bi bi-clipboard2-check-fill me-2"></i>Thẩm định Phiếu: ${s.name} (${s.id}) &bull; Lớp ${s.lop}
+                <span class="badge bg-white text-primary ms-2" id="revTotalLop">Điểm duyệt: ${calc.totalLop}đ (${calc.rank})</span>
+            </h6>
             <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
         </div>
-        <div class="modal-body p-3 bg-light" style="max-height: 65vh; overflow-y:auto;">
-            ${CRITERIA_GROUPS.map(g => `
-                <div class="fw-bold small text-primary mt-2 mb-1">${g.title} (Tối đa ${g.max}đ)</div>
-                ${g.items.map(it => {
-                    const pr = sheet.proofs[it.code];
-                    return `<div class="bg-white border rounded-3 p-2 mb-1 d-flex justify-content-between align-items-center gap-2 small">
-                        <div><strong>[${it.code}]</strong> ${it.name} ${pr ? `<span class="badge ${pr.dup?'badge-tdu-danger':'badge-tdu-success'} ms-1">Minh chứng: ${pr.name}</span>` : ''}</div>
-                        <div class="d-flex align-items-center gap-2 flex-shrink-0">
-                            <span class="text-muted">SV:${sheet.sv[it.code]||0}</span>
-                            <input type="number" class="form-control form-control-sm text-center fw-bold" style="width:64px;" min="0" max="${it.max}" value="${sheet.lop[it.code]||0}" onchange="setLopScore('${svId}','${it.code}',this.value,${it.max})" />
-                        </div>
-                    </div>`;
-                }).join('')}`).join('')}
+        <div class="modal-body p-0 bg-light">
+            <div class="row g-0">
+                <!-- NỬA TRÁI: DANH SÁCH 5 NHÓM TIÊU CHÍ & CHẤM ĐIỂM -->
+                <div class="col-12 col-lg-7 p-3 border-end" style="max-height: 68vh; overflow-y:auto;">
+                    ${sheet.returnReason ? `<div class="alert alert-danger py-2 px-3 small mb-2"><strong>Lý do trả lại trước đó:</strong> ${sheet.returnReason}</div>` : ''}
+                    ${CRITERIA_GROUPS.map(g => `
+                        <div class="fw-bold small text-primary mt-2 mb-1">${g.title} (Tối đa ${g.max}đ)</div>
+                        ${g.items.map(it => {
+                            const pr = sheet.proofs[it.code];
+                            return `<div class="bg-white border rounded-3 p-2 mb-1 d-flex justify-content-between align-items-center gap-2 small">
+                                <div>
+                                    <strong>[${it.code}]</strong> ${it.name}
+                                    ${pr ? `<button type="button" class="btn btn-sm py-0 px-2 ms-1 rounded-pill ${pr.dup?'btn-danger':'btn-outline-success'}" style="font-size:.72rem;" onclick="showReviewProof('${svId}','${it.code}')"><i class="bi bi-eye-fill me-1"></i>${pr.dup?'Cảnh báo trùng':'Xem minh chứng'}</button>` : ''}
+                                </div>
+                                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                                    <span class="text-muted">SV:${sheet.sv[it.code]||0}</span>
+                                    <input type="number" class="form-control form-control-sm text-center fw-bold" style="width:62px;" min="0" max="${it.max}" value="${sheet.lop[it.code]||0}" oninput="setLopScore('${svId}','${it.code}',this.value,${it.max})" />
+                                </div>
+                            </div>`;
+                        }).join('')}`).join('')}
+                </div>
+                <!-- NỬA PHẢI: DOCUMENT VIEWER & BÁO CÁO TIỀN KIỂM AI OCR -->
+                <div class="col-12 col-lg-5 p-3 bg-white d-flex flex-column" style="max-height: 68vh; overflow-y:auto;" id="revDocViewer">
+                    <div class="fw-bold small text-dark mb-2 pb-2 border-bottom d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-file-earmark-richtext text-primary me-1"></i>Document Viewer &amp; Đối chiếu AI OCR</span>
+                        <span class="badge badge-tdu-blue">${proofEntries.length} minh chứng</span>
+                    </div>
+                    <div id="revProofBody" class="flex-grow-1"></div>
+                </div>
+            </div>
         </div>
-        <div class="modal-footer d-flex justify-content-between">
-            <button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="approveAction('${svId}','BiTraLai')">Trả lại yêu cầu sửa</button>
-            <div class="d-flex gap-2">
-                <button class="btn btn-sm btn-outline-secondary rounded-pill" onclick="exportWordPdf('${svId}')"><i class="bi bi-file-earmark-pdf me-1"></i>In PDF</button>
-                <button class="btn btn-sm btn-tdu-success rounded-pill px-4 fw-bold" onclick="approveAction('${svId}','${nextStatus}')">${nextLabel}</button>
+        <div class="modal-footer d-flex justify-content-between flex-wrap gap-2">
+            <button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="approveAction('${svId}','BiTraLai')"><i class="bi bi-arrow-return-left me-1"></i>Trả lại yêu cầu sửa</button>
+            <div class="d-flex gap-2 flex-wrap">
+                <button class="btn btn-sm btn-outline-secondary rounded-pill" onclick="exportWordPdf('${svId}')"><i class="bi bi-file-earmark-pdf me-1"></i>Xuất PDF</button>
+                <button class="btn btn-sm btn-tdu-success rounded-pill px-4 fw-bold" onclick="approveAction('${svId}','${nextStatus}')"><i class="bi bi-check-circle-fill me-1"></i>${nextLabel}</button>
             </div>
         </div>`, 'modal-xl');
+    if (firstCode) showReviewProof(svId, firstCode);
+    else {
+        const box = document.getElementById('revProofBody');
+        if (box) box.innerHTML = `<div class="text-center text-muted py-5 small"><i class="bi bi-folder2-open fs-1 d-block mb-2 opacity-50"></i>Sinh viên chưa tải lên tệp minh chứng nào.<br/>Cán bộ vẫn có thể kiểm tra điểm các mục và duyệt chuyển cấp.</div>`;
+    }
+}
+
+function showReviewProof(svId, code) {
+    const box = document.getElementById('revProofBody');
+    if (!box) return;
+    const s = db.users.find(u => u.id === svId) || {};
+    const pr = db.sheets[svId]?.proofs?.[code];
+    if (!pr) { box.innerHTML = '<div class="text-muted small py-4 text-center">Không có minh chứng cho mục này.</div>'; return; }
+    const isPdf = (pr.type || '').includes('pdf') || (pr.name || '').toLowerCase().endsWith('.pdf');
+    const previewHtml = pr.dataUrl
+        ? (isPdf ? `<iframe src="${pr.dataUrl}" class="w-100 rounded-3 border" style="height:260px;"></iframe>`
+                 : `<img src="${pr.dataUrl}" class="img-fluid rounded-3 border shadow-sm w-100" style="max-height:260px;object-fit:contain;background:#F8FAFC;" />`)
+        : `<div class="p-4 text-center bg-light rounded-3 border small text-muted"><i class="bi bi-file-earmark-image fs-2 d-block mb-1"></i>Tệp: <strong>${pr.name}</strong></div>`;
+
+    box.innerHTML = `
+        <div class="mb-2 d-flex justify-content-between align-items-center small">
+            <span class="badge bg-primary">Mục [${code}]</span>
+            <span class="text-muted text-truncate ms-2">${pr.name}</span>
+        </div>
+        <div class="mb-3">${previewHtml}</div>
+        <div class="p-3 rounded-3 border small ${pr.dup ? 'bg-danger bg-opacity-10 border-danger' : 'bg-success bg-opacity-10 border-success'}">
+            <div class="fw-bold mb-2 ${pr.dup ? 'text-danger' : 'text-success'}">
+                <i class="bi ${pr.dup ? 'bi-exclamation-triangle-fill' : 'bi-robot'} me-1"></i>
+                ${pr.dup ? 'CẢNH BÁO AI: PHÁT HIỆN TRÙNG MÃ BĂM SHA-256!' : 'KẾT QUẢ TIỀN KIỂM AI VISION OCR'}
+            </div>
+            <div class="mb-1"><strong>Họ tên khớp SV:</strong> ${s.name} (${s.id}) <span class="badge badge-tdu-success ms-1">Khớp 96%</span></div>
+            <div class="mb-1"><strong>Đánh giá AI:</strong> ${pr.aiNote || 'Hợp lệ'}</div>
+            <div class="mb-1"><strong>Điểm AI gợi ý:</strong> <span class="fw-bold text-primary">${pr.suggest || 0} điểm</span></div>
+            <div class="text-muted" style="font-size:.72rem;"><strong>SHA-256:</strong> <code>${(pr.hash || '').slice(0, 24)}...</code></div>
+        </div>`;
 }
 
 function setLopScore(svId, code, val, max) {
     db.sheets[svId].lop[code] = Math.max(0, Math.min(max, Number(val) || 0));
     saveDB();
+    const calc = calcSheetTotals(svId);
+    const badge = document.getElementById('revTotalLop');
+    if (badge) badge.textContent = `Điểm duyệt: ${calc.totalLop}đ (${calc.rank})`;
 }
 function approveAction(svId, newStatus) {
+    if (db.semester.locked && currentUser.role !== 'Admin') {
+        return toast('Đợt đánh giá đã khóa sổ! Phòng CTSV cần mở khóa trước khi thay đổi.', 'danger');
+    }
+    let reason = '';
     if (newStatus === 'BiTraLai') {
-        const reason = prompt('Nhập lý do trả lại phiếu:');
+        reason = prompt('Nhập lý do trả lại phiếu:');
         if (!reason) return;
         db.sheets[svId].returnReason = reason;
     } else {
         db.sheets[svId].returnReason = '';
     }
     db.sheets[svId].status = newStatus;
+    addLog('Duyệt phiếu ĐRL', `SV ${svId} → ${statusLabel(newStatus)}${reason ? ' (Lý do: ' + reason + ')' : ''}`);
     saveDB(); hideModal();
     toast(`Đã cập nhật trạng thái phiếu: ${statusLabel(newStatus)}`, 'success');
     renderApp();
@@ -1657,49 +1944,78 @@ function viewManagerClb() {
             <div class="col-6 col-md-3"><div class="tdu-card p-3 border-start border-4 border-warning"><div class="small text-muted fw-semibold">CHỜ XÁC NHẬN GIỜ</div><div class="fs-3 fw-bold text-warning">${pendingCount}</div></div></div>
         </div>
 
-        <!-- KHU VỰC 1: DANH SÁCH CHIẾN DỊCH & XUẤT FILE SAU MỖI CHƯƠNG TRÌNH -->
+        <!-- KHU VỰC 1: DANH SÁCH CHIẾN DỊCH & THAO TÁC TRỰC QUAN -->
         <div class="tdu-card p-3 p-md-4 mb-4">
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-                <h6 class="fw-bold text-dark mb-0"><i class="bi bi-megaphone-fill text-primary me-2"></i>Danh Sách Chiến Dịch &amp; Xuất File Tính Giờ PVCĐ Sau Chương Trình</h6>
-                <span class="badge badge-tdu-success">Định mức: 24 giờ / 1 kỳ</span>
+                <div>
+                    <h6 class="fw-bold text-dark mb-0"><i class="bi bi-megaphone-fill text-primary me-2"></i>Danh Sách Chương Trình / Chiến Dịch Tình Nguyện (${db.activities.length})</h6>
+                    <div class="small text-muted">Mỗi chương trình có Form công việc riêng &amp; xuất file minh chứng PVCĐ riêng</div>
+                </div>
+                <span class="badge badge-tdu-success px-3 py-2">Định mức: 24 giờ / 1 kỳ</span>
             </div>
             <div class="row g-3">
                 ${db.activities.map(a => {
                     const parts = db.participations.filter(p => p.actId === a.id);
                     const doneParts = parts.filter(p => p.status === 'HoanThanh').length;
+                    const pendingParts = parts.length - doneParts;
+                    const pctDone = parts.length ? Math.round((doneParts / parts.length) * 100) : 0;
                     const clubsInAct = [...new Set(parts.map(p => p.club).filter(Boolean))];
+                    const th = getCampTheme(a);
                     return `
-                    <div class="col-12 col-lg-4">
-                        <div class="border rounded-4 p-3 h-100 d-flex flex-column bg-light bg-opacity-50">
-                            <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                                <span class="badge badge-tdu-success">+${a.hours} giờ PVCĐ</span>
-                                <span class="badge badge-tdu-blue">${parts.length} TNV (${doneParts} đã duyệt)</span>
-                            </div>
-                            <h6 class="fw-bold text-dark mb-1">${a.title}</h6>
-                            <div class="small text-muted mb-2">
-                                <div><i class="bi bi-calendar-event text-primary me-1"></i>${a.date}</div>
-                                <div><i class="bi bi-geo-alt-fill text-danger me-1"></i>${a.place}</div>
-                            </div>
-                            <div class="d-flex flex-wrap gap-1 mb-3">
-                                ${clubsInAct.length ? clubsInAct.map(c => `<span class="badge bg-white text-dark border" style="font-size:.7rem;">${c}</span>`).join('') : '<span class="small text-muted">Chưa có TNV</span>'}
-                            </div>
-                            <div class="mt-auto pt-2 border-top d-flex flex-wrap gap-1">
-                                <button class="btn btn-sm btn-danger rounded-pill px-2 fw-semibold flex-grow-1" onclick="exportPvcdPdf(${a.id}, null)" title="Xuất PDF mẫu BM 02-PVCĐ">
-                                    <i class="bi bi-file-earmark-pdf-fill me-1"></i>PDF (BM 02)
-                                </button>
-                                <button class="btn btn-sm btn-tdu-success rounded-pill px-2 fw-semibold flex-grow-1" onclick="exportActivityExcel(${a.id})" title="Xuất Excel tính giờ PVCĐ">
-                                    <i class="bi bi-file-earmark-excel-fill me-1"></i>Xuất Excel
-                                </button>
-                                <button class="btn btn-sm btn-outline-warning text-dark rounded-pill px-2 fw-semibold" onclick="openCampaignFormModal(${a.id})" title="Tạo / Chia sẻ Form đăng ký TNV cho chiến dịch này">
-                                    <i class="bi bi-ui-checks-grid me-1"></i>Form ĐK
-                                </button>
-                                <button class="btn btn-sm btn-outline-success rounded-pill px-2" onclick="openImportExcelModal(${a.id})" title="Tải file Excel danh sách TNV theo mẫu">
-                                    <i class="bi bi-upload"></i>
-                                </button>
-                                <button class="btn btn-sm btn-outline-primary rounded-pill px-2" onclick="openAddVolunteerModal(${a.id})" title="Thêm lẻ TNV vào chiến dịch này">
-                                    <i class="bi bi-person-plus"></i>
-                                </button>
-                                ${doneParts < parts.length ? `<button class="btn btn-sm btn-outline-success rounded-pill px-2" onclick="confirmAllActPvcd(${a.id})" title="Xác nhận tất cả TNV của chiến dịch"><i class="bi bi-check2-all"></i></button>` : ''}
+                    <div class="col-12 col-md-6 col-xl-4">
+                        <div class="tdu-camp-card">
+                            <div class="tdu-camp-strip" style="background:${th.bg};"></div>
+                            <div class="p-3 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                                    <span class="badge bg-light text-dark border"><i class="bi ${th.icon} me-1"></i>${th.tag}</span>
+                                    <span class="badge badge-tdu-success">+${a.hours} giờ PVCĐ</span>
+                                </div>
+                                <h6 class="fw-bold text-dark mb-2" style="line-height:1.35;">${a.title}</h6>
+                                <div class="small text-muted bg-light rounded-3 p-2 mb-2 border">
+                                    <div class="mb-1"><i class="bi bi-calendar-event text-primary me-1"></i>${a.date}</div>
+                                    <div><i class="bi bi-geo-alt-fill text-danger me-1"></i>${a.place}</div>
+                                </div>
+                                <!-- Tiến độ xác nhận TNV -->
+                                <div class="mb-2">
+                                    <div class="d-flex justify-content-between small mb-1">
+                                        <span class="text-muted">Tình nguyện viên:</span>
+                                        <strong class="text-primary">${doneParts}/${parts.length} đã xác nhận</strong>
+                                    </div>
+                                    <div class="progress" style="height:6px;"><div class="progress-bar bg-success rounded-pill" style="width:${pctDone}%"></div></div>
+                                </div>
+                                <div class="d-flex flex-wrap gap-1 mb-3">
+                                    ${clubsInAct.length ? clubsInAct.map(c => `<span class="badge bg-white text-dark border" style="font-size:.7rem;">${c}</span>`).join('') : '<span class="small text-muted">Chưa có TNV đăng ký</span>'}
+                                </div>
+
+                                <!-- 2 HÀNG NÚT RÕ NHÃN DỄ BẤM TRÊN CẢ MÁY TÍNH & ĐIỆN THOẠI -->
+                                <div class="mt-auto pt-2 border-top d-flex flex-column gap-2">
+                                    <div class="tdu-camp-actions">
+                                        <button class="btn btn-warning text-dark tdu-camp-btn" onclick="openCampaignFormModal(${a.id})">
+                                            <i class="bi bi-ui-checks-grid"></i>Form ĐK
+                                        </button>
+                                        <button class="btn btn-tdu-success tdu-camp-btn" onclick="exportActivityExcel(${a.id})">
+                                            <i class="bi bi-file-earmark-excel-fill"></i>Xuất Excel
+                                        </button>
+                                        <button class="btn btn-danger tdu-camp-btn" onclick="exportPvcdPdf(${a.id}, null)">
+                                            <i class="bi bi-file-earmark-pdf-fill"></i>PDF BM 02
+                                        </button>
+                                    </div>
+                                    <div class="tdu-camp-actions-4">
+                                        <button class="btn btn-outline-success tdu-camp-btn" onclick="openImportExcelModal(${a.id})">
+                                            <i class="bi bi-upload"></i>Tải Excel
+                                        </button>
+                                        <button class="btn btn-outline-primary tdu-camp-btn" onclick="openAddVolunteerModal(${a.id})">
+                                            <i class="bi bi-person-plus"></i>Thêm TNV
+                                        </button>
+                                        <button class="btn btn-outline-secondary tdu-camp-btn" onclick="openEditActModal(${a.id})">
+                                            <i class="bi bi-pencil"></i>Sửa
+                                        </button>
+                                        <button class="btn btn-outline-danger tdu-camp-btn" onclick="deleteActivity(${a.id})">
+                                            <i class="bi bi-trash"></i>Xóa
+                                        </button>
+                                    </div>
+                                    ${pendingParts > 0 ? `<button class="btn btn-sm btn-outline-success w-100 rounded-3 fw-semibold py-2" onclick="confirmAllActPvcd(${a.id})"><i class="bi bi-check2-all me-1"></i>Xác nhận cộng giờ cho tất cả (${pendingParts} bạn chờ duyệt)</button>` : ''}
+                                </div>
                             </div>
                         </div>
                     </div>`;
@@ -1860,24 +2176,28 @@ function addVolunteerSubmit(e) {
     renderApp();
 }
 
-function buildStyledDoanWorkbook(act, rowsData, includeSummary = true) {
+function buildStyledDoanWorkbook(act, rowsData, includeSummary = false) {
     const titleUpper = (act?.title || 'HOẠT ĐỘNG TÌNH NGUYỆN').toUpperCase();
-    const subtitle = `( ${act?.date || ''} tại ${act?.place || 'Trường Đại học Thành Đông'} )`;
+    const donViLine = act?.donVi || 'CLB Tình nguyện Hoa Sen / Đoàn TN';
+    const subtitle = `( ${act?.timePlace || ((act?.date || '') + ' tại ' + (act?.place || 'Trường Đại học Thành Đông'))} )`;
     const today = new Date();
-    const planLine = `(Căn cứ theo kế hoạch số 03/KH-ĐTN ngày ${String(today.getDate()).padStart(2,'0')}/${String(today.getMonth()+1).padStart(2,'0')}/${today.getFullYear()} V/v Tổ chức chương trình ${act?.title || ''})`;
+    const defDate = `${String(today.getDate()).padStart(2,'0')}/${String(today.getMonth()+1).padStart(2,'0')}/${today.getFullYear()}`;
+    const planText = act?.planText || `03/KH-ĐTN ngày ${defDate} V/v Tổ chức chương trình ${act?.title || ''}`;
+    const planLine = `(Căn cứ theo kế hoạch số ${planText})`;
+    const pvcdNote = act?.pvcdNote || `Thành viên tham gia chương trình được cộng ${act?.hours || 8} giờ phục vụ cộng đồng khi có xác nhận điểm danh.`;
+    const noteLine = `(Lưu ý: ${pvcdNote})`;
 
     const aoa = [
         ['ĐOÀN TNCS HCM TRƯỜNG ĐẠI HỌC THÀNH ĐÔNG'],
-        [''],
-        [`DANH SÁCH THAM GIA HỖ TRỢ CHƯƠNG TRÌNH "${titleUpper}"`],
+        [donViLine],
+        [`DANH SÁCH MINH CHỨNG PHỤC VỤ CỘNG ĐỒNG CHƯƠNG TRÌNH ${titleUpper}`],
         [subtitle],
         [planLine],
-        ['STT', 'Họ và tên', 'Ngày sinh', 'Lớp/ Ngành / Đơn vị công tác', 'Số điện thoại (Zalo)', 'CLB trực thuộc (nếu có)', 'Công việc tham gia', 'Số giờ PVCĐ']
+        [noteLine],
+        ['STT', 'Họ và tên', 'Ngày sinh', 'Lớp/ Ngành / Đơn vị công tác', 'Số điện thoại (Zalo)', 'CLB trực thuộc (nếu có)', 'Ghi chú']
     ];
 
-    let totalHours = 0;
     rowsData.forEach((r, i) => {
-        totalHours += Number(r.hours || 0);
         aoa.push([
             i + 1,
             r.name || '',
@@ -1885,112 +2205,140 @@ function buildStyledDoanWorkbook(act, rowsData, includeSummary = true) {
             r.lopNganh || '',
             String(r.phone || ''),
             r.club || '',
-            r.task || '',
-            Number(r.hours || 0)
+            r.note || `+${r.hours || act?.hours || 8} giờ PVCĐ`
         ]);
     });
 
-    if (includeSummary) {
-        aoa.push([
-            '', `Tổng cộng: ${rowsData.length} tình nguyện viên`, '', '', '', '', 'Tổng số giờ PVCĐ:', totalHours
-        ]);
-    }
-
     const ws = XLSX.utils.aoa_to_sheet(aoa);
     ws['!merges'] = [
-        { s: { r: 0, c: 0 }, e: { r: 0, c: 4 } },
-        { s: { r: 2, c: 0 }, e: { r: 2, c: 7 } },
-        { s: { r: 3, c: 0 }, e: { r: 3, c: 7 } },
-        { s: { r: 4, c: 0 }, e: { r: 4, c: 7 } }
+        { s: { r: 0, c: 0 }, e: { r: 0, c: 3 } },
+        { s: { r: 1, c: 0 }, e: { r: 1, c: 3 } },
+        { s: { r: 2, c: 0 }, e: { r: 2, c: 6 } },
+        { s: { r: 3, c: 0 }, e: { r: 3, c: 6 } },
+        { s: { r: 4, c: 0 }, e: { r: 4, c: 6 } },
+        { s: { r: 5, c: 0 }, e: { r: 5, c: 6 } }
     ];
     ws['!cols'] = [
         { wch: 6 },   // STT
         { wch: 24 },  // Họ và tên
-        { wch: 13 },  // Ngày sinh
-        { wch: 28 },  // Lớp/ Ngành / Đơn vị công tác
-        { wch: 18 },  // Số điện thoại (Zalo)
-        { wch: 24 },  // CLB trực thuộc
-        { wch: 42 },  // Công việc tham gia
-        { wch: 14 }   // Số giờ PVCĐ
+        { wch: 14 },  // Ngày sinh
+        { wch: 30 },  // Lớp/ Ngành / Đơn vị công tác
+        { wch: 19 },  // Số điện thoại (Zalo)
+        { wch: 25 },  // CLB trực thuộc (nếu có)
+        { wch: 22 }   // Ghi chú
     ];
 
-    const thinBorder = {
-        top: { style: 'thin', color: { rgb: 'CBD5E1' } },
-        bottom: { style: 'thin', color: { rgb: 'CBD5E1' } },
-        left: { style: 'thin', color: { rgb: 'CBD5E1' } },
-        right: { style: 'thin', color: { rgb: 'CBD5E1' } }
-    };
-    const headerBorder = {
-        top: { style: 'thin', color: { rgb: '3B1F5E' } },
-        bottom: { style: 'thin', color: { rgb: '3B1F5E' } },
-        left: { style: 'thin', color: { rgb: '3B1F5E' } },
-        right: { style: 'thin', color: { rgb: '3B1F5E' } }
+    const blackBorder = {
+        top: { style: 'thin', color: { rgb: '000000' } },
+        bottom: { style: 'thin', color: { rgb: '000000' } },
+        left: { style: 'thin', color: { rgb: '000000' } },
+        right: { style: 'thin', color: { rgb: '000000' } }
     };
 
-    if (ws['A1']) ws['A1'].s = { font: { name: 'Times New Roman', sz: 12, bold: true }, alignment: { horizontal: 'left', vertical: 'center' } };
-    if (ws['A3']) ws['A3'].s = { font: { name: 'Times New Roman', sz: 13, bold: true }, alignment: { horizontal: 'center', vertical: 'center' } };
-    if (ws['A4']) ws['A4'].s = { font: { name: 'Times New Roman', sz: 11, bold: true }, alignment: { horizontal: 'center', vertical: 'center' } };
-    if (ws['A5']) ws['A5'].s = { font: { name: 'Times New Roman', sz: 10.5, italic: true }, alignment: { horizontal: 'center', vertical: 'center' } };
+    if (ws['A1']) ws['A1'].s = { font: { name: 'Times New Roman', sz: 12, bold: true, color: { rgb: '000000' } }, alignment: { horizontal: 'left', vertical: 'center' } };
+    if (ws['A2']) ws['A2'].s = { font: { name: 'Times New Roman', sz: 12, bold: true, color: { rgb: '000000' } }, alignment: { horizontal: 'left', vertical: 'center' } };
+    if (ws['A3']) ws['A3'].s = { font: { name: 'Times New Roman', sz: 13, bold: true, color: { rgb: '000000' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true } };
+    if (ws['A4']) ws['A4'].s = { font: { name: 'Times New Roman', sz: 11.5, bold: true, color: { rgb: '000000' } }, alignment: { horizontal: 'center', vertical: 'center' } };
+    if (ws['A5']) ws['A5'].s = { font: { name: 'Times New Roman', sz: 11, italic: true, color: { rgb: '000000' } }, alignment: { horizontal: 'center', vertical: 'center' } };
+    if (ws['A6']) ws['A6'].s = { font: { name: 'Times New Roman', sz: 11, italic: true, color: { rgb: '000000' } }, alignment: { horizontal: 'center', vertical: 'center' } };
 
-    // Header row (row index 5 => Excel row 6) - Nền tím đậm chuẩn mẫu
-    for (let c = 0; c <= 7; c++) {
-        const ref = XLSX.utils.encode_cell({ r: 5, c });
+    // Header row (row index 6 => Excel row 7) — Nền trắng, chữ đen đậm, viền đen chuẩn mẫu
+    for (let c = 0; c <= 6; c++) {
+        const ref = XLSX.utils.encode_cell({ r: 6, c });
         if (ws[ref]) {
             ws[ref].s = {
-                font: { name: 'Times New Roman', sz: 11, bold: true, color: { rgb: 'FFFFFF' } },
-                fill: { fgColor: { rgb: '58377A' } },
+                font: { name: 'Times New Roman', sz: 11.5, bold: true, color: { rgb: '000000' } },
+                fill: { fgColor: { rgb: 'FFFFFF' } },
                 alignment: { horizontal: 'center', vertical: 'center', wrapText: true },
-                border: headerBorder
+                border: blackBorder
             };
         }
     }
 
-    // Data rows (row index 6 .. 6 + rowsData.length - 1)
+    // Data rows (row index 7 .. 7 + rowsData.length - 1)
     for (let i = 0; i < rowsData.length; i++) {
-        const rIdx = 6 + i;
-        const rowFill = (i % 2 === 1) ? { fgColor: { rgb: 'F3F4F6' } } : { fgColor: { rgb: 'FFFFFF' } };
-        for (let c = 0; c <= 7; c++) {
+        const rIdx = 7 + i;
+        for (let c = 0; c <= 6; c++) {
             const ref = XLSX.utils.encode_cell({ r: rIdx, c });
             if (!ws[ref]) ws[ref] = { t: 's', v: '' };
-            if (c === 4) ws[ref].t = 's'; // Giữ số 0 đầu số điện thoại
-            const alignH = (c === 0 || c === 2 || c === 4 || c === 7) ? 'center' : 'left';
+            if (c === 4) ws[ref].t = 's'; // Giữ số 0 đầu số điện thoại Zalo
+            const alignH = (c === 1 || c === 5) ? 'left' : 'center';
             ws[ref].s = {
-                font: { name: 'Times New Roman', sz: 11, bold: c === 7 },
-                fill: rowFill,
+                font: { name: 'Times New Roman', sz: 11, color: { rgb: '000000' } },
+                fill: { fgColor: { rgb: 'FFFFFF' } },
                 alignment: { horizontal: alignH, vertical: 'center', wrapText: true },
-                border: thinBorder
-            };
-        }
-    }
-
-    // Summary row
-    if (includeSummary) {
-        const sumRow = 6 + rowsData.length;
-        for (let c = 0; c <= 7; c++) {
-            const ref = XLSX.utils.encode_cell({ r: sumRow, c });
-            if (!ws[ref]) ws[ref] = { t: 's', v: '' };
-            ws[ref].s = {
-                font: { name: 'Times New Roman', sz: 11, bold: true, color: { rgb: '1E3A8A' } },
-                fill: { fgColor: { rgb: 'EFF6FF' } },
-                alignment: { horizontal: c === 7 ? 'center' : (c === 6 ? 'right' : 'left'), vertical: 'center' },
-                border: thinBorder
+                border: blackBorder
             };
         }
     }
 
     ws['!rows'] = [
-        { hpt: 22 }, { hpt: 10 }, { hpt: 24 }, { hpt: 20 }, { hpt: 20 }, { hpt: 28 },
-        ...rowsData.map(() => ({ hpt: 44 })),
-        ...(includeSummary ? [{ hpt: 24 }] : [])
+        { hpt: 20 }, { hpt: 20 }, { hpt: 24 }, { hpt: 20 }, { hpt: 19 }, { hpt: 19 }, { hpt: 28 },
+        ...rowsData.map(() => ({ hpt: 30 }))
     ];
 
     const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, 'DanhSach_TNV');
+    XLSX.utils.book_append_sheet(wb, ws, 'MinhChung_PVCD');
     return wb;
 }
 
 function exportActivityExcel(actId) {
     const act = db.activities.find(a => a.id === actId);
+    if (!act) return;
+    const today = new Date();
+    const defDate = `${String(today.getDate()).padStart(2,'0')}/${String(today.getMonth()+1).padStart(2,'0')}/${today.getFullYear()}`;
+    const defDonVi = act.donVi || 'CLB Tình nguyện Hoa Sen';
+    const defTimePlace = act.timePlace || `ngày ${act.date || defDate} tại ${act.place || 'Trường Đại học Thành Đông'}`;
+    const defPlan = act.planText || `03/KH-ĐTN ngày ${defDate} V/v Tổ chức chương trình ${act.title}`;
+    const defNote = act.pvcdNote || `Thành viên tham gia chương trình được cộng ${act.hours || 8} giờ phục vụ cộng đồng khi có xác nhận điểm danh.`;
+
+    showModal(`
+        <div class="modal-header bg-success text-white">
+            <h6 class="modal-title fw-bold"><i class="bi bi-file-earmark-excel-fill me-2"></i>Xuất File Minh Chứng PVCĐ Theo Mẫu Đoàn TN</h6>
+            <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <form onsubmit="confirmExportActivityExcel(event, ${act.id})">
+            <div class="modal-body p-4">
+                <div class="small text-muted mb-3">Bạn có thể chỉnh sửa trực tiếp <strong>Tên CLB/Đơn vị, Tên chương trình, Số Kế hoạch và Lưu ý cộng giờ</strong> trước khi tải file Excel (<code>.xlsx</code>):</div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Đơn vị / CLB thực hiện (Dòng 2):</label>
+                    <input id="expDonVi" class="form-control form-control-sm" value="${defDonVi.replace(/"/g,'&quot;')}" required />
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Tên chương trình (Dòng 3):</label>
+                    <input id="expTitle" class="form-control form-control-sm fw-semibold" value="${act.title.replace(/"/g,'&quot;')}" required />
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Thời gian &amp; Địa điểm (Dòng 4):</label>
+                    <input id="expTimePlace" class="form-control form-control-sm" value="${defTimePlace.replace(/"/g,'&quot;')}" required />
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Số &amp; Tên Kế hoạch (Dòng 5 — sau "Căn cứ theo kế hoạch số..."):</label>
+                    <input id="expPlan" class="form-control form-control-sm" value="${defPlan.replace(/"/g,'&quot;')}" required />
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Dòng Lưu ý cộng giờ PVCĐ (Dòng 6):</label>
+                    <textarea id="expNote" class="form-control form-control-sm" rows="2" required>${defNote}</textarea>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-sm btn-light rounded-pill" data-bs-dismiss="modal">Hủy</button>
+                <button type="submit" class="btn btn-sm btn-tdu-success rounded-pill px-4 fw-bold"><i class="bi bi-download me-1"></i>Tải File Excel Minh Chứng (.xlsx)</button>
+            </div>
+        </form>`);
+}
+
+function confirmExportActivityExcel(e, actId) {
+    e.preventDefault();
+    const act = db.activities.find(a => a.id === actId);
+    if (!act) return;
+    act.donVi = document.getElementById('expDonVi').value.trim();
+    act.title = document.getElementById('expTitle').value.trim();
+    act.timePlace = document.getElementById('expTimePlace').value.trim();
+    act.planText = document.getElementById('expPlan').value.trim();
+    act.pvcdNote = document.getElementById('expNote').value.trim();
+    saveDB();
+
     const parts = db.participations.filter(p => p.actId === actId);
     const rowsData = parts.map(p => {
         const sv = db.users.find(u => u.id === p.svId) || {};
@@ -2001,45 +2349,92 @@ function exportActivityExcel(actId) {
             lopNganh,
             phone: sv.phone || '',
             club: p.club || sv.club || 'CLB TN Hoa Sen',
-            task: p.aiNote || act?.desc || 'Tham gia hỗ trợ tổ chức chương trình',
-            hours: p.hours || act?.hours || 8
+            note: p.aiNote ? `${p.aiNote} (+${p.hours}h)` : `+${p.hours || act.hours || 8} giờ PVCĐ`,
+            hours: p.hours || act.hours || 8
         };
     });
 
     if (typeof XLSX !== 'undefined') {
-        const wb = buildStyledDoanWorkbook(act, rowsData, true);
-        const fileName = `DanhSach_TNV_ChienDich_${actId}.xlsx`;
+        const wb = buildStyledDoanWorkbook(act, rowsData, false);
+        const fileName = `MinhChung_PVCD_ChienDich_${actId}.xlsx`;
         XLSX.writeFile(wb, fileName);
-        toast(`Đã xuất file Excel chuẩn mẫu Đoàn TN (${fileName})!`, 'success');
+        addLog('Xuất Excel Minh chứng PVCĐ', `Xuất file ${fileName} (${parts.length} TNV)`);
+        saveDB();
+        hideModal();
+        toast(`Đã xuất file Excel minh chứng PVCĐ (${fileName})!`, 'success');
+        renderApp();
     } else {
-        let csv = '\uFEFFSTT,Họ và tên,Ngày sinh,Lớp/ Ngành / Đơn vị công tác,Số điện thoại (Zalo),CLB trực thuộc (nếu có),Công việc tham gia,Số giờ PVCĐ\n';
+        let csv = '\uFEFFSTT,Họ và tên,Ngày sinh,Lớp/ Ngành / Đơn vị công tác,Số điện thoại (Zalo),CLB trực thuộc (nếu có),Ghi chú\n';
         rowsData.forEach((r, i) => {
-            csv += `${i+1},"${r.name}","${r.dob}","${r.lopNganh}","${r.phone}","${r.club}","${r.task}",${r.hours}\n`;
+            csv += `${i+1},"${r.name}","${r.dob}","${r.lopNganh}","${r.phone}","${r.club}","${r.note}"\n`;
         });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-        a.download = `DanhSach_TNV_ChienDich_${actId}.csv`;
+        a.download = `MinhChung_PVCD_ChienDich_${actId}.csv`;
         a.click();
-        toast(`Đã xuất file danh sách TNV cho chiến dịch "${act?.title || ''}"!`, 'success');
+        hideModal();
+        toast(`Đã xuất file minh chứng PVCĐ cho "${act.title}"!`, 'success');
     }
 }
 
 // ---- TẠO & HIỂN THỊ FORM ĐĂNG KÝ TNV KIỂU GOOGLE FORMS THEO CHIẾN DỊCH ----
 let activeFormActId = null;
 let lastSubmittedReg = null;
-const DEFAULT_FORM_TASKS = [
-    'Mua sắm nguyên liệu & chuẩn bị hậu cần',
-    'Sơ chế, nấu cháo / chuẩn bị vật dụng hiện trường',
-    'Đón tiếp, vận chuyển & phát quà / hỗ trợ tại điểm tổ chức',
-    'Truyền thông, chụp ảnh & điểm danh tình nguyện viên'
-];
+const TASK_PRESETS = {
+    hienmau: [
+        'Trực bàn đón tiếp, phát phiếu đăng ký & hướng dẫn người hiến máu',
+        'Hỗ trợ điều phối hàng chờ, khu vực khám sàng lọc & xét nghiệm',
+        'Chăm sóc sau hiến máu (phát sữa, bánh, nước đường, theo dõi sức khỏe)',
+        'Truyền thông, chụp ảnh sự kiện & điểm danh tình nguyện viên',
+        'Hậu cần, kê bàn ghế & thu dọn hội trường sau chương trình'
+    ],
+    nauchao: [
+        'Mua sắm nguyên liệu & chuẩn bị dụng cụ nấu cháo',
+        'Sơ chế nguyên liệu & nấu cháo (Tối hôm trước – Rạng sáng)',
+        'Vận chuyển & phát cháo miễn phí tại bệnh viện / trung tâm y tế',
+        'Thu dọn, vệ sinh dụng cụ & chụp ảnh truyền thông'
+    ],
+    xanh: [
+        'Thu gom & phân loại rác thải nhựa trong khuôn viên Trường',
+        'Dọn vệ sinh tuyến đường thanh niên tự quản tại địa phương',
+        'Trồng mới, nhổ cỏ & chăm sóc cây xanh, bồn hoa cảnh quan',
+        'Hậu cần (phát găng tay, bao rác, nước uống) & chụp ảnh truyền thông'
+    ],
+    tiepsuc: [
+        'Trực cổng chính đón tiếp, chỉ đường & phát nước miễn phí',
+        'Hướng dẫn làm thủ tục nhập học, nộp hồ sơ tại bàn tư vấn',
+        'Hỗ trợ tìm nhà trọ, ký túc xá & vận chuyển hành lý cho thí sinh / tân SV',
+        'Phân luồng giao thông & giữ gìn trật tự khu vực cổng trường'
+    ],
+    chung: [
+        'Đón tiếp đại biểu, hướng dẫn & điểm danh sinh viên tham gia',
+        'Hỗ trợ hậu cần, chuẩn bị hội trường / khu vực tổ chức',
+        'Điều phối trật tự & hỗ trợ kỹ thuật chương trình',
+        'Truyền thông, chụp ảnh & tổng hợp danh sách sau chương trình'
+    ]
+};
+
+function getDefaultTasksForActivity(act) {
+    if (act && act.formTasks && act.formTasks.length) return act.formTasks;
+    const t = ((act?.title || '') + ' ' + (act?.desc || '')).toLowerCase();
+    if (t.includes('hiến máu') || t.includes('giọt hồng')) return TASK_PRESETS.hienmau;
+    if (t.includes('cháo') || t.includes('bếp hồng') || t.includes('nấu ăn')) return TASK_PRESETS.nauchao;
+    if (t.includes('xanh') || t.includes('vệ sinh') || t.includes('môi trường') || t.includes('cây xanh')) return TASK_PRESETS.xanh;
+    if (t.includes('tiếp sức') || t.includes('mùa thi') || t.includes('tân sinh viên')) return TASK_PRESETS.tiepsuc;
+    return TASK_PRESETS.chung;
+}
+
+function applyTaskPreset(targetId, presetKey) {
+    const el = document.getElementById(targetId);
+    if (el && TASK_PRESETS[presetKey]) el.value = TASK_PRESETS[presetKey].join('\n');
+}
 
 function openCampaignFormModal(defaultActId = '') {
     const actId = defaultActId ? Number(defaultActId) : (db.activities[0]?.id || 1);
     const act = db.activities.find(a => a.id === actId) || db.activities[0];
     if (!act) return toast('Chưa có chiến dịch nào!', 'warning');
     const allowed = act.allowedClubs && act.allowedClubs.length ? act.allowedClubs : CLUB_LIST;
-    const tasksText = (act.formTasks && act.formTasks.length ? act.formTasks : DEFAULT_FORM_TASKS).join('\n');
+    const tasksText = getDefaultTasksForActivity(act).join('\n');
     const baseUrl = window.location.href.split('?')[0].split('#')[0];
     const isLocalFile = window.location.protocol === 'file:';
     const shareLink = `${baseUrl}#reg=${act.id}`;
@@ -2079,7 +2474,15 @@ function openCampaignFormModal(defaultActId = '') {
                     <input type="file" id="cfgFormBanner" class="form-control form-control-sm" accept="image/*" onchange="uploadFormBanner(event, ${act.id})" />
                 </div>
                 <div class="mb-3">
-                    <label class="form-label small fw-semibold">Danh sách "Công việc tham gia" (Hộp kiểm — mỗi dòng 1 lựa chọn):</label>
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-1">
+                        <label class="form-label small fw-semibold mb-0">Danh sách "Công việc tham gia" riêng cho chương trình này (mỗi dòng 1 mục):</label>
+                        <div class="d-flex gap-1 flex-wrap">
+                            <button type="button" class="btn btn-outline-danger py-0 px-2" style="font-size:.7rem;" onclick="applyTaskPreset('cfgFormTasks','hienmau')">Mẫu Hiến máu</button>
+                            <button type="button" class="btn btn-outline-warning text-dark py-0 px-2" style="font-size:.7rem;" onclick="applyTaskPreset('cfgFormTasks','nauchao')">Mẫu Nấu cháo</button>
+                            <button type="button" class="btn btn-outline-success py-0 px-2" style="font-size:.7rem;" onclick="applyTaskPreset('cfgFormTasks','xanh')">Mẫu Chủ nhật Xanh</button>
+                            <button type="button" class="btn btn-outline-primary py-0 px-2" style="font-size:.7rem;" onclick="applyTaskPreset('cfgFormTasks','tiepsuc')">Mẫu Tiếp sức</button>
+                        </div>
+                    </div>
                     <textarea id="cfgFormTasks" class="form-control form-control-sm" rows="4">${tasksText}</textarea>
                 </div>
                 <div class="mb-3">
@@ -2166,7 +2569,7 @@ function viewCampaignForm() {
     const act = db.activities.find(a => a.id === Number(activeFormActId)) || db.activities[0];
     if (!act) return `<div class="container py-5 text-center"><h5>Không tìm thấy chiến dịch đăng ký.</h5><button class="btn btn-tdu-primary rounded-pill mt-3" onclick="navigate('home')">Về trang chủ</button></div>`;
     const clubs = act.allowedClubs && act.allowedClubs.length ? act.allowedClubs : CLUB_LIST;
-    const tasks = act.formTasks && act.formTasks.length ? act.formTasks : DEFAULT_FORM_TASKS;
+    const tasks = getDefaultTasksForActivity(act);
     const count = db.participations.filter(p => p.actId === act.id).length;
     const maxSlots = act.maxSlots || 100;
     const isClosed = act.formOpen === false || count >= maxSlots;
@@ -2398,11 +2801,11 @@ function downloadVolunteerTemplate(actId = '') {
     const act = db.activities.find(a => a.id === Number(actId)) || db.activities[0];
     const hrs = act?.hours || 8;
     const sampleRows = [
-        { name: 'Phạm Vũ Khánh Linh', dob: '21/11/2008', lopNganh: '1A11-ĐD17 / Điều dưỡng', phone: '0983294883', club: 'CLB TN Hoa Sen', task: 'Mua sắm nguyên liệu, sơ chế & hỗ trợ phát quà tại hiện trường', hours: hrs },
-        { name: 'Đào Thị Thanh Huyền', dob: '25/06/2008', lopNganh: '1A18-NNT17 / Ngôn ngữ Trung', phone: '0379425256', club: 'CLB Tiếng Trung', task: 'Đón tiếp, hướng dẫn & hỗ trợ truyền thông chương trình', hours: hrs },
-        { name: 'Hoàng Đức Giang', dob: '23/02/2008', lopNganh: '1A11ĐĐT17 / Điện - Điện tử', phone: '0964278042', club: 'Đội TNXK', task: 'Điều phối giao thông, vận chuyển & hậu cần sự kiện', hours: hrs },
-        { name: 'Nguyễn Đức Anh', dob: '01/06/2006', lopNganh: '1A12-CNKTOTO15 / CNKT Ô tô', phone: '0867923783', club: 'CLB Vovinam', task: 'Đội hình xung kích bảo vệ & hỗ trợ sân khấu', hours: hrs },
-        { name: 'Hoàng Mai Linh', dob: '17/07/2005', lopNganh: 'K14-CNTT01 / Công nghệ TT', phone: '0965432198', club: 'CLB Tin học', task: 'Điểm danh, tổng hợp danh sách & chụp ảnh truyền thông', hours: hrs }
+        { name: 'Phạm Vũ Khánh Linh', dob: '21/11/2008', lopNganh: '1A11-ĐD17 / Điều dưỡng', phone: '0983294883', club: 'CLB TN Hoa Sen', note: `+${hrs} giờ PVCĐ`, hours: hrs },
+        { name: 'Đào Thị Thanh Huyền', dob: '25/06/2008', lopNganh: '1A18-NNT17 / Ngôn ngữ Trung', phone: '0379425256', club: 'CLB Tiếng Trung', note: `+${hrs} giờ PVCĐ`, hours: hrs },
+        { name: 'Hoàng Đức Giang', dob: '23/02/2008', lopNganh: '1A11ĐĐT17 / Điện - Điện tử', phone: '0964278042', club: 'Đội TNXK', note: `Hỗ trợ Leader (+${hrs}h)`, hours: hrs },
+        { name: 'Nguyễn Đức Anh', dob: '01/06/2006', lopNganh: '1A12-CNKTOTO15 / CNKT Ô tô', phone: '0867923783', club: 'CLB Vovinam', note: `+${hrs} giờ PVCĐ`, hours: hrs },
+        { name: 'Hoàng Mai Linh', dob: '17/07/2005', lopNganh: 'K14-CNTT01 / Công nghệ TT', phone: '0965432198', club: 'CLB Tin học', note: `+${hrs} giờ PVCĐ`, hours: hrs }
     ];
     if (typeof XLSX !== 'undefined') {
         const wb = buildStyledDoanWorkbook(act, sampleRows, false);
@@ -2598,55 +3001,292 @@ function openCreateActModal() {
         <div class="mb-2"><label class="form-label small fw-semibold">Tên chiến dịch / chương trình *:</label><input id="actName" class="form-control form-control-sm" placeholder="VD: Chiến dịch Mùa hè xanh 2026" required /></div>
         <div class="mb-2"><label class="form-label small fw-semibold">Địa điểm tổ chức *:</label><input id="actPlace" class="form-control form-control-sm" placeholder="VD: Khuôn viên ĐH Thành Đông" required /></div>
         <div class="mb-2"><label class="form-label small fw-semibold">Thời gian tổ chức:</label><input id="actDate" class="form-control form-control-sm" value="${new Date().toLocaleDateString('vi-VN')} 07:30" /></div>
-        <div class="row g-2"><div class="col-6"><label class="form-label small fw-semibold">Giờ PVCĐ quy định:</label><input type="number" id="actH" class="form-control form-control-sm" value="8" min="1" max="24" required /></div><div class="col-6"><label class="form-label small fw-semibold">Điểm ĐRL quy đổi:</label><input type="number" id="actD" class="form-control form-control-sm" value="5" min="1" max="15" required /></div></div>
+        <div class="row g-2 mb-2"><div class="col-6"><label class="form-label small fw-semibold">Giờ PVCĐ quy định:</label><input type="number" id="actH" class="form-control form-control-sm" value="8" min="1" max="24" required /></div><div class="col-6"><label class="form-label small fw-semibold">Điểm ĐRL quy đổi:</label><input type="number" id="actD" class="form-control form-control-sm" value="5" min="1" max="15" required /></div></div>
+        <div class="mb-1">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-1">
+                <label class="form-label small fw-semibold mb-0">Công việc tham gia trên Form ĐK (mỗi dòng 1 mục):</label>
+                <div class="d-flex gap-1 flex-wrap">
+                    <button type="button" class="btn btn-outline-danger py-0 px-2" style="font-size:.7rem;" onclick="applyTaskPreset('actTasks','hienmau')">Hiến máu</button>
+                    <button type="button" class="btn btn-outline-warning text-dark py-0 px-2" style="font-size:.7rem;" onclick="applyTaskPreset('actTasks','nauchao')">Nấu cháo</button>
+                    <button type="button" class="btn btn-outline-success py-0 px-2" style="font-size:.7rem;" onclick="applyTaskPreset('actTasks','xanh')">Chủ nhật Xanh</button>
+                    <button type="button" class="btn btn-outline-primary py-0 px-2" style="font-size:.7rem;" onclick="applyTaskPreset('actTasks','tiepsuc')">Tiếp sức</button>
+                </div>
+            </div>
+            <textarea id="actTasks" class="form-control form-control-sm" rows="4" placeholder="Để trống hệ thống sẽ tự gợi ý công việc phù hợp theo tên chương trình..."></textarea>
+        </div>
     </div><div class="modal-footer border-0"><button type="button" class="btn btn-sm btn-light rounded-pill" data-bs-dismiss="modal">Hủy</button><button class="btn btn-sm btn-tdu-primary rounded-pill px-4 fw-bold">Khởi Tạo Chiến Dịch</button></div></form>`);
 }
 function createActSubmit(e) {
     e.preventDefault();
-    db.activities.unshift({ id: Date.now(), title: document.getElementById('actName').value.trim(), desc: 'Chiến dịch do Đoàn Thanh niên Trường ĐH Thành Đông phát động.', place: document.getElementById('actPlace').value.trim(), date: document.getElementById('actDate').value.trim(), hours: Number(document.getElementById('actH').value), drl: Number(document.getElementById('actD').value), external: false });
+    const title = document.getElementById('actName').value.trim();
+    const hours = Number(document.getElementById('actH').value);
+    const customTasks = (document.getElementById('actTasks')?.value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    const newAct = { id: Date.now(), title, desc: 'Chiến dịch do Đoàn Thanh niên Trường ĐH Thành Đông phát động.', place: document.getElementById('actPlace').value.trim(), date: document.getElementById('actDate').value.trim(), hours, drl: Number(document.getElementById('actD').value), external: false };
+    newAct.formTasks = customTasks.length ? customTasks : [...getDefaultTasksForActivity(newAct)];
+    db.activities.unshift(newAct);
+    addLog('Tạo chiến dịch', `Tạo chiến dịch "${title}" (+${hours} giờ PVCĐ)`);
     saveDB(); hideModal();
-    toast('Đoàn Thanh niên đã tạo chiến dịch mới thành công!', 'success');
+    toast('Đoàn Thanh niên đã tạo chiến dịch mới kèm Form công việc riêng!', 'success');
     renderApp();
 }
 
+function openEditActModal(actId) {
+    const a = db.activities.find(x => x.id === actId);
+    if (!a) return;
+    const tasksText = getDefaultTasksForActivity(a).join('\n');
+    showModal(`<div class="modal-header bg-warning text-dark"><h6 class="modal-title fw-bold"><i class="bi bi-pencil-square me-2"></i>Chỉnh Sửa Chiến Dịch</h6><button class="btn-close" data-bs-dismiss="modal"></button></div>
+    <form onsubmit="editActSubmit(event, ${a.id})"><div class="modal-body p-4">
+        <div class="mb-2"><label class="form-label small fw-semibold">Tên chiến dịch *:</label><input id="edActName" class="form-control form-control-sm" value="${a.title.replace(/"/g,'&quot;')}" required /></div>
+        <div class="mb-2"><label class="form-label small fw-semibold">Mô tả:</label><textarea id="edActDesc" class="form-control form-control-sm" rows="2">${a.desc||''}</textarea></div>
+        <div class="mb-2"><label class="form-label small fw-semibold">Địa điểm *:</label><input id="edActPlace" class="form-control form-control-sm" value="${(a.place||'').replace(/"/g,'&quot;')}" required /></div>
+        <div class="mb-2"><label class="form-label small fw-semibold">Thời gian:</label><input id="edActDate" class="form-control form-control-sm" value="${a.date||''}" /></div>
+        <div class="row g-2 mb-2"><div class="col-6"><label class="form-label small fw-semibold">Giờ PVCĐ:</label><input type="number" id="edActH" class="form-control form-control-sm" value="${a.hours||8}" min="1" max="24" required /></div><div class="col-6"><label class="form-label small fw-semibold">Điểm ĐRL:</label><input type="number" id="edActD" class="form-control form-control-sm" value="${a.drl||5}" min="1" max="15" required /></div></div>
+        <div class="mb-1">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-1">
+                <label class="form-label small fw-semibold mb-0">Công việc tham gia trên Form ĐK (mỗi dòng 1 mục):</label>
+                <div class="d-flex gap-1 flex-wrap">
+                    <button type="button" class="btn btn-outline-danger py-0 px-2" style="font-size:.7rem;" onclick="applyTaskPreset('edActTasks','hienmau')">Hiến máu</button>
+                    <button type="button" class="btn btn-outline-warning text-dark py-0 px-2" style="font-size:.7rem;" onclick="applyTaskPreset('edActTasks','nauchao')">Nấu cháo</button>
+                    <button type="button" class="btn btn-outline-success py-0 px-2" style="font-size:.7rem;" onclick="applyTaskPreset('edActTasks','xanh')">Chủ nhật Xanh</button>
+                    <button type="button" class="btn btn-outline-primary py-0 px-2" style="font-size:.7rem;" onclick="applyTaskPreset('edActTasks','tiepsuc')">Tiếp sức</button>
+                </div>
+            </div>
+            <textarea id="edActTasks" class="form-control form-control-sm" rows="4">${tasksText}</textarea>
+        </div>
+    </div><div class="modal-footer border-0"><button type="button" class="btn btn-sm btn-light rounded-pill" data-bs-dismiss="modal">Hủy</button><button type="submit" class="btn btn-sm btn-warning rounded-pill px-4 fw-bold">Lưu Thay Đổi</button></div></form>`);
+}
+function editActSubmit(e, actId) {
+    e.preventDefault();
+    const a = db.activities.find(x => x.id === actId);
+    if (!a) return;
+    a.title = document.getElementById('edActName').value.trim();
+    a.desc = document.getElementById('edActDesc').value.trim();
+    a.place = document.getElementById('edActPlace').value.trim();
+    a.date = document.getElementById('edActDate').value.trim();
+    a.hours = Number(document.getElementById('edActH').value);
+    a.drl = Number(document.getElementById('edActD').value);
+    const customTasks = (document.getElementById('edActTasks')?.value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    if (customTasks.length) a.formTasks = customTasks;
+    addLog('Sửa chiến dịch', `Cập nhật chiến dịch "${a.title}" (+${a.hours}h)`);
+    saveDB(); hideModal();
+    toast('Đã cập nhật thông tin & danh sách công việc chiến dịch!', 'success');
+    renderApp();
+}
+function deleteActivity(actId) {
+    const a = db.activities.find(x => x.id === actId);
+    if (!a || !confirm(`Xóa chiến dịch "${a.title}" và danh sách đăng ký của chiến dịch này?`)) return;
+    db.activities = db.activities.filter(x => x.id !== actId);
+    db.participations = db.participations.filter(p => p.actId !== actId);
+    addLog('Xóa chiến dịch', `Đã xóa chiến dịch "${a.title}"`);
+    saveDB();
+    toast('Đã xóa chiến dịch.', 'warning');
+    renderApp();
+}
+
+let appFilterLop = '';
+let appFilterStatus = '';
+let appFilterAiOnly = false;
+let appFilterKw = '';
+
 function viewApprover() {
-    const students = db.users.filter(u => u.role === 'Student');
+    const allStudents = db.users.filter(u => u.role === 'Student');
+    const allLops = [...new Set(allStudents.map(s => s.lop).filter(Boolean))];
+    const filtered = allStudents.filter(s => {
+        const sh = db.sheets[s.id] || createDefaultScores();
+        const hasWarn = Object.values(sh.proofs || {}).some(p => p.dup);
+        if (appFilterLop && s.lop !== appFilterLop) return false;
+        if (appFilterStatus && sh.status !== appFilterStatus) return false;
+        if (appFilterAiOnly && !hasWarn) return false;
+        if (appFilterKw && !(s.id + ' ' + s.name + ' ' + s.lop).toLowerCase().includes(appFilterKw.toLowerCase())) return false;
+        return true;
+    });
+    const daDuyetCount = allStudents.filter(s => db.sheets[s.id]?.status === 'DaDuyet').length;
+    const warnCount = allStudents.filter(s => Object.values(db.sheets[s.id]?.proofs || {}).some(p => p.dup)).length;
+    const openKn = db.complaints.filter(c => c.status !== 'DaXuLy').length;
+
     return `
     <div class="tdu-wave-banner"><div class="container-xl d-flex justify-content-between align-items-center flex-wrap gap-2">
-        <div><span class="badge badge-tdu-danger mb-1">PHÒNG GDCT &amp; CTSV</span><h4 class="fw-bold mb-0">THẨM ĐỊNH &amp; CHỐT ĐIỂM TOÀN TRƯỜNG</h4></div>
-        <div class="d-flex gap-2">
-            <button class="btn btn-tdu-success btn-sm rounded-pill px-3" onclick="exportExcelCsv()"><i class="bi bi-file-earmark-excel me-1"></i>Xuất Excel (.csv)</button>
-            <button class="btn btn-danger btn-sm rounded-pill px-3" onclick="toggleLockSemester()"><i class="bi bi-lock-fill me-1"></i>${db.semester.locked?'Mở khóa sổ':'Khóa sổ học kỳ'}</button>
+        <div>
+            <span class="badge badge-tdu-danger mb-1">PHÒNG GDCT &amp; CTSV</span>
+            <h4 class="fw-bold mb-0">THẨM ĐỊNH &amp; CHỐT ĐIỂM TOÀN TRƯỜNG</h4>
+            <div class="small text-muted">${db.semester.name} &bull; Trạng thái sổ: <strong>${db.semester.locked ? 'ĐÃ KHÓA SỔ' : 'Đang mở thẩm định'}</strong></div>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+            <button class="btn btn-tdu-success btn-sm rounded-pill px-3" onclick="exportDrlExcel('')"><i class="bi bi-file-earmark-excel-fill me-1"></i>Xuất Báo Cáo Excel (.xlsx)</button>
+            <button class="btn btn-outline-danger btn-sm rounded-pill px-3 bg-white" onclick="exportPvcdPdf(null, null)"><i class="bi bi-file-earmark-pdf-fill me-1"></i>Xuất PDF PVCĐ (BM 02)</button>
+            <button class="btn btn-danger btn-sm rounded-pill px-3" onclick="toggleLockSemester()"><i class="bi bi-${db.semester.locked?'unlock':'lock'}-fill me-1"></i>${db.semester.locked?'Mở khóa sổ':'Khóa sổ học kỳ'}</button>
         </div>
     </div></div>
     <div class="container-xl py-4">
-        <div class="tdu-card overflow-hidden">
+        <!-- 4 THẺ KPI THẨM ĐỊNH -->
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3"><div class="tdu-card p-3 border-start border-4 border-primary"><div class="small text-muted fw-semibold">TỔNG SINH VIÊN</div><div class="fs-3 fw-bold text-primary">${allStudents.length}</div></div></div>
+            <div class="col-6 col-md-3"><div class="tdu-card p-3 border-start border-4 border-success"><div class="small text-muted fw-semibold">ĐÃ CHỐT CHÍNH THỨC</div><div class="fs-3 fw-bold text-success">${daDuyetCount}/${allStudents.length}</div></div></div>
+            <div class="col-6 col-md-3"><div class="tdu-card p-3 border-start border-4 border-danger"><div class="small text-muted fw-semibold">CẢNH BÁO TRÙNG AI</div><div class="fs-3 fw-bold text-danger">${warnCount}</div></div></div>
+            <div class="col-6 col-md-3"><div class="tdu-card p-3 border-start border-4 border-warning"><div class="small text-muted fw-semibold">KHIẾU NẠI CHỜ XỬ LÝ</div><div class="fs-3 fw-bold text-warning">${openKn}</div></div></div>
+        </div>
+
+        <!-- BỘ LỌC NHANH -->
+        <div class="tdu-card p-3 mb-3 d-flex flex-wrap align-items-center gap-2">
+            <input class="form-control form-control-sm rounded-pill" style="max-width:220px;" placeholder="Tìm MSSV, họ tên..." value="${appFilterKw}" oninput="appFilterKw=this.value; renderApp();" />
+            <select class="form-select form-select-sm rounded-pill" style="max-width:170px;" onchange="appFilterLop=this.value; renderApp();">
+                <option value="">-- Tất cả Lớp --</option>
+                ${allLops.map(l => `<option value="${l}" ${appFilterLop===l?'selected':''}>${l}</option>`).join('')}
+            </select>
+            <select class="form-select form-select-sm rounded-pill" style="max-width:190px;" onchange="appFilterStatus=this.value; renderApp();">
+                <option value="">-- Tất cả Trạng thái --</option>
+                ${['Nhap','ChoLopDuyet','ChoCVHTDuyet','ChoTruongDuyet','DaDuyet','BiTraLai'].map(st => `<option value="${st}" ${appFilterStatus===st?'selected':''}>${statusLabel(st)}</option>`).join('')}
+            </select>
+            <div class="form-check form-switch small ms-1 mb-0">
+                <input class="form-check-input" type="checkbox" id="chkAiWarn" ${appFilterAiOnly?'checked':''} onchange="appFilterAiOnly=this.checked; renderApp();" />
+                <label class="form-check-label fw-semibold text-danger" for="chkAiWarn">Chỉ xem cảnh báo AI</label>
+            </div>
+        </div>
+
+        <!-- BẢNG TỔNG HỢP ĐIỂM TOÀN TRƯỜNG -->
+        <div class="tdu-card overflow-hidden mb-4">
             <div class="table-responsive"><table class="table tdu-table mb-0 small">
-                <thead><tr><th>MSSV</th><th>Họ tên</th><th>Lớp</th><th class="text-center">SV chấm</th><th class="text-center">Lớp chấm</th><th class="text-center">Thưởng/Kỷ luật</th><th class="text-center">Xếp loại</th><th class="text-center">Trạng thái</th><th class="text-end">Thao tác</th></tr></thead>
-                <tbody>${students.map(s => {
+                <thead><tr><th>MSSV</th><th>Họ tên</th><th>Lớp</th><th class="text-center">5 Tiêu chí</th><th class="text-center">Tổng (SV/Lớp)</th><th class="text-center">Thưởng/Kỷ luật</th><th class="text-center">PVCĐ</th><th class="text-center">Xếp loại</th><th class="text-center">Trạng thái</th><th class="text-end">Thao tác</th></tr></thead>
+                <tbody>${filtered.length ? filtered.map(s => {
                     const c = calcSheetTotals(s.id);
-                    const sh = db.sheets[s.id];
+                    const sh = db.sheets[s.id] || createDefaultScores();
+                    const h = getStudentPvcdHours(s.id);
+                    const hasWarn = Object.values(sh.proofs || {}).some(p => p.dup);
                     return `<tr>
-                        <td class="fw-bold text-primary">${s.id}</td><td class="fw-semibold">${s.name}</td><td>${s.lop}</td>
-                        <td class="text-center">${c.totalSv}</td><td class="text-center fw-bold text-success">${c.totalLop}</td>
-                        <td class="text-center">
-                            <button class="btn btn-sm btn-outline-success py-0 px-2" onclick="adjustBonus('${s.id}',10)" title="Nâng bậc +10đ">+10</button>
+                        <td class="fw-bold text-primary">${s.id}</td>
+                        <td class="fw-semibold">${s.name} ${hasWarn ? '<span class="badge badge-tdu-danger ms-1">Trùng AI</span>' : ''}</td>
+                        <td>${s.lop}</td>
+                        <td class="text-center text-muted" style="font-size:.75rem;">${c.groups.map(g=>g.lop).join(' / ')}</td>
+                        <td class="text-center"><span>${c.totalSv}</span> / <strong class="text-success">${c.totalLop}</strong></td>
+                        <td class="text-center text-nowrap">
+                            <button class="btn btn-sm btn-outline-success py-0 px-1" onclick="adjustBonus('${s.id}',10)" title="Nâng bậc +10đ">+10</button>
                             <span class="mx-1 fw-bold">${sh.bonus||0}</span>
-                            <button class="btn btn-sm btn-outline-danger py-0 px-2" onclick="adjustBonus('${s.id}',-10)" title="Hạ bậc -10đ">-10</button>
+                            <button class="btn btn-sm btn-outline-danger py-0 px-1" onclick="adjustBonus('${s.id}',-10)" title="Hạ bậc -10đ">-10</button>
+                            <button class="btn btn-sm btn-outline-secondary py-0 px-1 ms-1" onclick="openBonusModal('${s.id}')" title="Nhập điểm cộng/trừ tùy chỉnh kèm lý do"><i class="bi bi-sliders"></i></button>
                         </td>
+                        <td class="text-center"><span class="badge ${h>=24?'badge-tdu-success':'badge-tdu-warning'}">${h}/24h</span></td>
                         <td class="text-center"><span class="badge badge-tdu-blue">${c.rank}</span></td>
-                        <td class="text-center"><span class="badge badge-tdu-warning">${statusLabel(sh.status)}</span></td>
-                        <td class="text-end">
+                        <td class="text-center"><span class="badge ${sh.status==='DaDuyet'?'badge-tdu-success':(sh.status==='BiTraLai'?'badge-tdu-danger':'badge-tdu-warning')}">${statusLabel(sh.status)}</span></td>
+                        <td class="text-end text-nowrap">
                             <button class="btn btn-sm btn-tdu-primary rounded-pill px-3" onclick="openReviewModal('${s.id}','approver')">Thẩm định</button>
-                            <button class="btn btn-sm btn-outline-danger rounded-pill px-2" onclick="exportWordPdf('${s.id}')"><i class="bi bi-file-earmark-pdf"></i></button>
+                            <button class="btn btn-sm btn-outline-danger rounded-pill px-2" onclick="exportWordPdf('${s.id}')" title="Xuất PDF"><i class="bi bi-file-earmark-pdf"></i></button>
                         </td></tr>`;
-                }).join('')}</tbody>
+                }).join('') : `<tr><td colspan="10" class="text-center text-muted py-4">Không tìm thấy hồ sơ nào khớp bộ lọc.</td></tr>`}</tbody>
             </table></div>
+        </div>
+
+        <!-- QUẢN LÝ KHIẾU NẠI TOÀN TRƯỜNG -->
+        <div class="tdu-card p-4">
+            <h6 class="fw-bold mb-3"><i class="bi bi-chat-square-text-fill text-warning me-2"></i>Danh Sách Khiếu Nại / Phúc Khảo Toàn Trường (${db.complaints.length})</h6>
+            ${db.complaints.length ? db.complaints.map(k => {
+                const sv = db.users.find(u => u.id === k.svId);
+                return `<div class="p-3 border rounded-3 bg-light mb-2 small d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+                    <div>
+                        <div class="fw-bold">${k.title} <span class="badge ${k.status==='DaXuLy'?'badge-tdu-success':'badge-tdu-warning'} ms-1">${k.status==='DaXuLy'?'Đã xử lý':'Mới gửi'}</span></div>
+                        <div class="text-muted">SV: <strong>${sv?.name || k.svId}</strong> (${k.svId} - ${sv?.lop || ''}) &bull; Ngày: ${k.date}</div>
+                        <div class="mt-1">${k.content}</div>
+                        ${k.reply ? `<div class="mt-2 p-2 bg-white border-start border-3 border-success"><strong>Phản hồi:</strong> ${k.reply}</div>` : ''}
+                    </div>
+                    <button class="btn btn-sm btn-tdu-primary rounded-pill px-3 text-nowrap" onclick="replyComplaint(${k.id})"><i class="bi bi-reply-fill me-1"></i>Phản hồi</button>
+                </div>`;
+            }).join('') : '<div class="text-muted small">Chưa có khiếu nại nào.</div>'}
         </div>
     </div>`;
 }
-function adjustBonus(svId, delta) { db.sheets[svId].bonus = (db.sheets[svId].bonus || 0) + delta; saveDB(); toast(`Đã điều chỉnh ${delta>0?'+10':'-10'} điểm cho SV ${svId}!`, 'success'); renderApp(); }
-function toggleLockSemester() { db.semester.locked = !db.semester.locked; saveDB(); toast(db.semester.locked ? 'Đã khóa sổ học kỳ!' : 'Đã mở lại đợt đánh giá!', 'warning'); renderApp(); }
+
+function adjustBonus(svId, delta) {
+    if (db.semester.locked) return toast('Đợt đánh giá đã khóa sổ!', 'danger');
+    db.sheets[svId].bonus = (db.sheets[svId].bonus || 0) + delta;
+    addLog('Điều chỉnh điểm', `${delta>0?'+':''}${delta}đ cho SV ${svId}`);
+    saveDB();
+    toast(`Đã điều chỉnh ${delta>0?'+':''}${delta} điểm cho SV ${svId}!`, 'success');
+    renderApp();
+}
+
+function openBonusModal(svId) {
+    const s = db.users.find(u => u.id === svId);
+    showModal(`
+        <div class="modal-header bg-primary text-white"><h6 class="modal-title fw-bold">Điểm Thưởng / Kỷ Luật: ${s.name} (${svId})</h6><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <form onsubmit="submitCustomBonus(event,'${svId}')">
+            <div class="modal-body p-4">
+                <div class="mb-2"><label class="form-label small fw-semibold">Số điểm cộng (+) hoặc trừ (-):</label><input type="number" id="cbVal" class="form-control form-control-sm" value="5" min="-50" max="50" required /></div>
+                <div class="mb-2"><label class="form-label small fw-semibold">Lý do khen thưởng / kỷ luật *:</label><input id="cbReason" class="form-control form-control-sm" placeholder="VD: Đạt giải NCKH cấp Trường (+10đ) hoặc Vi phạm quy chế thi (-15đ)" required /></div>
+            </div>
+            <div class="modal-footer border-0"><button type="button" class="btn btn-sm btn-light rounded-pill" data-bs-dismiss="modal">Hủy</button><button type="submit" class="btn btn-sm btn-tdu-primary rounded-pill px-4 fw-bold">Lưu Điều Chỉnh</button></div>
+        </form>`);
+}
+function submitCustomBonus(e, svId) {
+    e.preventDefault();
+    const val = Number(document.getElementById('cbVal').value) || 0;
+    const reason = document.getElementById('cbReason').value.trim();
+    db.sheets[svId].bonus = (db.sheets[svId].bonus || 0) + val;
+    addLog('Thưởng / Kỷ luật', `SV ${svId}: ${val>0?'+':''}${val}đ — ${reason}`);
+    saveDB(); hideModal();
+    toast(`Đã lưu điều chỉnh ${val>0?'+':''}${val}đ cho SV ${svId}!`, 'success');
+    renderApp();
+}
+
+function toggleLockSemester() {
+    db.semester.locked = !db.semester.locked;
+    addLog(db.semester.locked ? 'Khóa sổ học kỳ' : 'Mở khóa sổ', `${db.semester.name}`);
+    saveDB();
+    toast(db.semester.locked ? 'Đã khóa sổ học kỳ! Không thể chỉnh sửa điểm.' : 'Đã mở lại đợt đánh giá!', 'warning');
+    renderApp();
+}
+
+function exportDrlExcel(filterLop = '') {
+    const students = db.users.filter(u => u.role === 'Student' && (!filterLop || u.lop === filterLop));
+    if (typeof XLSX !== 'undefined') {
+        const aoa = [
+            ['TRƯỜNG ĐẠI HỌC THÀNH ĐÔNG — PHÒNG GDCT & CÔNG TÁC SINH VIÊN'],
+            [`BÁO CÁO TỔNG HỢP ĐIỂM RÈN LUYỆN & GIỜ PHỤC VỤ CỘNG ĐỒNG ${filterLop ? 'LỚP ' + filterLop : 'TOÀN TRƯỜNG'}`],
+            [`${db.semester.name} (Định mức PVCĐ: 24 giờ / kỳ)`],
+            [''],
+            ['STT', 'Mã SV', 'Họ và tên', 'Lớp', 'TC1 (20đ)', 'TC2 (25đ)', 'TC3 (20đ)', 'TC4 (25đ)', 'TC5 (10đ)', 'Thưởng/KL', 'Tổng điểm', 'Xếp loại', 'Giờ PVCĐ', 'Trạng thái']
+        ];
+        students.forEach((s, i) => {
+            const c = calcSheetTotals(s.id);
+            const sh = db.sheets[s.id] || createDefaultScores();
+            aoa.push([
+                i + 1, s.id, s.name, s.lop,
+                c.groups[0].lop, c.groups[1].lop, c.groups[2].lop, c.groups[3].lop, c.groups[4].lop,
+                sh.bonus || 0, c.finalScore, c.rank, getStudentPvcdHours(s.id), statusLabel(sh.status)
+            ]);
+        });
+        const ws = XLSX.utils.aoa_to_sheet(aoa);
+        ws['!merges'] = [
+            { s: { r: 0, c: 0 }, e: { r: 0, c: 13 } },
+            { s: { r: 1, c: 0 }, e: { r: 1, c: 13 } },
+            { s: { r: 2, c: 0 }, e: { r: 2, c: 13 } }
+        ];
+        ws['!cols'] = [{ wch: 5 }, { wch: 11 }, { wch: 22 }, { wch: 13 }, { wch: 10 }, { wch: 10 }, { wch: 10 }, { wch: 10 }, { wch: 10 }, { wch: 10 }, { wch: 11 }, { wch: 12 }, { wch: 10 }, { wch: 18 }];
+        const border = { top:{style:'thin',color:{rgb:'CBD5E1'}}, bottom:{style:'thin',color:{rgb:'CBD5E1'}}, left:{style:'thin',color:{rgb:'CBD5E1'}}, right:{style:'thin',color:{rgb:'CBD5E1'}} };
+        if (ws['A1']) ws['A1'].s = { font: { name: 'Times New Roman', sz: 12, bold: true }, alignment: { horizontal: 'center' } };
+        if (ws['A2']) ws['A2'].s = { font: { name: 'Times New Roman', sz: 13, bold: true, color: { rgb: '1E3A8A' } }, alignment: { horizontal: 'center' } };
+        if (ws['A3']) ws['A3'].s = { font: { name: 'Times New Roman', sz: 11, italic: true }, alignment: { horizontal: 'center' } };
+        for (let c = 0; c <= 13; c++) {
+            const ref = XLSX.utils.encode_cell({ r: 4, c });
+            if (ws[ref]) ws[ref].s = { font: { name: 'Times New Roman', sz: 10.5, bold: true, color: { rgb: 'FFFFFF' } }, fill: { fgColor: { rgb: '1E3A8A' } }, alignment: { horizontal: 'center', vertical: 'center', wrapText: true }, border };
+        }
+        for (let i = 0; i < students.length; i++) {
+            const rIdx = 5 + i;
+            const fill = (i % 2 === 1) ? { fgColor: { rgb: 'F8FAFC' } } : { fgColor: { rgb: 'FFFFFF' } };
+            for (let c = 0; c <= 13; c++) {
+                const ref = XLSX.utils.encode_cell({ r: rIdx, c });
+                if (ws[ref]) ws[ref].s = { font: { name: 'Times New Roman', sz: 10.5, bold: c === 10 }, fill, alignment: { horizontal: (c === 2 || c === 13) ? 'left' : 'center', vertical: 'center' }, border };
+            }
+        }
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, 'BaoCao_DRL_PVCD');
+        const fname = `BaoCao_DRL_PVCD_${filterLop || 'ToanTruong'}.xlsx`;
+        XLSX.writeFile(wb, fname);
+        addLog('Xuất báo cáo Excel', `Xuất file ${fname} (${students.length} SV)`);
+        saveDB();
+        toast(`Đã xuất báo cáo Excel chuẩn Times New Roman (${fname})!`, 'success');
+    } else {
+        exportExcelCsv();
+    }
+}
 function exportExcelCsv() {
     let csv = '\uFEFFMSSV,Ho ten,Lop,Diem SV,Diem Lop,Xep loai,Gio PVCD (/24h),Trang thai\n';
     db.users.filter(u => u.role === 'Student').forEach(s => {
@@ -2659,18 +3299,233 @@ function exportExcelCsv() {
     a.click();
 }
 
+let adminTab = 'semester';
+
 function viewAdmin() {
+    const pendingMgrs = db.users.filter(u => u.role === 'ActivityManager' && u.approved === false).length;
     return `
     <div class="tdu-wave-banner"><div class="container-xl d-flex justify-content-between align-items-center flex-wrap gap-2">
-        <div><span class="badge bg-dark mb-1">QUẢN TRỊ VIÊN</span><h4 class="fw-bold mb-0">TRUNG TÂM QUẢN TRỊ HỆ THỐNG</h4></div>
-        <button class="btn btn-outline-danger btn-sm rounded-pill px-3" onclick="resetDB()"><i class="bi bi-arrow-counterclockwise me-1"></i>Khôi phục dữ liệu mẫu</button>
+        <div>
+            <span class="badge bg-dark mb-1">QUẢN TRỊ VIÊN HỆ THỐNG</span>
+            <h4 class="fw-bold mb-0">TRUNG TÂM QUẢN TRỊ &amp; CẤU HÌNH HỆ THỐNG</h4>
+            <div class="small text-muted">${db.semester.name} &bull; ${db.users.length} tài khoản &bull; ${db.logs.length} bản ghi nhật ký</div>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+            <button class="btn btn-outline-primary btn-sm rounded-pill px-3 bg-white" onclick="backupDbJson()"><i class="bi bi-download me-1"></i>Sao lưu CSDL (.json)</button>
+            <button class="btn btn-outline-danger btn-sm rounded-pill px-3 bg-white" onclick="resetDB()"><i class="bi bi-arrow-counterclockwise me-1"></i>Khôi phục dữ liệu mẫu</button>
+        </div>
     </div></div>
     <div class="container-xl py-4">
+        <!-- THANH TAB QUẢN TRỊ -->
+        <div class="d-flex flex-wrap gap-2 mb-4">
+            <button class="btn btn-sm rounded-pill px-4 fw-semibold ${adminTab==='semester'?'btn-tdu-primary':'btn-white border bg-white'}" onclick="adminTab='semester'; renderApp();"><i class="bi bi-calendar-check me-1"></i>Đợt Đánh Giá &amp; Học Kỳ</button>
+            <button class="btn btn-sm rounded-pill px-4 fw-semibold ${adminTab==='users'?'btn-tdu-primary':'btn-white border bg-white'}" onclick="adminTab='users'; renderApp();"><i class="bi bi-people-fill me-1"></i>Tài Khoản &amp; Phân Quyền ${pendingMgrs?`<span class="badge bg-danger ms-1">${pendingMgrs}</span>`:''}</button>
+            <button class="btn btn-sm rounded-pill px-4 fw-semibold ${adminTab==='ai'?'btn-tdu-primary':'btn-white border bg-white'}" onclick="adminTab='ai'; renderApp();"><i class="bi bi-robot me-1"></i>Kho Tri Thức AI (${db.aiDocs.length})</button>
+            <button class="btn btn-sm rounded-pill px-4 fw-semibold ${adminTab==='criteria'?'btn-tdu-primary':'btn-white border bg-white'}" onclick="adminTab='criteria'; renderApp();"><i class="bi bi-diagram-3-fill me-1"></i>Cây 5 Tiêu Chí (32 mục)</button>
+            <button class="btn btn-sm rounded-pill px-4 fw-semibold ${adminTab==='logs'?'btn-tdu-primary':'btn-white border bg-white'}" onclick="adminTab='logs'; renderApp();"><i class="bi bi-shield-check me-1"></i>Nhật Ký Hệ Thống (${db.logs.length})</button>
+        </div>
+
+        ${adminTab === 'semester' ? `
+        <div class="row g-4">
+            <div class="col-12 col-lg-6">
+                <div class="tdu-card p-4">
+                    <h6 class="fw-bold mb-3"><i class="bi bi-calendar-event text-primary me-2"></i>Cấu Hình Đợt Chấm Điểm Rèn Luyện</h6>
+                    <form onsubmit="saveSemesterConfig(event)">
+                        <div class="row g-2 mb-2">
+                            <div class="col-4"><label class="form-label small fw-semibold">Học kỳ:</label><input id="semTerm" class="form-control form-control-sm" value="${db.semester.term}" required /></div>
+                            <div class="col-8"><label class="form-label small fw-semibold">Năm học:</label><input id="semYear" class="form-control form-control-sm" value="${db.semester.year}" required /></div>
+                        </div>
+                        <div class="mb-3"><label class="form-label small fw-semibold">Hạn chót nộp phiếu &amp; minh chứng:</label><input id="semDeadline" class="form-control form-control-sm" value="${db.semester.deadline}" required /></div>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-tdu-primary btn-sm rounded-pill px-4 fw-bold"><i class="bi bi-save me-1"></i>Lưu Cấu Hình Học Kỳ</button>
+                            <button type="button" class="btn btn-sm ${db.semester.locked?'btn-tdu-success':'btn-danger'} rounded-pill px-3" onclick="toggleLockSemester()">${db.semester.locked?'Mở khóa sổ':'Khóa sổ học kỳ'}</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="col-12 col-lg-6">
+                <div class="tdu-card p-4 h-100">
+                    <h6 class="fw-bold mb-3"><i class="bi bi-bar-chart-fill text-success me-2"></i>Tổng Quan Toàn Hệ Thống</h6>
+                    <div class="row g-2 small">
+                        <div class="col-6"><div class="p-3 bg-light rounded-3 border">Sinh viên: <strong class="text-primary fs-5 d-block">${db.users.filter(u=>u.role==='Student').length}</strong></div></div>
+                        <div class="col-6"><div class="p-3 bg-light rounded-3 border">Chiến dịch PVCĐ: <strong class="text-success fs-5 d-block">${db.activities.length}</strong></div></div>
+                        <div class="col-6"><div class="p-3 bg-light rounded-3 border">Lượt TNV tham gia: <strong class="text-info fs-5 d-block">${db.participations.length}</strong></div></div>
+                        <div class="col-6"><div class="p-3 bg-light rounded-3 border">Trạng thái sổ: <strong class="${db.semester.locked?'text-danger':'text-success'} d-block mt-1">${db.semester.locked?'ĐÃ KHÓA SỔ':'ĐANG MỞ CỔNG'}</strong></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>` : ''}
+
+        ${adminTab === 'users' ? `
+        <div class="tdu-card overflow-hidden">
+            <div class="p-3 border-bottom d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <strong class="small"><i class="bi bi-person-gear text-primary me-1"></i>Danh Sách Tài Khoản Toàn Hệ Thống (${db.users.length})</strong>
+                <button class="btn btn-sm btn-tdu-primary rounded-pill px-3" onclick="openAdminAddUserModal()"><i class="bi bi-person-plus-fill me-1"></i>Tạo Tài Khoản Mới</button>
+            </div>
+            <div class="table-responsive"><table class="table tdu-table mb-0 small">
+                <thead><tr><th>Mã định danh</th><th>Họ và tên</th><th>Vai trò</th><th>Lớp / Đơn vị</th><th class="text-center">Duyệt quyền</th><th class="text-center">Trạng thái</th><th class="text-end">Thao tác</th></tr></thead>
+                <tbody>${db.users.map(u => {
+                    const roleLbl = u.role === 'ActivityManager' ? (u.subRole === 'BanChuNhiemCLB' ? 'Đoàn Thanh niên' : (u.subRole === 'BanCanSu' ? 'Ban Cán sự Lớp' : 'Cố vấn Học tập')) : u.role;
+                    return `<tr>
+                        <td class="fw-bold text-primary">${u.id}</td>
+                        <td class="fw-semibold">${u.name}</td>
+                        <td><span class="badge badge-tdu-blue">${roleLbl}</span></td>
+                        <td>${u.lop || u.clb || u.khoa || ''}</td>
+                        <td class="text-center">
+                            ${u.role === 'ActivityManager'
+                                ? (u.approved === false ? `<button class="btn btn-sm btn-tdu-success rounded-pill py-0 px-2" onclick="approveUserRole('${u.id}')">Duyệt quyền</button>` : '<span class="badge badge-tdu-success">Đã kích hoạt</span>')
+                                : '<span class="text-muted">—</span>'}
+                        </td>
+                        <td class="text-center"><span class="badge ${u.active?'badge-tdu-success':'badge-tdu-danger'}">${u.active?'Đang hoạt động':'Đã khóa'}</span></td>
+                        <td class="text-end">
+                            ${u.id !== 'admin' ? `<button class="btn btn-sm ${u.active?'btn-outline-danger':'btn-outline-success'} rounded-pill py-0 px-3" onclick="toggleUserActive('${u.id}')">${u.active?'Khóa':'Mở khóa'}</button>` : '<span class="text-muted small">Mặc định</span>'}
+                        </td>
+                    </tr>`;
+                }).join('')}</tbody>
+            </table></div>
+        </div>` : ''}
+
+        ${adminTab === 'ai' ? `
+        <div class="tdu-card p-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <div>
+                    <h6 class="fw-bold mb-0"><i class="bi bi-robot text-warning me-2"></i>Kho Tri Thức Quy Chế AI (Đồng bộ trực tiếp với Trợ lý Chatbot RAG)</h6>
+                    <div class="small text-muted">Mọi thay đổi tại đây sẽ cập nhật ngay câu trả lời của Trợ lý AI ở góc phải màn hình.</div>
+                </div>
+                <button class="btn btn-sm btn-tdu-primary rounded-pill px-3" onclick="openAiDocModal()"><i class="bi bi-plus-circle me-1"></i>Thêm Văn Bản Quy Chế</button>
+            </div>
+            ${db.aiDocs.map(d => `
+                <div class="p-3 border rounded-3 mb-2 ${d.active?'bg-white':'bg-light opacity-75'}">
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                        <div>
+                            <strong class="text-primary">${d.title}</strong>
+                            <span class="badge ${d.active?'badge-tdu-success':'bg-secondary'} ms-2">${d.active?'Đang kích hoạt':'Tạm ẩn'}</span>
+                        </div>
+                        <div class="d-flex gap-1">
+                            <button class="btn btn-sm btn-outline-primary rounded-pill py-0 px-2" onclick="openAiDocModal(${d.id})"><i class="bi bi-pencil"></i></button>
+                            <button class="btn btn-sm btn-outline-warning rounded-pill py-0 px-2" onclick="toggleAiDoc(${d.id})">${d.active?'Ẩn':'Bật'}</button>
+                            <button class="btn btn-sm btn-outline-danger rounded-pill py-0 px-2" onclick="deleteAiDoc(${d.id})"><i class="bi bi-trash"></i></button>
+                        </div>
+                    </div>
+                    <div class="small text-secondary mb-1">${d.content}</div>
+                    <div class="text-muted" style="font-size:.75rem;"><strong>Từ khóa nhận diện:</strong> <code>${d.keywords}</code></div>
+                </div>
+            `).join('')}
+        </div>` : ''}
+
+        ${adminTab === 'criteria' ? `
         <div class="tdu-card p-4">
             <h5 class="fw-bold mb-3">Cây 5 Nhóm Tiêu Chí ĐRL Chuẩn Bản Word Trường Đại Học Thành Đông (32 mục)</h5>
-            ${CRITERIA_GROUPS.map(g => `<div class="mb-3 border rounded-3 overflow-hidden"><div class="bg-light px-3 py-2 fw-bold small d-flex justify-content-between"><span>${g.title}</span><span class="badge badge-tdu-blue">Tối đa ${g.max}đ</span></div><div class="p-2 small">${g.items.map(it=>`<div class="py-1 border-bottom d-flex justify-content-between"><span><strong>[${it.code}]</strong> ${it.name}</span><span class="fw-bold text-primary ms-2">${it.quyDinh}đ</span></div>`).join('')}</div></div>`).join('')}
-        </div>
+            ${CRITERIA_GROUPS.map(g => `<div class="mb-3 border rounded-3 overflow-hidden"><div class="bg-light px-3 py-2 fw-bold small d-flex justify-content-between"><span>${g.title}</span><span class="badge badge-tdu-blue">Tối đa ${g.max}đ</span></div><div class="p-2 small">${g.items.map(it=>`<div class="py-1 border-bottom d-flex justify-content-between"><span><strong>[${it.code}]</strong> ${it.name} ${it.reqProof?'<span class="badge badge-tdu-warning ms-1">Minh chứng</span>':''}</span><span class="fw-bold text-primary ms-2">${it.quyDinh}đ</span></div>`).join('')}</div></div>`).join('')}
+        </div>` : ''}
+
+        ${adminTab === 'logs' ? `
+        <div class="tdu-card overflow-hidden">
+            <div class="p-3 border-bottom fw-bold small"><i class="bi bi-shield-lock-fill text-primary me-1"></i>Nhật Ký Hoạt Động &amp; Truy Vết Hệ Thống (System Audit Logs)</div>
+            <div class="table-responsive"><table class="table tdu-table mb-0 small">
+                <thead><tr><th>Thời gian</th><th>Tài khoản</th><th>Vai trò</th><th>Hành động</th><th>Chi tiết</th></tr></thead>
+                <tbody>${db.logs.map(l => `<tr><td class="text-muted text-nowrap">${l.time}</td><td class="fw-bold text-primary">${l.actor}</td><td><span class="badge badge-tdu-blue">${l.role}</span></td><td class="fw-semibold">${l.action}</td><td>${l.detail}</td></tr>`).join('')}</tbody>
+            </table></div>
+        </div>` : ''}
     </div>`;
+}
+
+function saveSemesterConfig(e) {
+    e.preventDefault();
+    db.semester.term = document.getElementById('semTerm').value.trim();
+    db.semester.year = document.getElementById('semYear').value.trim();
+    db.semester.deadline = document.getElementById('semDeadline').value.trim();
+    db.semester.name = `Học kỳ ${db.semester.term} - Năm học ${db.semester.year}`;
+    addLog('Cấu hình học kỳ', `Cập nhật ${db.semester.name} (Hạn: ${db.semester.deadline})`);
+    saveDB();
+    toast('Đã lưu cấu hình đợt đánh giá học kỳ!', 'success');
+    renderApp();
+}
+function toggleUserActive(uid) {
+    const u = db.users.find(x => x.id === uid);
+    if (!u) return;
+    u.active = !u.active;
+    addLog(u.active ? 'Mở khóa tài khoản' : 'Khóa tài khoản', `Tài khoản ${u.id} (${u.name})`);
+    saveDB(); toast(`Đã ${u.active?'mở khóa':'khóa'} tài khoản ${u.id}!`, 'warning'); renderApp();
+}
+function approveUserRole(uid) {
+    const u = db.users.find(x => x.id === uid);
+    if (!u) return;
+    u.approved = true;
+    addLog('Duyệt quyền Manager', `Kích hoạt quyền quản lý cho ${u.id} (${u.name})`);
+    saveDB(); toast(`Đã phê duyệt kích hoạt quyền cho ${u.name}!`, 'success'); renderApp();
+}
+function openAdminAddUserModal() {
+    showModal(`<div class="modal-header bg-primary text-white"><h6 class="modal-title fw-bold">Tạo Tài Khoản Người Dùng Mới</h6><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+    <form onsubmit="adminAddUserSubmit(event)"><div class="modal-body p-4">
+        <div class="row g-2 mb-2">
+            <div class="col-5"><label class="form-label small fw-semibold">Mã định danh *:</label><input id="auId" class="form-control form-control-sm" placeholder="VD: bcs02" required /></div>
+            <div class="col-7"><label class="form-label small fw-semibold">Họ và tên *:</label><input id="auName" class="form-control form-control-sm" placeholder="VD: Nguyễn Văn D" required /></div>
+        </div>
+        <div class="row g-2 mb-2">
+            <div class="col-6"><label class="form-label small fw-semibold">Vai trò:</label>
+                <select id="auRole" class="form-select form-select-sm">
+                    <option value="Student">Sinh viên (Student)</option>
+                    <option value="BanCanSu">Ban Cán sự Lớp</option>
+                    <option value="CoVanHocTap">Cố vấn Học tập</option>
+                    <option value="BanChuNhiemCLB">Đoàn Thanh niên</option>
+                    <option value="Approver">Phòng GDCT &amp; CTSV</option>
+                </select>
+            </div>
+            <div class="col-6"><label class="form-label small fw-semibold">Lớp / Đơn vị:</label><input id="auLop" class="form-control form-control-sm" value="K14-CNTT01" /></div>
+        </div>
+    </div><div class="modal-footer border-0"><button type="button" class="btn btn-sm btn-light rounded-pill" data-bs-dismiss="modal">Hủy</button><button type="submit" class="btn btn-sm btn-tdu-primary rounded-pill px-4 fw-bold">Tạo Tài Khoản</button></div></form>`);
+}
+function adminAddUserSubmit(e) {
+    e.preventDefault();
+    const id = document.getElementById('auId').value.trim();
+    const name = document.getElementById('auName').value.trim();
+    const r = document.getElementById('auRole').value;
+    const lop = document.getElementById('auLop').value.trim();
+    if (db.users.some(u => u.id === id)) return toast('Mã tài khoản đã tồn tại!', 'danger');
+    const isMgr = ['BanCanSu','CoVanHocTap','BanChuNhiemCLB'].includes(r);
+    db.users.push({
+        id, name, role: isMgr ? 'ActivityManager' : r, subRole: isMgr ? r : undefined,
+        lop, khoa: 'Trường ĐH Thành Đông', dob: '01/01/2005', gender: 'Nam', nganh: 'Công nghệ Thông tin', khoaHoc: 'Khóa 14 (2023 - 2027)', queQuan: 'Hải Dương',
+        email: `${id}@thanhdong.edu.vn`, phone: '', active: true, approved: !isMgr
+    });
+    if (r === 'Student') db.sheets[id] = { ...createDefaultScores(), status: 'Nhap', bonus: 0, returnReason: '' };
+    addLog('Tạo tài khoản', `Tạo tài khoản ${id} (${name} - ${r})`);
+    saveDB(); hideModal(); toast(`Đã tạo tài khoản ${id}!`, 'success'); renderApp();
+}
+function openAiDocModal(docId = null) {
+    const d = docId ? db.aiDocs.find(x => x.id === docId) : null;
+    showModal(`<div class="modal-header bg-warning text-dark"><h6 class="modal-title fw-bold">${d?'Chỉnh Sửa':'Thêm'} Văn Bản Quy Chế Cho Trợ Lý AI</h6><button class="btn-close" data-bs-dismiss="modal"></button></div>
+    <form onsubmit="saveAiDocSubmit(event, ${docId || 'null'})"><div class="modal-body p-4">
+        <div class="mb-2"><label class="form-label small fw-semibold">Tiêu đề quy định *:</label><input id="aiDocTitle" class="form-control form-control-sm" value="${d?d.title.replace(/"/g,'&quot;'):''}" required /></div>
+        <div class="mb-2"><label class="form-label small fw-semibold">Từ khóa nhận diện (cách nhau dấu phẩy) *:</label><input id="aiDocKw" class="form-control form-control-sm" value="${d?d.keywords:''}" placeholder="VD: học bổng,kỷ luật,hiến máu" required /></div>
+        <div class="mb-2"><label class="form-label small fw-semibold">Nội dung quy chế chi tiết *:</label><textarea id="aiDocBody" class="form-control form-control-sm" rows="4" required>${d?d.content:''}</textarea></div>
+    </div><div class="modal-footer border-0"><button type="button" class="btn btn-sm btn-light rounded-pill" data-bs-dismiss="modal">Hủy</button><button type="submit" class="btn btn-sm btn-warning rounded-pill px-4 fw-bold">Lưu Tri Thức AI</button></div></form>`);
+}
+function saveAiDocSubmit(e, docId) {
+    e.preventDefault();
+    const title = document.getElementById('aiDocTitle').value.trim();
+    const keywords = document.getElementById('aiDocKw').value.trim();
+    const content = document.getElementById('aiDocBody').value.trim();
+    if (docId) {
+        const d = db.aiDocs.find(x => x.id === docId);
+        if (d) { d.title = title; d.keywords = keywords; d.content = content; }
+    } else {
+        db.aiDocs.unshift({ id: Date.now(), title, keywords, content, active: true });
+    }
+    addLog('Cập nhật tri thức AI', `Lưu quy chế "${title}"`);
+    saveDB(); hideModal(); toast('Đã đồng bộ tri thức mới cho Trợ lý AI!', 'success'); renderApp();
+}
+function toggleAiDoc(id) { const d = db.aiDocs.find(x=>x.id===id); if(d) d.active = !d.active; saveDB(); renderApp(); }
+function deleteAiDoc(id) { if(!confirm('Xóa văn bản quy chế này?')) return; db.aiDocs = db.aiDocs.filter(x=>x.id!==id); saveDB(); renderApp(); }
+function backupDbJson() {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }));
+    a.download = `Backup_TDU_DRL_PVCD_${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    addLog('Sao lưu CSDL', 'Xuất tệp sao lưu dữ liệu JSON');
+    saveDB();
+    toast('Đã tải tệp sao lưu CSDL (.json)!', 'success');
 }
 
 // ============================================================================
@@ -2978,15 +3833,13 @@ function sendChat() {
     box.innerHTML += `<div class="tdu-msg tdu-msg-user">${q}</div>`;
     inp.value = '';
     const ql = q.toLowerCase();
-    let ans = 'Theo Quy chế Trường Đại học Thành Đông, hệ thống hỗ trợ chấm 5 nhóm tiêu chí ĐRL (100đ), tích lũy 24 giờ PVCĐ/kỳ và quy trình duyệt 3 cấp. Bạn có thể hỏi cụ thể hơn về từng mục!';
-    if (ql.includes('24') || ql.includes('pvcd') || ql.includes('cộng đồng') || ql.includes('giờ'))
-        ans = '<strong>Định mức Giờ Phục vụ Cộng đồng (PVCĐ):</strong> Mỗi sinh viên Trường Đại học Thành Đông cần tích lũy tối thiểu <strong>24 giờ / 1 học kỳ</strong> thông qua các hoạt động tình nguyện trong trường (hiến máu, Chủ nhật xanh...) hoặc nộp minh chứng hoạt động ngoài trường.';
-    else if (ql.includes('tiêu chí') || ql.includes('thang điểm') || ql.includes('5 nhóm'))
-        ans = '<strong>5 Nhóm tiêu chí ĐRL (Tổng 100đ):</strong><br/>1. Ý thức học tập (tối đa 20đ)<br/>2. Chấp hành nội quy, quy chế (tối đa 25đ)<br/>3. Hoạt động chính trị - xã hội, phong trào (tối đa 20đ)<br/>4. Phẩm chất công dân &amp; cộng đồng (tối đa 25đ)<br/>5. Công tác lớp, Đoàn - Hội (tối đa 10đ).';
-    else if (ql.includes('duyệt') || ql.includes('3 cấp'))
-        ans = '<strong>Quy trình duyệt 3 cấp:</strong> (1) Sinh viên tự chấm &amp; nộp minh chứng AI → (2) Ban Cán sự Lớp duyệt → (3) Cố vấn Học tập thông qua → (4) Phòng GDCT &amp; CTSV chốt điểm chính thức.';
-    else if (ql.includes('pdf') || ql.includes('in') || ql.includes('word'))
-        ans = 'Bạn bấm nút <strong>"Xuất PDF Giống Bản Word"</strong> trên Dashboard hoặc trang Phiếu ĐRL, rồi chọn đích lưu là <strong>"Save as PDF / Lưu dưới dạng PDF"</strong> — biểu mẫu sẽ ra đúng chuẩn 3 trang bản Word ĐH Thành Đông (có đủ 4 chữ ký)!';
+    // Truy xuất trực tiếp từ Kho Tri thức Quy chế AI (db.aiDocs) mà Admin cấu hình
+    const activeDocs = (db.aiDocs || []).filter(d => d.active);
+    let matched = activeDocs.find(d => (d.keywords || '').split(',').some(kw => kw.trim() && ql.includes(kw.trim().toLowerCase())));
+    if (!matched) matched = activeDocs.find(d => ql.includes(d.title.toLowerCase().slice(0, 12)));
+    const ans = matched
+        ? `<strong>${matched.title}:</strong><br/>${matched.content}`
+        : `Theo Quy chế Trường Đại học Thành Đông, hiện hệ thống có <strong>${activeDocs.length}</strong> nhóm quy định đã đồng bộ (Định mức 24h PVCĐ/kỳ, Thang 5 nhóm tiêu chí 100đ, Quy trình duyệt 3 cấp, Xuất PDF/Excel). Bạn hãy hỏi rõ từ khóa để mình tra cứu chính xác nhé!`;
     box.innerHTML += `<div class="tdu-msg tdu-msg-bot">${ans}</div>`;
     box.scrollTop = box.scrollHeight;
 }
