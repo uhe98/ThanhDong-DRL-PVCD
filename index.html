@@ -330,6 +330,17 @@
         .tdu-event-dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
         .tdu-event-dot { width: 8px; height: 8px; border-radius: 50%; background: #CBD5E1; border: none; padding: 0; cursor: pointer; transition: all .2s; }
         .tdu-event-dot.active { background: #2B7DE9; transform: scale(1.15); }
+        /* Thẻ Hoạt động PVCĐ Sinh viên gọn gàng 3 cột */
+        .pvcd-cover { position: relative; height: 150px; overflow: hidden; background: linear-gradient(135deg, #DBEAFE, #E2E8F0); }
+        .pvcd-cover img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block; }
+        .pvcd-title-2 {
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+            overflow: hidden; min-height: 2.7em; line-height: 1.35;
+        }
+        .pvcd-desc-2 {
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+            overflow: hidden; min-height: 2.9em; line-height: 1.45;
+        }
     </style>
 </head>
 <body>
@@ -834,12 +845,15 @@ function renderHeader() {
             </a>
         </li>` : '';
 
-    nav.innerHTML = links.map(l => l.btn
+    const mainLinks = links.filter(l => !l.isLogout);
+    const logoutLinks = links.filter(l => l.isLogout);
+
+    nav.innerHTML = mainLinks.map(l => l.btn
         ? `<li class="nav-item ms-lg-2"><a class="btn btn-tdu-primary btn-sm px-4 rounded-pill" onclick="navigate('${l.id}')">${l.text}</a></li>`
-        : (l.isLogout
-            ? `<li class="nav-item ms-lg-1"><a class="nav-link tdu-nav-link text-danger" onclick="logout()"><i class="bi bi-box-arrow-right me-1"></i>${l.text}</a></li>`
-            : `<li class="nav-item"><a class="nav-link tdu-nav-link ${currentPage === l.id ? 'active' : ''}" onclick="navigate('${l.id}')">${l.text}</a></li>`)
-    ).join('') + userChip;
+        : `<li class="nav-item"><a class="nav-link tdu-nav-link ${currentPage === l.id ? 'active' : ''}" onclick="navigate('${l.id}')">${l.text}</a></li>`
+    ).join('') + userChip + logoutLinks.map(l =>
+        `<li class="nav-item ms-lg-2"><a class="nav-link tdu-nav-link text-danger" onclick="logout()"><i class="bi bi-box-arrow-right me-1"></i>${l.text}</a></li>`
+    ).join('');
 
     // Thanh điều hướng đáy màn hình trên Điện thoại cho TẤT CẢ các vai trò
     let mobItems = [];
@@ -1481,7 +1495,9 @@ function viewStudentDashboard() {
                     <div class="ems-card h-100 d-flex flex-column">
                         <div class="d-flex justify-content-between align-items-center mb-2">
                             <div class="ems-card-title mb-0">Hoạt động PVCĐ</div>
-                            <span class="badge bg-light text-secondary border fw-normal px-2 py-1">HK ${db.semester.term} (${db.semester.year})</span>
+                            <button class="btn btn-sm btn-outline-danger rounded-pill py-0 px-2 fw-semibold" style="font-size:.74rem;" onclick="exportStudentSemesterPvcdPdf('${sv.id}')" title="Xuất PDF tổng hợp hoạt động PVCĐ nộp cuối kỳ">
+                                <i class="bi bi-file-earmark-pdf-fill me-1"></i>PDF cuối kỳ
+                            </button>
                         </div>
                         <div class="flex-grow-1" style="max-height: 165px; overflow-y: auto;">
                             ${myParts.length ? myParts.map(p => {
@@ -1775,10 +1791,199 @@ function getCampTheme(act) {
     return { bg: 'linear-gradient(90deg,#4F46E5,#818CF8)', icon: 'bi-flag-fill text-primary', tag: 'Phong trào Đoàn' };
 }
 
+let pvcdFilter = 'all';
+let pvcdTopic = '';
+let pvcdSearch = '';
+let pvcdViewMode = 'grid';
+let pvcdVisibleCount = 6;
+
+function getFilteredSortedPvcdActivities(svId) {
+    const kw = (pvcdSearch || '').toLowerCase().trim();
+    const list = db.activities.filter(a => {
+        const reg = db.participations.find(p => p.actId === a.id && p.svId === svId);
+        if (pvcdFilter === 'open' && reg) return false;
+        if (pvcdFilter === 'registered' && !(reg && reg.status !== 'HoanThanh')) return false;
+        if (pvcdFilter === 'done' && !(reg && reg.status === 'HoanThanh')) return false;
+        if (pvcdTopic && getCampTheme(a).tag !== pvcdTopic) return false;
+        if (kw && !((a.title || '') + ' ' + (a.place || '') + ' ' + (a.desc || '')).toLowerCase().includes(kw)) return false;
+        return true;
+    });
+    const getPriority = a => {
+        const reg = db.participations.find(p => p.actId === a.id && p.svId === svId);
+        if (!reg) return 1;
+        if (reg.status !== 'HoanThanh') return 2;
+        return 3;
+    };
+    return list.sort((a, b) => getPriority(a) - getPriority(b));
+}
+
+function renderPvcdListHtml(sv) {
+    const allFiltered = getFilteredSortedPvcdActivities(sv.id);
+    const total = allFiltered.length;
+    const shown = allFiltered.slice(0, pvcdVisibleCount);
+    const remaining = total - shown.length;
+
+    if (!total) {
+        return `<div class="tdu-card p-5 text-center text-muted small">
+            <i class="bi bi-inbox fs-2 d-block mb-2 opacity-50"></i>
+            Không tìm thấy hoạt động nào khớp bộ lọc hoặc từ khóa tìm kiếm.
+        </div>`;
+    }
+
+    let bodyHtml = '';
+    if (pvcdViewMode === 'list') {
+        bodyHtml = `
+        <div class="tdu-card overflow-hidden">
+            <div class="table-responsive">
+                <table class="table tdu-table mb-0 small">
+                    <thead>
+                        <tr>
+                            <th>Tên hoạt động &amp; chủ đề</th>
+                            <th>Ngày giờ</th>
+                            <th>Địa điểm</th>
+                            <th class="text-center">Giờ / Điểm</th>
+                            <th class="text-center">Trạng thái</th>
+                            <th class="text-end">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${shown.map(a => {
+                            const reg = db.participations.find(p => p.actId === a.id && p.svId === sv.id);
+                            const th = getCampTheme(a);
+                            const regCount = db.participations.filter(p => p.actId === a.id).length;
+                            const statusBadge = reg
+                                ? (reg.status === 'HoanThanh'
+                                    ? `<span class="badge badge-tdu-success">Đã hoàn thành</span>`
+                                    : `<span class="badge badge-tdu-warning">Đã đăng ký</span>`)
+                                : `<span class="badge badge-tdu-blue">Chưa đăng ký</span>`;
+                            const actionBtns = reg
+                                ? (reg.status === 'HoanThanh'
+                                    ? `<button class="btn btn-sm btn-outline-danger rounded-pill px-2 fw-semibold" onclick="exportPvcdPdf(${a.id}, '${sv.id}')"><i class="bi bi-file-earmark-pdf-fill me-1"></i>PDF BM 02</button>`
+                                    : `<button class="btn btn-sm btn-outline-danger rounded-pill px-2 me-1 fw-semibold" onclick="toggleReg(${a.id})">Hủy</button><button class="btn btn-sm btn-outline-secondary rounded-pill px-2" onclick="exportPvcdPdf(${a.id}, '${sv.id}')" title="PDF BM 02"><i class="bi bi-file-earmark-pdf"></i></button>`)
+                                : `<button class="btn btn-sm btn-tdu-primary rounded-pill px-3 fw-semibold" onclick="openPublicRegForm(${a.id})">Đăng ký</button>`;
+                            return `<tr>
+                                <td>
+                                    <div class="fw-bold text-dark">${a.title}</div>
+                                    <div class="text-muted" style="font-size:.74rem;"><i class="bi ${th.icon} me-1"></i>${th.tag} &bull; ${regCount} TNV</div>
+                                </td>
+                                <td class="text-nowrap">${a.date}</td>
+                                <td>${a.place}</td>
+                                <td class="text-center text-nowrap">
+                                    <span class="badge badge-tdu-success">+${a.hours}h</span>
+                                    <span class="badge badge-tdu-warning ms-1">+${a.drl}đ</span>
+                                </td>
+                                <td class="text-center text-nowrap">${statusBadge}</td>
+                                <td class="text-end text-nowrap">${actionBtns}</td>
+                            </tr>`;
+                        }).join('')}
+                    </tbody>
+                </table>
+            </div>
+        </div>`;
+    } else {
+        bodyHtml = `
+        <div class="row g-3">
+            ${shown.map(a => {
+                const reg = db.participations.find(p => p.actId === a.id && p.svId === sv.id);
+                const th = getCampTheme(a);
+                const imgSrc = getCampImage(a);
+                const regCount = db.participations.filter(p => p.actId === a.id).length;
+                return `
+                <div class="col-12 col-md-6 col-xl-4">
+                    <div class="tdu-camp-card">
+                        <div class="pvcd-cover">
+                            <img src="${imgSrc}" alt="${a.title}" onerror="this.style.display='none'" />
+                            <span class="position-absolute top-0 start-0 m-2 badge bg-dark bg-opacity-75 text-white"><i class="bi ${th.icon} me-1"></i>${th.tag}</span>
+                            <div class="position-absolute top-0 end-0 m-2 d-flex gap-1">
+                                <span class="badge bg-success shadow-sm">+${a.hours}h</span>
+                                <span class="badge bg-warning text-dark shadow-sm">+${a.drl}đ</span>
+                            </div>
+                        </div>
+                        <div class="p-3 d-flex flex-column flex-grow-1">
+                            <h6 class="fw-bold text-dark mb-1 pvcd-title-2" title="${a.title}">${a.title}</h6>
+                            <p class="small text-secondary mb-3 pvcd-desc-2">${a.desc || ''}</p>
+                            <div class="small text-muted bg-light p-2 rounded-3 mb-3 border mt-auto">
+                                <div class="text-truncate mb-1"><i class="bi bi-calendar-event text-primary me-1"></i>${a.date}</div>
+                                <div class="text-truncate mb-1"><i class="bi bi-geo-alt-fill text-danger me-1"></i>${a.place}</div>
+                                <div class="text-truncate"><i class="bi bi-people-fill text-success me-1"></i><strong>${regCount}</strong> TNV đã đăng ký</div>
+                            </div>
+                            ${reg ? (reg.status === 'HoanThanh'
+                                ? `<div class="d-flex gap-2 align-items-center"><span class="badge bg-success py-2 rounded-3 flex-grow-1 d-flex align-items-center justify-content-center" style="min-height:36px;"><i class="bi bi-check-circle-fill me-1"></i>Đã cộng +${reg.hours}h</span><button class="btn btn-sm btn-outline-danger rounded-3 px-3 fw-semibold text-nowrap" style="min-height:36px;" onclick="exportPvcdPdf(${a.id}, '${sv.id}')"><i class="bi bi-file-earmark-pdf-fill me-1"></i>PDF BM 02</button></div>`
+                                : `<div class="d-flex gap-2 align-items-center"><button class="btn btn-sm btn-outline-danger rounded-3 flex-grow-1 fw-semibold" style="min-height:36px;" onclick="toggleReg(${a.id})"><i class="bi bi-x-circle me-1"></i>Hủy đăng ký</button><button class="btn btn-sm btn-outline-secondary rounded-3 px-3 fw-semibold text-nowrap" style="min-height:36px;" onclick="exportPvcdPdf(${a.id}, '${sv.id}')"><i class="bi bi-file-earmark-pdf me-1"></i>PDF BM 02</button></div>`)
+                                : `<button class="btn btn-tdu-primary rounded-3 w-100 fw-semibold" style="min-height:36px;" onclick="openPublicRegForm(${a.id})"><i class="bi bi-pencil-square me-1"></i>Đăng ký tham gia</button>`}
+                        </div>
+                    </div>
+                </div>`;
+            }).join('')}
+        </div>`;
+    }
+
+    const pagerHtml = remaining > 0
+        ? `<div class="text-center mt-4"><button type="button" class="btn btn-outline-primary rounded-pill px-4 fw-semibold" onclick="pvcdLoadMore()"><i class="bi bi-chevron-down me-1"></i>Xem thêm (+${remaining} hoạt động)</button></div>`
+        : (total > 6
+            ? `<div class="text-center mt-4"><button type="button" class="btn btn-sm btn-light border rounded-pill px-4 fw-semibold" onclick="pvcdCollapse()"><i class="bi bi-chevron-up me-1"></i>Thu gọn</button></div>`
+            : '');
+
+    return bodyHtml + pagerHtml;
+}
+
+function updatePvcdListOnly() {
+    if (!currentUser) return;
+    const allFiltered = getFilteredSortedPvcdActivities(currentUser.id);
+    const shownCount = Math.min(allFiltered.length, pvcdVisibleCount);
+    const box = document.getElementById('pvcdListContainer');
+    const lbl = document.getElementById('pvcdCountLabel');
+    if (box) box.innerHTML = renderPvcdListHtml(currentUser);
+    if (lbl) lbl.innerHTML = `Hiển thị <strong class="text-primary">${shownCount} / ${allFiltered.length}</strong> hoạt động`;
+}
+
+function setPvcdFilter(f) {
+    pvcdFilter = f;
+    pvcdVisibleCount = 6;
+    renderApp();
+}
+
+function setPvcdTopic(t) {
+    pvcdTopic = t || '';
+    pvcdVisibleCount = 6;
+    updatePvcdListOnly();
+}
+
+function setPvcdViewMode(mode) {
+    pvcdViewMode = mode;
+    renderApp();
+}
+
+function onPvcdSearch(val) {
+    pvcdSearch = val || '';
+    pvcdVisibleCount = 6;
+    updatePvcdListOnly();
+}
+
+function pvcdLoadMore() {
+    pvcdVisibleCount += 6;
+    updatePvcdListOnly();
+}
+
+function pvcdCollapse() {
+    pvcdVisibleCount = 6;
+    updatePvcdListOnly();
+}
+
 function viewStudentPvcd() {
     const sv = currentUser;
     const hours = getStudentPvcdHours(sv.id);
     const pct = Math.min(100, Math.round((hours / 24) * 100));
+    const allFiltered = getFilteredSortedPvcdActivities(sv.id);
+    const shownCount = Math.min(allFiltered.length, pvcdVisibleCount);
+
+    const filterBtns = [
+        { id: 'all', label: 'Tất cả' },
+        { id: 'open', label: 'Chưa đăng ký' },
+        { id: 'registered', label: 'Đã đăng ký' },
+        { id: 'done', label: 'Đã hoàn thành' }
+    ];
+
     return `
     <div class="tdu-wave-banner">
         <div class="container-xl">
@@ -1790,8 +1995,8 @@ function viewStudentPvcd() {
                         <button class="btn btn-sm btn-tdu-primary rounded-pill px-3" onclick="openExternalPvcdModal()">
                             <i class="bi bi-cloud-arrow-up-fill me-1"></i>Nộp minh chứng ngoài trường
                         </button>
-                        <button class="btn btn-sm btn-danger rounded-pill px-3 fw-semibold" onclick="exportPvcdPdf(null, '${sv.id}')">
-                            <i class="bi bi-file-earmark-pdf-fill me-1"></i>Xuất PDF PVCĐ (BM 02)
+                        <button class="btn btn-sm btn-danger rounded-pill px-3 fw-semibold" onclick="exportStudentSemesterPvcdPdf('${sv.id}')">
+                            <i class="bi bi-file-earmark-pdf-fill me-1"></i>Xuất PDF Tổng Hợp Cuối Kỳ
                         </button>
                     </div>
                 </div>
@@ -1806,40 +2011,36 @@ function viewStudentPvcd() {
         </div>
     </div>
     <div class="container-xl py-4">
-        <div class="row g-3">
-            ${db.activities.map(a => {
-                const reg = db.participations.find(p => p.actId === a.id && p.svId === sv.id);
-                const th = getCampTheme(a);
-                const imgSrc = getCampImage(a);
-                const regCount = db.participations.filter(p => p.actId === a.id).length;
-                return `
-                <div class="col-12 col-md-6 col-lg-6">
-                    <div class="tdu-camp-card">
-                        <div class="position-relative" style="height: 190px; overflow: hidden; background: #E2E8F0;">
-                            <img src="${imgSrc}" alt="${a.title}" onerror="handleImgFallback(this,'camp')" class="w-100 h-100" style="object-fit: cover;" />
-                            <span class="position-absolute top-0 start-0 m-2 badge bg-dark bg-opacity-75 text-white"><i class="bi ${th.icon} me-1"></i>${th.tag}</span>
-                            <div class="position-absolute top-0 end-0 m-2 d-flex gap-1">
-                                <span class="badge bg-success shadow-sm">+${a.hours}h PVCĐ</span>
-                                <span class="badge bg-warning text-dark shadow-sm">+${a.drl}đ</span>
-                            </div>
-                        </div>
-                        <div class="p-3 d-flex flex-column flex-grow-1">
-                            <h6 class="fw-bold text-dark mb-1" style="line-height:1.35;">${a.title}</h6>
-                            <p class="small text-secondary mb-3 flex-grow-1" style="line-height:1.55;">${a.desc}</p>
-                            <div class="small text-muted bg-light p-2 rounded-3 mb-3 border">
-                                <div class="mb-1"><i class="bi bi-calendar-event text-primary me-1"></i>${a.date}</div>
-                                <div class="mb-1"><i class="bi bi-geo-alt-fill text-danger me-1"></i>${a.place}</div>
-                                <div><i class="bi bi-people-fill text-success me-1"></i>Đã có <strong>${regCount}</strong> TNV đăng ký ${a.clubs ? `&bull; <strong>${a.clubs}</strong>` : ''}</div>
-                            </div>
-                            ${reg ? (reg.status === 'HoanThanh'
-                                ? `<div class="d-flex gap-2"><span class="badge bg-success py-2 rounded-3 flex-grow-1 d-flex align-items-center justify-content-center"><i class="bi bi-check-circle-fill me-1"></i>Đã cộng +${reg.hours}h (${reg.club||'CLB'})</span><button class="btn btn-sm btn-outline-danger rounded-3 px-3" onclick="exportPvcdPdf(${a.id}, '${sv.id}')" title="Xuất PDF BM 02"><i class="bi bi-file-earmark-pdf-fill"></i></button></div>`
-                                : `<div class="d-flex gap-2"><button class="btn btn-sm btn-outline-danger rounded-3 flex-grow-1 fw-semibold py-2" onclick="toggleReg(${a.id})"><i class="bi bi-x-circle me-1"></i>Hủy đăng ký</button><button class="btn btn-sm btn-outline-secondary rounded-3 px-3" onclick="exportPvcdPdf(${a.id}, '${sv.id}')" title="Xuất PDF BM 02"><i class="bi bi-file-earmark-pdf"></i></button></div>`)
-                                : `<button class="btn btn-tdu-primary rounded-3 w-100 fw-semibold py-2" onclick="openPublicRegForm(${a.id})"><i class="bi bi-pencil-square me-1"></i>Điền Form Đăng Ký TNV</button>`}
-                        </div>
+        <!-- THANH CÔNG CỤ LỌC, TÌM KIẾM & CHUYỂN CHẾ ĐỘ XEM -->
+        <div class="tdu-card p-3 mb-3">
+            <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-2">
+                <div class="d-flex flex-wrap gap-2">
+                    ${filterBtns.map(b => `
+                        <button type="button" class="btn btn-sm rounded-pill px-3 fw-semibold ${pvcdFilter === b.id ? 'btn-tdu-primary' : 'btn-light border'}" onclick="setPvcdFilter('${b.id}')">
+                            ${b.label}
+                        </button>
+                    `).join('')}
+                </div>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <div class="input-group input-group-sm" style="width: 210px; max-width: 100%;">
+                        <span class="input-group-text bg-white border-end-0 rounded-start-pill text-muted"><i class="bi bi-search"></i></span>
+                        <input id="pvcdSearchInput" type="text" class="form-control border-start-0 rounded-end-pill" placeholder="Tìm hoạt động, địa điểm..." value="${pvcdSearch.replace(/"/g, '&quot;')}" oninput="onPvcdSearch(this.value)" />
                     </div>
-                </div>`;
-            }).join('')}
+                    <select class="form-select form-select-sm rounded-pill" style="width: 165px;" onchange="setPvcdTopic(this.value)">
+                        <option value="">-- Tất cả chủ đề --</option>
+                        ${['Hiến máu nhân đạo', 'Thiện nguyện', 'Môi trường xanh', 'Tiếp sức SV', 'Phong trào Đoàn'].map(t => `<option value="${t}" ${pvcdTopic===t?'selected':''}>${t}</option>`).join('')}
+                    </select>
+                    <div class="btn-group btn-group-sm" role="group" aria-label="Chế độ xem">
+                        <button type="button" class="btn ${pvcdViewMode === 'grid' ? 'btn-primary' : 'btn-outline-secondary'}" onclick="setPvcdViewMode('grid')" title="Xem dạng lưới"><i class="bi bi-grid-3x3-gap-fill"></i></button>
+                        <button type="button" class="btn ${pvcdViewMode === 'list' ? 'btn-primary' : 'btn-outline-secondary'}" onclick="setPvcdViewMode('list')" title="Xem dạng danh sách"><i class="bi bi-list-ul"></i></button>
+                    </div>
+                    <span id="pvcdCountLabel" class="small text-muted fw-semibold text-nowrap">Hiển thị <strong class="text-primary">${shownCount} / ${allFiltered.length}</strong> hoạt động</span>
+                </div>
+            </div>
         </div>
+
+        <!-- VÙNG HIỂN THỊ DANH SÁCH (LƯỚI / BẢNG + XEM THÊM / THU GỌN) -->
+        <div id="pvcdListContainer">${renderPvcdListHtml(sv)}</div>
     </div>`;
 }
 
@@ -4231,6 +4432,152 @@ function exportPvcdPdf(actId = null, svId = null) {
     const fileName = `BM02_XacNhan_PVCD_${suffix}.pdf`;
     pdfMake.createPdf(docDef).download(fileName);
     toast(`Đã xuất và tải về tệp ${fileName}!`, 'success');
+}
+
+// ============================================================================
+// 8C. XUẤT FILE PDF TỔNG HỢP HOẠT ĐỘNG PVCĐ 1 HỌC KỲ ĐỂ SINH VIÊN NỘP CUỐI KỲ
+// ============================================================================
+function exportStudentSemesterPvcdPdf(svId) {
+    if (typeof pdfMake === 'undefined') {
+        toast('Chưa tải được thư viện pdfMake (cần kết nối mạng)!', 'danger');
+        return;
+    }
+    const sv = db.users.find(u => u.id === svId) || currentUser || {};
+    const myParts = db.participations.filter(p => p.svId === sv.id);
+    const doneParts = myParts.filter(p => p.status === 'HoanThanh');
+    const totalConfirmedHours = doneParts.reduce((s, p) => s + Number(p.hours || 0), 0);
+    const totalAllHours = myParts.reduce((s, p) => s + Number(p.hours || 0), 0);
+    const isPassed = totalConfirmedHours >= 24;
+    const now = new Date();
+
+    const tableBody = [
+        [
+            { text: 'TT', bold: true, alignment: 'center', fillColor: '#F1F5F9' },
+            { text: 'Tên hoạt động / Chương trình đã tham gia', bold: true, alignment: 'center', fillColor: '#F1F5F9' },
+            { text: 'Thời gian', bold: true, alignment: 'center', fillColor: '#F1F5F9' },
+            { text: 'Địa điểm', bold: true, alignment: 'center', fillColor: '#F1F5F9' },
+            { text: 'CLB / Đơn vị', bold: true, alignment: 'center', fillColor: '#F1F5F9' },
+            { text: 'Số giờ', bold: true, alignment: 'center', fillColor: '#F1F5F9' },
+            { text: 'Trạng thái', bold: true, alignment: 'center', fillColor: '#F1F5F9' }
+        ]
+    ];
+
+    if (myParts.length) {
+        myParts.forEach((p, idx) => {
+            const act = db.activities.find(a => a.id === p.actId);
+            tableBody.push([
+                { text: String(idx + 1), alignment: 'center' },
+                { text: act ? act.title : 'Hoạt động Phục vụ Cộng đồng' },
+                { text: act?.date || '', alignment: 'center' },
+                { text: act?.place || 'Trường ĐH Thành Đông' },
+                { text: p.club || sv.club || 'Sinh viên', alignment: 'center' },
+                { text: `${p.hours} giờ`, alignment: 'center', bold: true },
+                { text: p.status === 'HoanThanh' ? 'Đã xác nhận' : 'Chờ xác nhận', alignment: 'center', italics: p.status !== 'HoanThanh' }
+            ]);
+        });
+    } else {
+        tableBody.push([
+            { text: 'Chưa có hoạt động Phục vụ Cộng đồng nào được ghi nhận trong học kỳ này.', colSpan: 7, alignment: 'center', italics: true, margin: [0, 8, 0, 8] },
+            {}, {}, {}, {}, {}, {}
+        ]);
+    }
+
+    tableBody.push([
+        { text: 'TỔNG CỘNG GIỜ PHỤC VỤ CỘNG ĐỒNG ĐÃ XÁC NHẬN', bold: true, colSpan: 5, alignment: 'right', fillColor: '#EFF6FF' },
+        {}, {}, {}, {},
+        { text: `${totalConfirmedHours} giờ`, bold: true, alignment: 'center', fillColor: '#EFF6FF' },
+        { text: isPassed ? 'ĐẠT (≥24h)' : `Thiếu ${24 - totalConfirmedHours}h`, bold: true, alignment: 'center', fillColor: '#EFF6FF' }
+    ]);
+
+    const pdfFont = (pdfMake.fonts && pdfMake.fonts.TimesNewRoman) ? 'TimesNewRoman' : 'Roboto';
+    const docDef = {
+        pageSize: 'A4',
+        pageMargins: [32, 28, 30, 30],
+        defaultStyle: { font: pdfFont, fontSize: 10, lineHeight: 1.3 },
+        content: [
+            {
+                columns: [
+                    {
+                        width: '46%',
+                        text: [
+                            { text: 'TRƯỜNG ĐẠI HỌC THÀNH ĐÔNG\n', bold: true, fontSize: 10.5 },
+                            { text: 'PHÒNG GDCT & CÔNG TÁC SINH VIÊN', bold: true, fontSize: 10, decoration: 'underline' }
+                        ],
+                        alignment: 'center'
+                    },
+                    {
+                        width: '54%',
+                        text: [
+                            { text: 'CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\n', bold: true, fontSize: 10.5 },
+                            { text: 'Độc lập – Tự do – Hạnh phúc', bold: true, fontSize: 10.5, decoration: 'underline' }
+                        ],
+                        alignment: 'center'
+                    }
+                ],
+                margin: [0, 0, 0, 14]
+            },
+            { text: 'BẢNG TỔNG HỢP HOẠT ĐỘNG PHỤC VỤ CỘNG ĐỒNG', alignment: 'center', fontSize: 13.5, bold: true },
+            { text: `${(db.semester.name || '').toUpperCase()} — ĐỊNH MỨC: 24 GIỜ / HỌC KỲ`, alignment: 'center', fontSize: 10.5, bold: true, margin: [0, 2, 0, 12] },
+            {
+                columns: [
+                    {
+                        width: '52%',
+                        text: [
+                            { text: 'Họ và tên sinh viên: ', bold: true }, `${sv.name || ''}\n`,
+                            { text: 'Ngày tháng năm sinh: ', bold: true }, `${sv.dob || ''}\n`,
+                            { text: 'Lớp hành chính: ', bold: true }, `${sv.lop || ''}`
+                        ]
+                    },
+                    {
+                        width: '48%',
+                        text: [
+                            { text: 'Mã sinh viên (MSSV): ', bold: true }, `${sv.id || ''}\n`,
+                            { text: 'Ngành / Khoa: ', bold: true }, `${sv.nganh || sv.khoa || ''}\n`,
+                            { text: 'Khóa học: ', bold: true }, `${sv.khoaHoc || ''}`
+                        ]
+                    }
+                ],
+                margin: [0, 0, 0, 10]
+            },
+            {
+                table: {
+                    headerRows: 1,
+                    widths: [20, '*', 64, 72, 68, 42, 56],
+                    body: tableBody
+                }
+            },
+            {
+                text: [
+                    { text: 'Tổng kết học kỳ: ', bold: true },
+                    `Đã tham gia ${myParts.length} hoạt động (${doneParts.length} hoạt động đã xác nhận, tổng đăng ký ${totalAllHours} giờ, đã công nhận `,
+                    { text: `${totalConfirmedHours}/24 giờ PVCĐ`, bold: true },
+                    ').\n',
+                    { text: 'Kết luận định mức PVCĐ cuối kỳ: ', bold: true },
+                    { text: isPassed ? 'ĐẠT CHUẨN 24 GIỜ / HỌC KỲ' : `CHƯA ĐẠT (Còn thiếu ${24 - totalConfirmedHours} giờ)`, bold: true }
+                ],
+                margin: [0, 10, 0, 8]
+            },
+            {
+                text: `Hải Phòng, ngày ${String(now.getDate()).padStart(2,'0')} tháng ${String(now.getMonth()+1).padStart(2,'0')} năm ${now.getFullYear()}`,
+                alignment: 'right', italics: true, margin: [0, 4, 8, 12]
+            },
+            {
+                unbreakable: true,
+                columns: [
+                    { text: [{ text: 'PHÒNG GDCT & CTSV\n', bold: true }, { text: '(Xác nhận cuối kỳ)', italics: true, fontSize: 8.5 }], alignment: 'center' },
+                    { text: [{ text: 'ĐOÀN THANH NIÊN\n', bold: true }, { text: '(Ký, xác nhận)', italics: true, fontSize: 8.5 }], alignment: 'center' },
+                    { text: [{ text: 'CỐ VẤN HỌC TẬP\n', bold: true }, { text: '(Ký, ghi rõ họ tên)', italics: true, fontSize: 8.5 }], alignment: 'center' },
+                    { text: [{ text: 'SINH VIÊN LẬP BẢNG\n', bold: true }, { text: '(Ký, ghi rõ họ tên)\n\n\n\n', italics: true, fontSize: 8.5 }, { text: sv.name || '', bold: true }], alignment: 'center' }
+                ]
+            }
+        ]
+    };
+
+    const fileName = `TongHop_PVCD_HocKy_${sv.id || 'SV'}.pdf`;
+    pdfMake.createPdf(docDef).download(fileName);
+    addLog('Xuất PDF tổng hợp PVCĐ', `SV ${sv.id} xuất bảng tổng hợp cuối kỳ (${totalConfirmedHours}/24h)`);
+    saveDB();
+    toast(`Đã xuất file PDF tổng hợp hoạt động PVCĐ cuối kỳ (${fileName})!`, 'success');
 }
 
 // ============================================================================
