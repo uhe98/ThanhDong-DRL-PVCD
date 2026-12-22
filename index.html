@@ -5972,23 +5972,50 @@ function handleAdminImportExcel(e) {
     saveDB(); hideModal(); toast(`Import hoàn tất: +${added} mới, ${updated} cập nhật!`, 'success'); renderApp();
 }
 function openAdminAddUserModal() {
-    showModal(`<div class="modal-header bg-primary text-white"><h6 class="modal-title fw-bold">Tạo Tài Khoản Người Dùng Mới</h6><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+    const existingKhoas = [...new Set(['Công nghệ Thông tin', 'Kinh tế', 'Ngoại ngữ', 'Y - Dược', 'Luật', 'Quản lý đất đai', ...db.users.map(u => u.khoa).filter(Boolean)])];
+    const existingNganhs = [...new Set(['Công nghệ Thông tin', 'Quản trị Kinh doanh', 'Ngôn ngữ Trung Quốc', 'Ngôn ngữ Anh', 'Điều dưỡng', 'Dược học', 'Luật kinh tế', ...db.users.map(u => u.nganh).filter(Boolean)])];
+    const existingLops = [...new Set(['K14-CNTT01', 'K15-CNTT01', 'K14-QTKD01', 'K14-NNTQ01', ...db.users.map(u => u.lop).filter(Boolean)])];
+    showModal(`<div class="modal-header bg-primary text-white"><h6 class="modal-title fw-bold"><i class="bi bi-person-plus-fill me-2"></i>Tạo Tài Khoản Người Dùng Mới</h6><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
     <form onsubmit="adminAddUserSubmit(event)"><div class="modal-body p-4">
         <div class="row g-2 mb-2">
-            <div class="col-5"><label class="form-label small fw-semibold">Mã định danh *:</label><input id="auId" class="form-control form-control-sm" placeholder="VD: bcs02" required /></div>
+            <div class="col-5"><label class="form-label small fw-semibold">Mã định danh (MSSV/User) *:</label><input id="auId" class="form-control form-control-sm" placeholder="VD: 2210006 hoặc bcs02" required /></div>
             <div class="col-7"><label class="form-label small fw-semibold">Họ và tên *:</label><input id="auName" class="form-control form-control-sm" placeholder="VD: Nguyễn Văn D" required /></div>
         </div>
         <div class="row g-2 mb-2">
-            <div class="col-6"><label class="form-label small fw-semibold">Vai trò:</label>
+            <div class="col-6"><label class="form-label small fw-semibold">Vai trò *:</label>
                 <select id="auRole" class="form-select form-select-sm">
                     <option value="Student">Sinh viên (Student)</option>
                     <option value="BanCanSu">Ban Cán sự Lớp</option>
                     <option value="CoVanHocTap">Cố vấn Học tập</option>
-                    <option value="BanChuNhiemCLB">Đoàn Thanh niên</option>
+                    <option value="BanChuNhiemCLB">Đoàn Thanh niên / BCN CLB</option>
                     <option value="Approver">Phòng GDCT &amp; CTSV</option>
                 </select>
             </div>
-            <div class="col-6"><label class="form-label small fw-semibold">Lớp / Đơn vị:</label><input id="auLop" class="form-control form-control-sm" value="K14-CNTT01" /></div>
+            <div class="col-6"><label class="form-label small fw-semibold">Khoa / Đơn vị *:</label>
+                <input id="auKhoa" list="auKhoaList" class="form-control form-control-sm" value="Công nghệ Thông tin" placeholder="Chọn hoặc nhập tên Khoa..." required />
+                <datalist id="auKhoaList">${existingKhoas.map(k => `<option value="${escapeHtml(k)}"></option>`).join('')}</datalist>
+            </div>
+        </div>
+        <div class="row g-2 mb-2">
+            <div class="col-6"><label class="form-label small fw-semibold">Ngành đào tạo:</label>
+                <input id="auNganh" list="auNganhList" class="form-control form-control-sm" value="Công nghệ Thông tin" placeholder="VD: Điều dưỡng, Quản trị KD..." />
+                <datalist id="auNganhList">${existingNganhs.map(n => `<option value="${escapeHtml(n)}"></option>`).join('')}</datalist>
+            </div>
+            <div class="col-6"><label class="form-label small fw-semibold">Lớp hành chính:</label>
+                <input id="auLop" list="auLopList" class="form-control form-control-sm" value="K15-CNTT01" placeholder="VD: K15-DD01 (để trống nếu là CLB)" />
+                <datalist id="auLopList">${existingLops.map(l => `<option value="${escapeHtml(l)}"></option>`).join('')}</datalist>
+            </div>
+        </div>
+        <div class="row g-2 mb-2">
+            <div class="col-6"><label class="form-label small fw-semibold">Khóa học:</label><input id="auKhoaHoc" class="form-control form-control-sm" value="Khóa 15 (2024 - 2028)" placeholder="VD: Khóa 15 (2024 - 2028)" /></div>
+            <div class="col-6"><label class="form-label small fw-semibold">Câu lạc bộ (nếu có):</label>
+                <input id="auClb" list="auClbList" class="form-control form-control-sm" placeholder="VD: CLB TN Hoa Sen" />
+                <datalist id="auClbList">${CLUB_LIST.map(c => `<option value="${escapeHtml(c)}"></option>`).join('')}</datalist>
+            </div>
+        </div>
+        <div class="row g-2">
+            <div class="col-6"><label class="form-label small fw-semibold">Email:</label><input id="auEmail" type="email" class="form-control form-control-sm" placeholder="Tự tạo @thanhdong.edu.vn nếu trống" /></div>
+            <div class="col-6"><label class="form-label small fw-semibold">Số điện thoại:</label><input id="auPhone" class="form-control form-control-sm" placeholder="09xx..." /></div>
         </div>
     </div><div class="modal-footer border-0"><button type="button" class="btn btn-sm btn-light rounded-pill" data-bs-dismiss="modal">Hủy</button><button type="submit" class="btn btn-sm btn-tdu-primary rounded-pill px-4 fw-bold">Tạo Tài Khoản</button></div></form>`);
 }
@@ -5997,16 +6024,22 @@ function adminAddUserSubmit(e) {
     const id = document.getElementById('auId').value.trim();
     const name = document.getElementById('auName').value.trim();
     const r = document.getElementById('auRole').value;
+    const khoa = document.getElementById('auKhoa').value.trim() || 'Trường ĐH Thành Đông';
+    const nganh = document.getElementById('auNganh').value.trim();
     const lop = document.getElementById('auLop').value.trim();
+    const khoaHoc = document.getElementById('auKhoaHoc').value.trim() || 'Khóa 15 (2024 - 2028)';
+    const clb = document.getElementById('auClb').value.trim();
+    const email = document.getElementById('auEmail').value.trim() || `${id}@thanhdong.edu.vn`;
+    const phone = document.getElementById('auPhone').value.trim();
     if (db.users.some(u => u.id === id)) return toast('Mã tài khoản đã tồn tại!', 'danger');
     const isMgr = ['BanCanSu','CoVanHocTap','BanChuNhiemCLB'].includes(r);
     db.users.push({
         id, name, role: isMgr ? 'ActivityManager' : r, subRole: isMgr ? r : undefined,
-        lop, khoa: 'Trường ĐH Thành Đông', dob: '01/01/2005', gender: 'Nam', nganh: 'Công nghệ Thông tin', khoaHoc: 'Khóa 14 (2023 - 2027)', queQuan: 'Hải Phòng',
-        email: `${id}@thanhdong.edu.vn`, phone: '', password: DEFAULT_PASSWORD, avatar: '', priorPvcdHours: 0, active: true, approved: !isMgr
+        lop, khoa, nganh, khoaHoc, clb, club: clb, dob: '01/01/2005', gender: 'Nam', queQuan: 'TP. Hải Phòng',
+        email, phone, password: DEFAULT_PASSWORD, avatar: '', priorPvcdHours: 0, active: true, approved: true
     });
     if (r === 'Student') db.sheets[id] = { ...createDefaultScores(), status: 'Nhap', bonus: 0, returnReason: '' };
-    addLog('Tạo tài khoản', `Tạo tài khoản ${id} (${name} - ${r})`);
+    addLog('Tạo tài khoản', `Tạo tài khoản ${id} (${name} - ${r} - Khoa ${khoa}${lop ? ' - Lớp ' + lop : ''})`);
     saveDB(); hideModal(); toast(`Đã tạo tài khoản ${id} (Mật khẩu mặc định: ${DEFAULT_PASSWORD})!`, 'success'); renderApp();
 }
 function openAiDocModal(docId = null) {
