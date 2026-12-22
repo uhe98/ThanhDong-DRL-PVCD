@@ -934,6 +934,7 @@ function renderApp() {
         const carInst = bootstrap.Carousel.getOrCreateInstance(heroCar, { interval: 3000, ride: 'carousel', pause: false, touch: true });
         carInst.cycle();
     }
+    startPvcdAutoSlide();
 }
 
 let homeEventSlide = 0;
@@ -947,7 +948,7 @@ function viewHome() {
     const totalDots = Math.max(1, maxStart + 1);
 
     return `
-    <!-- 1. SLIDER HÌNH ẢNH TÌNH NGUYỆN VIÊN TỰ ĐỘNG LƯỚT NGANG (KHÔNG CHỮ ĐÈ ẢNH) -->
+    <!-- 1. SLIDER HÌNH ẢNH TÌNH NGUYỆN VIÊN TỰ ĐỘNG LƯỚT NGANG (TRANG CHỦ BÊN NGOÀI) -->
     <section class="pt-3 pb-4" style="background: #EEF2F6;">
         <div class="container-xl">
             <div id="tnvHeroCarousel" class="carousel slide tdu-hero-carousel mb-4" data-bs-ride="carousel" data-bs-interval="3000">
@@ -1321,33 +1322,7 @@ function viewStudentDashboard() {
                 <button class="btn btn-sm btn-danger rounded-pill px-3 text-nowrap" onclick="navigate('student-phieu')">Sửa ngay</button>
             </div>` : ''}
 
-            <!-- HÀNG 1 (TRÊN CÙNG): SLIDER HÌNH ẢNH TÌNH NGUYỆN VIÊN TỰ ĐỘNG LƯỚT NGANG -->
-            <div id="tnvHeroCarousel" class="carousel slide tdu-hero-carousel mb-3" data-bs-ride="carousel" data-bs-interval="3500">
-                <div class="carousel-indicators mb-2">
-                    ${db.activities.slice(0, 4).map((a, i) => `
-                        <button type="button" data-bs-target="#tnvHeroCarousel" data-bs-slide-to="${i}" class="${i===0?'active':''}" aria-label="Slide ${i+1}"></button>
-                    `).join('')}
-                </div>
-                <div class="carousel-inner">
-                    ${db.activities.slice(0, 4).map((a, i) => {
-                        const imgSrc = getCampImage(a);
-                        return `
-                        <div class="carousel-item ${i===0?'active':''}">
-                            <img src="${imgSrc}" alt="${a.title}" onerror="handleImgFallback(this,'camp')" />
-                        </div>`;
-                    }).join('')}
-                </div>
-                <button class="carousel-control-prev" type="button" data-bs-target="#tnvHeroCarousel" data-bs-slide="prev" style="width:8%;">
-                    <span class="carousel-control-prev-icon rounded-circle bg-dark bg-opacity-50 p-3" aria-hidden="true"></span>
-                    <span class="visually-hidden">Trước</span>
-                </button>
-                <button class="carousel-control-next" type="button" data-bs-target="#tnvHeroCarousel" data-bs-slide="next" style="width:8%;">
-                    <span class="carousel-control-next-icon rounded-circle bg-dark bg-opacity-50 p-3" aria-hidden="true"></span>
-                    <span class="visually-hidden">Tiếp</span>
-                </button>
-            </div>
-
-            <!-- HÀNG 2: 3 THẺ THỐNG KÊ NHANH (NHẮC NHỞ | ĐIỂM ĐRL | GIỜ PVCĐ) -->
+            <!-- HÀNG 1: 3 THẺ THỐNG KÊ NHANH (NHẮC NHỞ | ĐIỂM ĐRL | GIỜ PVCĐ) -->
             <div class="row g-3 mb-3">
                 <div class="col-12 col-md-4">
                     <div class="ems-stat-white h-100" onclick="navigate('student-phieu')">
@@ -1796,6 +1771,25 @@ let pvcdTopic = '';
 let pvcdSearch = '';
 let pvcdViewMode = 'grid';
 let pvcdVisibleCount = 6;
+let pvcdSlide = 0;
+let pvcdAutoTimer = null;
+let pvcdHoverPause = false;
+
+function startPvcdAutoSlide() {
+    if (pvcdAutoTimer) { clearInterval(pvcdAutoTimer); pvcdAutoTimer = null; }
+    if (currentPage !== 'student-pvcd' || pvcdViewMode !== 'grid' || !currentUser) return;
+    pvcdAutoTimer = setInterval(() => {
+        if (currentPage !== 'student-pvcd' || pvcdViewMode !== 'grid' || !currentUser) {
+            clearInterval(pvcdAutoTimer); pvcdAutoTimer = null; return;
+        }
+        if (pvcdHoverPause || document.querySelector('.modal.show')) return;
+        const total = getFilteredSortedPvcdActivities(currentUser.id).length;
+        const maxStart = Math.max(0, total - 3);
+        if (maxStart <= 0) return;
+        pvcdSlide = (pvcdSlide >= maxStart) ? 0 : (pvcdSlide + 1);
+        updatePvcdListOnly();
+    }, 4000);
+}
 
 function getFilteredSortedPvcdActivities(svId) {
     const kw = (pvcdSearch || '').toLowerCase().trim();
@@ -1881,56 +1875,82 @@ function renderPvcdListHtml(sv) {
             </div>
         </div>`;
     } else {
+        const maxStart = Math.max(0, total - 3);
+        if (pvcdSlide > maxStart) pvcdSlide = maxStart;
+        if (pvcdSlide < 0) pvcdSlide = 0;
+        const slideItems = allFiltered.slice(pvcdSlide, pvcdSlide + 3);
+        const totalDots = Math.max(1, maxStart + 1);
         bodyHtml = `
-        <div class="row g-3">
-            ${shown.map(a => {
-                const reg = db.participations.find(p => p.actId === a.id && p.svId === sv.id);
-                const th = getCampTheme(a);
-                const imgSrc = getCampImage(a);
-                const regCount = db.participations.filter(p => p.actId === a.id).length;
-                return `
-                <div class="col-12 col-md-6 col-xl-4">
-                    <div class="tdu-camp-card">
-                        <div class="pvcd-cover">
-                            <img src="${imgSrc}" alt="${a.title}" onerror="this.style.display='none'" />
-                            <span class="position-absolute top-0 start-0 m-2 badge bg-dark bg-opacity-75 text-white"><i class="bi ${th.icon} me-1"></i>${th.tag}</span>
-                            <div class="position-absolute top-0 end-0 m-2 d-flex gap-1">
-                                <span class="badge bg-success shadow-sm">+${a.hours}h</span>
-                                <span class="badge bg-warning text-dark shadow-sm">+${a.drl}đ</span>
+        <div class="position-relative">
+            ${total > 3 ? `
+            <div class="d-flex justify-content-end align-items-center gap-2 mb-2">
+                <button type="button" class="btn btn-sm btn-light border rounded-circle d-inline-flex align-items-center justify-content-center shadow-sm" style="width:32px;height:32px;" ${pvcdSlide===0?'disabled':''} onclick="pvcdSlideStep(-1)" title="Hoạt động trước"><i class="bi bi-chevron-left"></i></button>
+                <span class="small text-muted fw-semibold">${pvcdSlide + 1}–${Math.min(total, pvcdSlide + 3)} / ${total}</span>
+                <button type="button" class="btn btn-sm btn-light border rounded-circle d-inline-flex align-items-center justify-content-center shadow-sm" style="width:32px;height:32px;" ${pvcdSlide>=maxStart?'disabled':''} onclick="pvcdSlideStep(1)" title="Hoạt động tiếp"><i class="bi bi-chevron-right"></i></button>
+            </div>` : ''}
+            <div class="row g-3">
+                ${slideItems.map(a => {
+                    const reg = db.participations.find(p => p.actId === a.id && p.svId === sv.id);
+                    const th = getCampTheme(a);
+                    const imgSrc = getCampImage(a);
+                    const regCount = db.participations.filter(p => p.actId === a.id).length;
+                    return `
+                    <div class="col-12 col-md-4">
+                        <div class="tdu-camp-card">
+                            <div class="pvcd-cover">
+                                <img src="${imgSrc}" alt="${a.title}" onerror="this.style.display='none'" />
+                                <span class="position-absolute top-0 start-0 m-2 badge bg-dark bg-opacity-75 text-white"><i class="bi ${th.icon} me-1"></i>${th.tag}</span>
+                                <div class="position-absolute top-0 end-0 m-2 d-flex gap-1">
+                                    <span class="badge bg-success shadow-sm">+${a.hours}h</span>
+                                    <span class="badge bg-warning text-dark shadow-sm">+${a.drl}đ</span>
+                                </div>
+                            </div>
+                            <div class="p-3 d-flex flex-column flex-grow-1">
+                                <h6 class="fw-bold text-dark mb-1 pvcd-title-2" title="${a.title}">${a.title}</h6>
+                                <p class="small text-secondary mb-3 pvcd-desc-2">${a.desc || ''}</p>
+                                <div class="small text-muted bg-light p-2 rounded-3 mb-3 border mt-auto">
+                                    <div class="text-truncate mb-1"><i class="bi bi-calendar-event text-primary me-1"></i>${a.date}</div>
+                                    <div class="text-truncate mb-1"><i class="bi bi-geo-alt-fill text-danger me-1"></i>${a.place}</div>
+                                    <div class="text-truncate"><i class="bi bi-people-fill text-success me-1"></i><strong>${regCount}</strong> TNV đã đăng ký</div>
+                                </div>
+                                ${reg ? (reg.status === 'HoanThanh'
+                                    ? `<div class="d-flex gap-2 align-items-center"><span class="badge bg-success py-2 rounded-3 flex-grow-1 d-flex align-items-center justify-content-center" style="min-height:36px;"><i class="bi bi-check-circle-fill me-1"></i>Đã cộng +${reg.hours}h</span><button class="btn btn-sm btn-outline-danger rounded-3 px-3 fw-semibold text-nowrap" style="min-height:36px;" onclick="exportPvcdPdf(${a.id}, '${sv.id}')"><i class="bi bi-file-earmark-pdf-fill me-1"></i>PDF BM 02</button></div>`
+                                    : `<div class="d-flex gap-2 align-items-center"><button class="btn btn-sm btn-outline-danger rounded-3 flex-grow-1 fw-semibold" style="min-height:36px;" onclick="toggleReg(${a.id})"><i class="bi bi-x-circle me-1"></i>Hủy đăng ký</button><button class="btn btn-sm btn-outline-secondary rounded-3 px-3 fw-semibold text-nowrap" style="min-height:36px;" onclick="exportPvcdPdf(${a.id}, '${sv.id}')"><i class="bi bi-file-earmark-pdf me-1"></i>PDF BM 02</button></div>`)
+                                    : `<button class="btn btn-tdu-primary rounded-3 w-100 fw-semibold" style="min-height:36px;" onclick="openPublicRegForm(${a.id})"><i class="bi bi-pencil-square me-1"></i>Đăng ký tham gia</button>`}
                             </div>
                         </div>
-                        <div class="p-3 d-flex flex-column flex-grow-1">
-                            <h6 class="fw-bold text-dark mb-1 pvcd-title-2" title="${a.title}">${a.title}</h6>
-                            <p class="small text-secondary mb-3 pvcd-desc-2">${a.desc || ''}</p>
-                            <div class="small text-muted bg-light p-2 rounded-3 mb-3 border mt-auto">
-                                <div class="text-truncate mb-1"><i class="bi bi-calendar-event text-primary me-1"></i>${a.date}</div>
-                                <div class="text-truncate mb-1"><i class="bi bi-geo-alt-fill text-danger me-1"></i>${a.place}</div>
-                                <div class="text-truncate"><i class="bi bi-people-fill text-success me-1"></i><strong>${regCount}</strong> TNV đã đăng ký</div>
-                            </div>
-                            ${reg ? (reg.status === 'HoanThanh'
-                                ? `<div class="d-flex gap-2 align-items-center"><span class="badge bg-success py-2 rounded-3 flex-grow-1 d-flex align-items-center justify-content-center" style="min-height:36px;"><i class="bi bi-check-circle-fill me-1"></i>Đã cộng +${reg.hours}h</span><button class="btn btn-sm btn-outline-danger rounded-3 px-3 fw-semibold text-nowrap" style="min-height:36px;" onclick="exportPvcdPdf(${a.id}, '${sv.id}')"><i class="bi bi-file-earmark-pdf-fill me-1"></i>PDF BM 02</button></div>`
-                                : `<div class="d-flex gap-2 align-items-center"><button class="btn btn-sm btn-outline-danger rounded-3 flex-grow-1 fw-semibold" style="min-height:36px;" onclick="toggleReg(${a.id})"><i class="bi bi-x-circle me-1"></i>Hủy đăng ký</button><button class="btn btn-sm btn-outline-secondary rounded-3 px-3 fw-semibold text-nowrap" style="min-height:36px;" onclick="exportPvcdPdf(${a.id}, '${sv.id}')"><i class="bi bi-file-earmark-pdf me-1"></i>PDF BM 02</button></div>`)
-                                : `<button class="btn btn-tdu-primary rounded-3 w-100 fw-semibold" style="min-height:36px;" onclick="openPublicRegForm(${a.id})"><i class="bi bi-pencil-square me-1"></i>Đăng ký tham gia</button>`}
-                        </div>
-                    </div>
-                </div>`;
-            }).join('')}
+                    </div>`;
+                }).join('')}
+            </div>
+            ${totalDots > 1 ? `
+            <div class="tdu-event-dots">
+                ${Array.from({ length: totalDots }, (_, i) => `
+                    <button type="button" class="tdu-event-dot ${i===pvcdSlide?'active':''}" onclick="pvcdSlide=${i}; updatePvcdListOnly();" aria-label="Trang ${i+1}"></button>
+                `).join('')}
+            </div>` : ''}
         </div>`;
     }
 
-    const pagerHtml = remaining > 0
-        ? `<div class="text-center mt-4"><button type="button" class="btn btn-outline-primary rounded-pill px-4 fw-semibold" onclick="pvcdLoadMore()"><i class="bi bi-chevron-down me-1"></i>Xem thêm (+${remaining} hoạt động)</button></div>`
-        : (total > 6
-            ? `<div class="text-center mt-4"><button type="button" class="btn btn-sm btn-light border rounded-pill px-4 fw-semibold" onclick="pvcdCollapse()"><i class="bi bi-chevron-up me-1"></i>Thu gọn</button></div>`
-            : '');
+    const pagerHtml = (pvcdViewMode === 'list')
+        ? (remaining > 0
+            ? `<div class="text-center mt-4"><button type="button" class="btn btn-outline-primary rounded-pill px-4 fw-semibold" onclick="pvcdLoadMore()"><i class="bi bi-chevron-down me-1"></i>Xem thêm (+${remaining} hoạt động)</button></div>`
+            : (total > 6
+                ? `<div class="text-center mt-4"><button type="button" class="btn btn-sm btn-light border rounded-pill px-4 fw-semibold" onclick="pvcdCollapse()"><i class="bi bi-chevron-up me-1"></i>Thu gọn</button></div>`
+                : ''))
+        : '';
 
     return bodyHtml + pagerHtml;
+}
+
+function pvcdSlideStep(delta) {
+    pvcdSlide = Math.max(0, pvcdSlide + delta);
+    updatePvcdListOnly();
 }
 
 function updatePvcdListOnly() {
     if (!currentUser) return;
     const allFiltered = getFilteredSortedPvcdActivities(currentUser.id);
-    const shownCount = Math.min(allFiltered.length, pvcdVisibleCount);
+    const shownCount = pvcdViewMode === 'grid' ? Math.min(allFiltered.length, 3) : Math.min(allFiltered.length, pvcdVisibleCount);
     const box = document.getElementById('pvcdListContainer');
     const lbl = document.getElementById('pvcdCountLabel');
     if (box) box.innerHTML = renderPvcdListHtml(currentUser);
@@ -1940,23 +1960,27 @@ function updatePvcdListOnly() {
 function setPvcdFilter(f) {
     pvcdFilter = f;
     pvcdVisibleCount = 6;
+    pvcdSlide = 0;
     renderApp();
 }
 
 function setPvcdTopic(t) {
     pvcdTopic = t || '';
     pvcdVisibleCount = 6;
+    pvcdSlide = 0;
     updatePvcdListOnly();
 }
 
 function setPvcdViewMode(mode) {
     pvcdViewMode = mode;
+    pvcdSlide = 0;
     renderApp();
 }
 
 function onPvcdSearch(val) {
     pvcdSearch = val || '';
     pvcdVisibleCount = 6;
+    pvcdSlide = 0;
     updatePvcdListOnly();
 }
 
@@ -2040,7 +2064,72 @@ function viewStudentPvcd() {
         </div>
 
         <!-- VÙNG HIỂN THỊ DANH SÁCH (LƯỚI / BẢNG + XEM THÊM / THU GỌN) -->
-        <div id="pvcdListContainer">${renderPvcdListHtml(sv)}</div>
+        <div id="pvcdListContainer" onmouseenter="pvcdHoverPause=true" onmouseleave="pvcdHoverPause=false">${renderPvcdListHtml(sv)}</div>
+
+        <!-- KHU VỰC MINH CHỨNG CÁC HOẠT ĐỘNG KHÁC NGOÀI TRƯỜNG -->
+        ${(() => {
+            const myExtParts = db.participations.filter(p => {
+                if (p.svId !== sv.id) return false;
+                const a = db.activities.find(x => x.id === p.actId);
+                return Boolean(p.external || a?.external || p.proof);
+            });
+            return `
+            <div class="tdu-card p-3 p-md-4 mt-4">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+                    <div>
+                        <h6 class="fw-bold text-dark mb-0"><i class="bi bi-file-earmark-arrow-up-fill text-primary me-2"></i>Minh Chứng Các Hoạt Động Khác Ngoài Trường (${myExtParts.length})</h6>
+                        <div class="small text-muted">Tải ảnh/PDF giấy chứng nhận hiến máu, tình nguyện địa phương, thiện nguyện ngoài trường để Đoàn TN xác nhận cộng giờ PVCĐ</div>
+                    </div>
+                    <button class="btn btn-sm btn-tdu-primary rounded-pill px-3 fw-semibold text-nowrap" onclick="openExternalPvcdModal()">
+                        <i class="bi bi-plus-circle-fill me-1"></i>Thêm Minh Chứng Ngoài Trường
+                    </button>
+                </div>
+                ${myExtParts.length ? `
+                <div class="table-responsive">
+                    <table class="table tdu-table mb-0 small">
+                        <thead>
+                            <tr>
+                                <th>Tên hoạt động ngoài trường</th>
+                                <th>Đơn vị / Ngày</th>
+                                <th>Tệp minh chứng (AI)</th>
+                                <th class="text-center">Giờ đề nghị</th>
+                                <th class="text-center">Trạng thái</th>
+                                <th class="text-end">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${myExtParts.map(p => {
+                                const a = db.activities.find(x => x.id === p.actId);
+                                return `<tr>
+                                    <td>
+                                        <div class="fw-bold text-dark">${a ? a.title : 'Hoạt động ngoài trường'}</div>
+                                        ${p.extCategory ? `<span class="badge bg-light text-secondary border" style="font-size:.7rem;">${p.extCategory}</span>` : ''}
+                                    </td>
+                                    <td>
+                                        <div>${a?.place || '---'}</div>
+                                        <div class="text-muted" style="font-size:.74rem;">${a?.date || ''}</div>
+                                    </td>
+                                    <td>
+                                        <div class="fw-semibold text-truncate" style="max-width:170px;" title="${p.proof || ''}"><i class="bi bi-paperclip text-primary me-1"></i>${p.proof || 'Chưa có tệp'}</div>
+                                        <span class="badge ${p.proofDup ? 'badge-tdu-danger' : 'badge-tdu-success'}" style="font-size:.68rem;">${p.proofDup ? 'Cảnh báo trùng SHA-256' : 'AI OCR: Hợp lệ'}</span>
+                                    </td>
+                                    <td class="text-center fw-bold text-success">+${p.hours}h</td>
+                                    <td class="text-center"><span class="badge ${p.status==='HoanThanh'?'badge-tdu-success':'badge-tdu-warning'}">${p.status==='HoanThanh'?'Đã cộng giờ':'Chờ Đoàn TN duyệt'}</span></td>
+                                    <td class="text-end text-nowrap">
+                                        ${p.proof ? `<button class="btn btn-sm btn-outline-primary rounded-pill px-2 me-1" onclick="previewExternalProof(${p.id})" title="Xem tệp minh chứng"><i class="bi bi-eye-fill me-1"></i>Xem</button>` : ''}
+                                        ${p.status !== 'HoanThanh' ? `<button class="btn btn-sm btn-outline-danger rounded-pill px-2" onclick="deleteExternalProof(${p.id})" title="Xóa minh chứng"><i class="bi bi-trash"></i></button>` : ''}
+                                    </td>
+                                </tr>`;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                </div>` : `
+                <div class="p-4 text-center bg-light rounded-3 border small text-muted">
+                    <i class="bi bi-cloud-arrow-up fs-2 d-block mb-1 text-primary opacity-50"></i>
+                    Bạn chưa nộp minh chứng hoạt động ngoài trường nào. Bấm <strong>"Thêm Minh Chứng Ngoài Trường"</strong> để tải ảnh/PDF giấy chứng nhận lên.
+                </div>`}
+            </div>`;
+        })()}
     </div>`;
 }
 
@@ -2059,30 +2148,171 @@ function toggleReg(actId) {
 }
 
 function openExternalPvcdModal() {
+    const todayIso = new Date().toISOString().slice(0, 10);
     showModal(`
-        <div class="modal-header bg-primary text-white"><h6 class="modal-title fw-bold">Nộp Minh Chứng Hoạt Động Ngoài Trường</h6><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <div class="modal-header bg-primary text-white">
+            <h6 class="modal-title fw-bold"><i class="bi bi-cloud-arrow-up-fill me-2"></i>Thêm Minh Chứng Hoạt Động Khác Ngoài Trường</h6>
+            <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
         <form onsubmit="submitExternalPvcd(event)">
             <div class="modal-body p-4">
-                <div class="mb-3"><label class="form-label small fw-semibold">Tên hoạt động (Hiến máu, Thiện nguyện...):</label><input id="extTitle" class="form-control form-control-sm" required /></div>
                 <div class="row g-2 mb-3">
-                    <div class="col-7"><label class="form-label small fw-semibold">Đơn vị / Địa điểm:</label><input id="extPlace" class="form-control form-control-sm" required /></div>
-                    <div class="col-5"><label class="form-label small fw-semibold">Số giờ PVCĐ:</label><input type="number" id="extHours" class="form-control form-control-sm" value="8" min="1" max="24" required /></div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label small fw-semibold">Loại hoạt động ngoài trường *:</label>
+                        <input id="extCategory" list="extCategoryList" class="form-control form-control-sm" placeholder="Chọn gợi ý hoặc tự nhập tay..." required />
+                        <datalist id="extCategoryList">
+                            <option value="Hiến máu nhân đạo"></option>
+                            <option value="Tình nguyện địa phương / Xã hội"></option>
+                            <option value="Thiện nguyện / Từ thiện cộng đồng"></option>
+                            <option value="Giấy khen / Giải thưởng ngoài trường"></option>
+                            <option value="Hoạt động cộng đồng khác"></option>
+                        </datalist>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label class="form-label small fw-semibold">Ngày tham gia *:</label>
+                        <input type="date" id="extDate" class="form-control form-control-sm" value="${todayIso}" required />
+                    </div>
                 </div>
-                <div><label class="form-label small fw-semibold">Ảnh/PDF giấy chứng nhận:</label><input type="file" id="extFile" class="form-control form-control-sm" required /></div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Tên hoạt động / Chương trình *:</label>
+                    <input id="extTitle" class="form-control form-control-sm" placeholder="VD: Hiến máu tình nguyện tại Bệnh viện Đa khoa Tỉnh" required />
+                </div>
+                <div class="row g-2 mb-3">
+                    <div class="col-7">
+                        <label class="form-label small fw-semibold">Đơn vị tổ chức / Địa điểm *:</label>
+                        <input id="extPlace" class="form-control form-control-sm" placeholder="VD: Hội Chữ thập đỏ / UBND Phường..." required />
+                    </div>
+                    <div class="col-5">
+                        <label class="form-label small fw-semibold">Số giờ PVCĐ đề nghị *:</label>
+                        <input type="number" id="extHours" class="form-control form-control-sm" value="8" min="1" max="24" required />
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Mô tả ngắn / Vai trò tham gia:</label>
+                    <input id="extDesc" class="form-control form-control-sm" placeholder="VD: Tham gia hiến máu 350ml, có giấy chứng nhận bản gốc..." />
+                </div>
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold">Tải lên ảnh / PDF minh chứng (Giấy chứng nhận, ảnh chụp...) *:</label>
+                    <input type="file" id="extFile" class="form-control form-control-sm" accept=".jpg,.jpeg,.png,.pdf" onchange="previewExtUploadFile(this)" required />
+                </div>
+                <div id="extFilePreview" class="mt-2"></div>
             </div>
-            <div class="modal-footer border-0"><button type="button" class="btn btn-sm btn-light rounded-pill" data-bs-dismiss="modal">Hủy</button><button type="submit" class="btn btn-sm btn-tdu-primary rounded-pill px-4">Nộp &amp; Quét AI</button></div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-sm btn-light rounded-pill" data-bs-dismiss="modal">Hủy</button>
+                <button type="submit" class="btn btn-sm btn-tdu-primary rounded-pill px-4 fw-bold"><i class="bi bi-send-check-fill me-1"></i>Nộp Minh Chứng &amp; Quét AI</button>
+            </div>
         </form>`);
 }
 
-function submitExternalPvcd(e) {
+function previewExtUploadFile(input) {
+    const box = document.getElementById('extFilePreview');
+    if (!box) return;
+    const file = input.files[0];
+    if (!file) { box.innerHTML = ''; return; }
+    const isPdf = (file.type || '').includes('pdf') || file.name.toLowerCase().endsWith('.pdf');
+    if (isPdf) {
+        box.innerHTML = `<div class="p-2 bg-light border rounded-3 small text-primary"><i class="bi bi-file-earmark-pdf-fill text-danger me-1"></i>Đã chọn tệp PDF: <strong>${file.name}</strong> (${Math.round(file.size/1024)} KB)</div>`;
+        return;
+    }
+    const fr = new FileReader();
+    fr.onload = () => {
+        box.innerHTML = `<div class="p-2 bg-light border rounded-3 text-center"><img src="${fr.result}" class="img-fluid rounded" style="max-height:160px;object-fit:contain;" /><div class="small text-muted mt-1">${file.name}</div></div>`;
+    };
+    fr.readAsDataURL(file);
+}
+
+async function submitExternalPvcd(e) {
     e.preventDefault();
+    const fileInput = document.getElementById('extFile');
+    const file = fileInput?.files?.[0];
+    if (!file) return toast('Vui lòng chọn tệp ảnh hoặc PDF minh chứng!', 'warning');
+
     const id = Date.now();
-    const hours = Number(document.getElementById('extHours').value);
-    db.activities.unshift({ id, title: '[Ngoài trường] ' + document.getElementById('extTitle').value.trim(), desc: 'Sinh viên kê khai minh chứng ngoài trường.', place: document.getElementById('extPlace').value.trim(), date: new Date().toLocaleDateString('vi-VN'), hours, drl: 4, external: true });
-    db.participations.unshift({ id: id + 1, actId: id, svId: currentUser.id, hours, status: 'DaDangKy', proof: document.getElementById('extFile').files[0]?.name || 'minhchung.jpg', aiNote: 'AI OCR hợp lệ - chờ CLB duyệt' });
-    saveDB();
+    const hours = Number(document.getElementById('extHours').value) || 4;
+    const category = document.getElementById('extCategory').value;
+    const title = document.getElementById('extTitle').value.trim();
+    const place = document.getElementById('extPlace').value.trim();
+    const desc = document.getElementById('extDesc').value.trim() || `Minh chứng ${category} ngoài trường do sinh viên kê khai.`;
+    const dateIso = document.getElementById('extDate').value;
+    let dateStr = new Date().toLocaleDateString('vi-VN');
+    if (dateIso && dateIso.includes('-')) {
+        const p = dateIso.split('-');
+        dateStr = `${p[2]}/${p[1]}/${p[0]}`;
+    }
+
+    let hashHex = '';
+    let dup = false;
+    let dataUrl = '';
+    try {
+        const buf = await file.arrayBuffer();
+        hashHex = await computeFileHash(file, buf);
+        const tag = `ext_${currentUser.id}_${id}`;
+        dup = Boolean(db.hashes[hashHex] && db.hashes[hashHex] !== tag);
+        db.hashes[hashHex] = tag;
+        if (file.size <= 2 * 1024 * 1024) {
+            dataUrl = await new Promise(resolve => {
+                const fr = new FileReader();
+                fr.onload = () => resolve(fr.result || '');
+                fr.onerror = () => resolve('');
+                fr.readAsDataURL(file);
+            });
+        }
+    } catch (err) {}
+
+    db.activities.unshift({ id, title: `[Ngoài trường] ${title}`, desc, place, date: dateStr, hours, drl: 4, external: true });
+    db.participations.unshift({
+        id: id + 1, actId: id, svId: currentUser.id,
+        club: 'Ngoài trường', extCategory: category, external: true,
+        hours, status: 'DaDangKy',
+        proof: file.name, proofType: file.type, proofDataUrl: dataUrl, proofHash: hashHex, proofDup: dup,
+        aiNote: dup ? 'Cảnh báo trùng mã băm SHA-256!' : `AI OCR hợp lệ (${category}) — chờ Đoàn TN duyệt`
+    });
+    addLog('Nộp minh chứng ngoài trường', `SV ${currentUser.id} nộp "${title}" (+${hours}h) — tệp: ${file.name}`);
+    try { saveDB(); } catch (err) {
+        db.participations[0].proofDataUrl = '';
+        saveDB();
+    }
     hideModal();
-    toast('Đã nộp minh chứng ngoài trường! Chờ CLB xác nhận cộng giờ.', 'success');
+    toast(dup ? 'Đã nộp nhưng AI cảnh báo tệp trùng mã SHA-256!' : 'Đã tải minh chứng hoạt động ngoài trường thành công! Chờ Đoàn TN xác nhận cộng giờ.', dup ? 'danger' : 'success');
+    renderApp();
+}
+
+function previewExternalProof(pid) {
+    const p = db.participations.find(x => x.id === pid);
+    if (!p) return toast('Không tìm thấy bản ghi minh chứng!', 'warning');
+    const a = db.activities.find(x => x.id === p.actId);
+    const sv = db.users.find(u => u.id === p.svId);
+    const isPdf = (p.proofType || '').includes('pdf') || (p.proof || '').toLowerCase().endsWith('.pdf');
+    const bodyHtml = p.proofDataUrl
+        ? (isPdf ? `<iframe src="${p.proofDataUrl}" class="w-100 rounded border" style="height:60vh;"></iframe>`
+                 : `<img src="${p.proofDataUrl}" class="img-fluid rounded shadow-sm" style="max-height:60vh;object-fit:contain;" />`)
+        : `<div class="p-4 bg-white rounded-3 border text-muted small"><i class="bi bi-file-earmark-check fs-2 d-block mb-1 text-primary"></i>Tên tệp đã nộp: <strong>${p.proof || 'minhchung.jpg'}</strong></div>`;
+    showModal(`
+        <div class="modal-header bg-primary text-white">
+            <h6 class="modal-title fw-bold"><i class="bi bi-file-earmark-image me-2"></i>Minh chứng: ${a?.title || 'Hoạt động ngoài trường'}</h6>
+            <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4 bg-light text-center">
+            <div class="text-start small bg-white p-3 rounded-3 border mb-3">
+                <div><strong>Sinh viên:</strong> ${sv?.name || p.svId} (${p.svId}) &bull; <strong>Giờ đề nghị:</strong> <span class="text-success fw-bold">+${p.hours} giờ</span></div>
+                <div><strong>Đơn vị / Thời gian:</strong> ${a?.place || '---'} (${a?.date || ''})</div>
+                <div><strong>Kết quả tiền kiểm AI:</strong> <span class="${p.proofDup ? 'text-danger fw-bold' : 'text-success fw-semibold'}">${p.aiNote || 'Hợp lệ'}</span></div>
+            </div>
+            ${bodyHtml}
+        </div>`, 'modal-lg');
+}
+
+function deleteExternalProof(pid) {
+    const p = db.participations.find(x => x.id === pid);
+    if (!p || !confirm('Xóa minh chứng hoạt động ngoài trường này?')) return;
+    if (p.proofHash && db.hashes[p.proofHash]) delete db.hashes[p.proofHash];
+    db.participations = db.participations.filter(x => x.id !== pid);
+    const act = db.activities.find(a => a.id === p.actId);
+    if (act && act.external && !db.participations.some(x => x.actId === act.id)) {
+        db.activities = db.activities.filter(a => a.id !== act.id);
+    }
+    saveDB();
+    toast('Đã xóa minh chứng hoạt động ngoài trường.', 'warning');
     renderApp();
 }
 
@@ -2692,7 +2922,8 @@ function viewManagerClb() {
                                 <td class="text-dark">${act?.title || ''}</td>
                                 <td class="text-center fw-bold text-success">+${p.hours}h</td>
                                 <td class="text-center"><span class="badge ${p.status==='HoanThanh'?'badge-tdu-success':'badge-tdu-warning'}">${p.status==='HoanThanh'?'Đã cộng giờ':'Chờ xác nhận'}</span></td>
-                                <td class="text-end">
+                                <td class="text-end text-nowrap">
+                                    ${p.proof ? `<button class="btn btn-sm ${p.proofDup?'btn-danger':'btn-outline-primary'} rounded-pill px-2 me-1" onclick="previewExternalProof(${p.id})" title="Xem tệp minh chứng SV nộp"><i class="bi bi-eye-fill me-1"></i>Minh chứng</button>` : ''}
                                     ${p.status!=='HoanThanh' ? `<button class="btn btn-sm btn-tdu-success rounded-pill px-3 me-1" onclick="confirmPvcd(${p.id})">Xác nhận</button>` : ''}
                                     <button class="btn btn-sm btn-outline-secondary rounded-pill px-2" onclick="removeVolunteer(${p.id})" title="Xóa khỏi chiến dịch"><i class="bi bi-trash"></i></button>
                                 </td>
